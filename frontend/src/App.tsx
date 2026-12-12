@@ -28,24 +28,16 @@ import { ModulePage } from '@/pages/ModulePage'
 import { MorePage } from '@/pages/MorePage'
 import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
 import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
+import { AdminCoursesPage } from '@/pages/admin/AdminCoursesPage'
 import { AdminExamsPage } from '@/pages/admin/AdminExamsPage'
 import { AdminRegistrationsPage } from '@/pages/admin/AdminRegistrationsPage'
 import { AdminResultsPage } from '@/pages/admin/AdminResultsPage'
+import { AdminStudentsPage } from '@/pages/admin/AdminStudentsPage'
 import { AdminWindowPage } from '@/pages/admin/AdminWindowPage'
 import { ChallanManagementPage } from '@/pages/admin/ChallanManagementPage'
 
 const later = (title: string, description: string, icon: typeof BookOpen) => (
   <ModulePage title={title} description={description} icon={icon} />
-)
-
-const adminLater = (title: string, description: string, icon: typeof BookOpen) => (
-  <ModulePage
-    title={title}
-    description={description}
-    icon={icon}
-    backTo="/admin/challans"
-    backLabel="Back to challans"
-  />
 )
 
 export default function App() {
@@ -163,18 +155,8 @@ export default function App() {
       >
         <Route index element={<AdminOverviewPage />} />
         <Route path="challans" element={<ChallanManagementPage />} />
-        <Route
-          path="students"
-          element={adminLater(
-            'Student management',
-            'Search students by name or roll number and open their records.',
-            Users,
-          )}
-        />
-        <Route
-          path="courses"
-          element={adminLater('Manage courses', 'Add courses, edit details and change seat counts.', BookOpen)}
-        />
+        <Route path="students" element={<AdminStudentsPage />} />
+        <Route path="courses" element={<AdminCoursesPage />} />
         <Route path="registrations" element={<AdminRegistrationsPage />} />
         <Route path="window" element={<AdminWindowPage />} />
         <Route path="exams" element={<AdminExamsPage />} />

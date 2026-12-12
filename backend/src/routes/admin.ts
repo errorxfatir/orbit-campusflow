@@ -200,6 +200,87 @@ router.patch('/courses/:id', async (req, res) => {
   res.json({ course })
 })
 
+const studentsQuery = z.object({
+  q: z.string().trim().max(80).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(50).default(15),
+})
+
+/** Student directory with fee status and registration count. */
+router.get('/students', async (req, res) => {
+  const { q, page, pageSize } = parse(studentsQuery, req.query)
+
+  const where: Prisma.UserWhereInput = {
+    role: 'student',
+    ...(q
+      ? {
+          OR: [
+            { name: { contains: q, mode: 'insensitive' as const } },
+            { rollNumber: { contains: q, mode: 'insensitive' as const } },
+            { email: { contains: q, mode: 'insensitive' as const } },
+          ],
+        }
+      : {}),
+  }
+
+  const [total, rows] = await prisma.$transaction([
+    prisma.user.count({ where }),
+    prisma.user.findMany({
+      where,
+      orderBy: { rollNumber: 'asc' },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      select: {
+        id: true,
+        name: true,
+        rollNumber: true,
+        email: true,
+        semester: true,
+        department: true,
+        isFeeDefaulter: true,
+        challans: {
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+          select: { challanNumber: true, status: true, amount: true },
+        },
+        _count: { select: { registrations: true } },
+      },
+    }),
+  ])
+
+  res.json({
+    data: rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      rollNumber: row.rollNumber,
+      email: row.email,
+      semester: row.semester,
+      department: row.department,
+      isFeeDefaulter: row.isFeeDefaulter,
+      challan: row.challans[0] ?? null,
+      registrations: row._count.registrations,
+    })),
+    meta: { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) },
+  })
+})
+
+/** Flag or clear a fee defaulter. */
+router.patch('/students/:id', async (req, res) => {
+  const id = parse(z.string().min(1).max(64), req.params.id)
+  const { isFeeDefaulter } = parse(z.object({ isFeeDefaulter: z.boolean() }), req.body)
+
+  const existing = await prisma.user.findFirst({ where: { id, role: 'student' } })
+  if (!existing) throw new AppError(404, 'STUDENT_NOT_FOUND', 'That student does not exist.')
+
+  const student = await prisma.user.update({
+    where: { id },
+    data: { isFeeDefaulter },
+    select: { id: true, name: true, isFeeDefaulter: true },
+  })
+
+  res.json({ student, message: isFeeDefaulter ? 'Flagged as fee defaulter.' : 'Defaulter flag cleared.' })
+})
+
 const registrationsQuery = z.object({
   courseId: z.string().max(64).optional(),
   page: z.coerce.number().int().min(1).default(1),

@@ -38,9 +38,9 @@ blank screen. Phase 1 already delivers the shell, tokens and dashboard.
 | Take Exam                 | Student           | 4 done |
 | My Results                | Student           | 5 done |
 | Admin Dashboard           | Admin             | 5 done |
-| Manage Courses            | Admin             | 5     |
+| Manage Courses            | Admin             | 5 done |
 | Challan Management        | Admin             | 2     |
-| Student Management        | Admin             | 5     |
+| Student Management        | Admin             | 5 done |
 | Registration Window       | Admin             | 3     |
 | Registration Reports      | Admin             | 3     |
 | Manage Exams and Date Sheet | Admin           | 4     |
