@@ -9,117 +9,149 @@ run registration windows, challans, exams and results.
 
 The official brief is in [`CITE_2026_Web_Competition.pdf`](CITE_2026_Web_Competition.pdf).
 Every rubric line is mapped to a phase and a test in
-[`docs/CITE-2026-rubric.md`](docs/CITE-2026-rubric.md). That file is the working
-checklist and the demo script.
+[`docs/CITE-2026-rubric.md`](docs/CITE-2026-rubric.md).
 
 ## Status
 
-| Phase | Scope                                                                 | State       |
-| ----- | --------------------------------------------------------------------- | ----------- |
-| 1     | Dashboard UI, visual identity, responsive shell                       | Complete    |
-| 2     | Authentication, roles, fee and challan module, Verify Challan         | Not started |
-| 3     | Course registration, waitlist, concurrency, load test                 | Not started |
-| 4     | Exams, date sheet, clash detection, online MCQ exam                   | Not started |
-| 5     | Results, CGPA, admin dashboard, CSV, polish, screenshots, ZIP         | Not started |
+| Phase | Scope                                                          | State            |
+| ----- | -------------------------------------------------------------- | ---------------- |
+| 1     | Dashboard UI, visual identity, responsive shell                | Complete         |
+| 2     | Database, seed, auth, roles, fees, Verify Challan, admin challans | Complete      |
+| 3     | Course registration, atomic seats, waitlist, drop, load test   | Core complete    |
+| 4     | Exams, date sheet, clash detection, online MCQ exam            | Not started      |
+| 5     | Results, CGPA, admin overview, CSV, screenshots, ZIP           | Not started      |
 
-Only Phase 1 is built. No backend exists yet.
+Admin window control, admin registration reports and CSV exist in the API. Their
+screens, plus exams and results, are the next work.
 
 ## Stack
 
 Frontend: React 19, Vite, TypeScript, Tailwind CSS v4, React Router, TanStack
 Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
 
-Backend (later phases): Node.js, Express, TypeScript, PostgreSQL, Prisma, Zod,
-bcrypt, JWT in HTTP-only cookies.
+Backend: Node.js, Express 5, TypeScript, PostgreSQL, Prisma 6, Zod, bcrypt, JWT
+in an HTTP-only cookie, express-rate-limit.
 
 ## Requirements
 
 - Node.js 20 or newer
 - npm 10 or newer
-- PostgreSQL 15 or newer (needed from Phase 2)
+- PostgreSQL is not installed system-wide: the project runs a real PostgreSQL
+  server from npm (`embedded-postgres`), so no root access is needed.
 
-## Install and run
+## Setup and run
+
+Use three terminals.
 
 ```bash
+# 1. Database (real PostgreSQL, data kept in backend/.pgdata)
+cd backend
+npm install
+npm run db:start
+
+# 2. API
+cd backend
+npm run db:push
+npm run db:seed
+npm run dev            # http://localhost:5000
+
+# 3. Frontend
 cd frontend
 npm install
-npm run dev
+npm run dev            # http://localhost:3000
 ```
 
-The app runs on http://localhost:3000.
+The frontend proxies `/api` to the API, so cookies stay first-party.
 
-Build and type check:
+Any PostgreSQL works too: copy `.env.example` to `backend/.env`, set
+`DATABASE_URL`, and skip `db:start`.
+
+### Build and checks
 
 ```bash
-cd frontend && npm run build
+cd frontend && npm run build        # typecheck + production build
+cd backend && npm run typecheck
+cd backend && npm test              # 14 API tests
 ```
+
+## Demo accounts
+
+| Role    | Login                              | Password       | Notes                    |
+| ------- | ---------------------------------- | -------------- | ------------------------ |
+| Student | `fatir.imtiaz@orbit.edu`           | `Orbit@123`    | Fee paid, can register   |
+| Student | `hamza.tariq@orbit.edu`            | `Orbit@123`    | Fee unpaid               |
+| Student | `bilal.ahmad@orbit.edu`            | `Orbit@123`    | Fee unpaid, defaulter    |
+| Admin   | `admin@orbit.edu`                  | `Orbit@Admin1` | Challan management       |
+
+Roll-number login also works, e.g. `CIIT/SP24/BSCS-0142`.
+
+Paid challan for the public Verify page: `ORB-S5-2026-0001` with code
+`ORB-0001-PAID`. Unknown numbers show the invalid result.
+
+## Load test
+
+```bash
+cd backend && npm run load-test
+```
+
+It creates 50 students with paid challans, opens registration, then fires 50
+simultaneous requests at a course with exactly 5 seats. It prints the outcome and
+exits non-zero if the result is wrong. Measured result:
+
+```
+Registered successfully: 5
+Waitlisted:             45
+Failed:                 0
+Course capacity:        5
+Final enrolled count:   5
+Overbooked:             0
+PASS: exactly 5 seats were given out, no overbooking.
+```
+
+Rate limiting is keyed per student, so it cannot hide an overbooking bug.
+
+## Load-handling techniques
+
+1. **Indexes** on `rollNumber`, `email`, `challanNumber`, course `code`,
+   `studentId`, `courseId`, `examId` and status columns.
+2. **Pagination and filtering** on challans, courses and admin registration lists.
+3. **Short-lived caching** of the course list (5 seconds), cleared on any seat
+   change.
+4. **Rate limiting** on login, payment, verification and registration endpoints.
+5. **Lightweight responses** built with Prisma `select`, only fields the page uses.
+6. **Conditional seat updates** (`UPDATE … WHERE enrolledCount < totalSeats`) in a
+   transaction, which is what prevents overbooking.
+7. **Loading, retry and error states** on every data screen, with toasts and
+   disabled buttons during requests.
+
+## Grading scale (planned, shown on Results page in Phase 5)
+
+A+ 4.00 (90+), A 3.75 (85–89), A- 3.50 (80–84), B+ 3.25 (75–79), B 3.00 (70–74),
+B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00 (below 50).
 
 ## Project layout
 
 ```
-backend/                 API and load test (added in Phase 2)
-frontend/                React application
-  src/
-    assets/images/       Optimised hero, quote and album artwork (WebP)
-    components/
-      brand/             Orbit logo mark and robot mascot (SVG)
-      dashboard/         Dashboard cards
-      layout/            Sidebar, topbar, mobile header, bottom nav, shell
-      music/             Player state and both player layouts
-      ui/                Card, Button, Badge primitives
-    config/              Navigation definitions
-    data/                Mock data for Phase 1
-    hooks/               Small shared hooks
-    lib/                 Utilities
-    pages/               Route screens
-docs/                    Rubric map and demo checklist
-mockups/                 Reference designs supplied for Phase 1
-screenshots/             Submission screenshots (final phase)
-.env.example             Environment template
+backend/
+  prisma/schema.prisma   All eight tables, indexes and constraints
+  prisma/seed.ts         10 students, 2 unpaid, 1 defaulter, admin, 8 courses,
+                         6 exams with one clash, 1 quiz with 12 questions
+  scripts/db-start.ts    Local PostgreSQL without root
+  scripts/load-test.ts   The 50-student concurrency proof
+  src/routes/            auth, fees, courses, registrations, admin
+  test/api.test.ts       14 API tests
+frontend/src/
+  components/            UI primitives, dashboard cards, layout, admin, music
+  pages/                 Login, Verify Challan, Dashboard, Registration,
+                         My Courses, Fees, admin pages
+docs/CITE-2026-rubric.md Rubric, API and edge-case checklist
 ```
-
-## What Phase 1 includes
-
-- Desktop sidebar with the active gradient state, notification counts and the
-  Orbit AI entry, plus a bespoke SVG robot mascot.
-- Top bar with a search field that answers to Ctrl/Cmd + K, a notification
-  dropdown with a real unread count, and a profile menu.
-- Cinematic campus hero with a live greeting, parallax artwork and three
-  statistic cards.
-- Today's schedule timeline, academic overview (CGPA ring plus a semester GPA
-  chart with axis labels, a legend and a plain-language caption), quick actions.
-- Personal to-do list with add, complete and delete, priority markers, a progress
-  bar and persistence in `localStorage`.
-- Announcements, upcoming exams with a live countdown, and the motivational card.
-- Persistent music player: a glass bar on desktop and a compact card on phones.
-  Playback is simulated; every control changes real state and the timer runs.
-- Mobile layout with its own content order, fixed bottom navigation and a glowing
-  central Orbit button. Checked at 360, 375, 390, 414, 834 and 1440 px.
-- Reduced-motion support through the OS setting.
-
-## Data
-
-All dashboard numbers and names are fictional placeholder data in
-`frontend/src/data/dashboard.ts`. Phase 2 replaces these exports with API hooks.
-Routes for modules that are not built yet show an honest status page instead of
-invented data.
-
-## Design tokens
-
-Color, type, radius, elevation and motion values live in `frontend/src/index.css`
-under `@theme`. Components use these tokens only, so the interface stays
-consistent.
-
-## Planned grading scale
-
-A+ 4.00 (90+), A 3.75 (85–89), A- 3.50 (80–84), B+ 3.25 (75–79), B 3.00 (70–74),
-B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00 (below
-50). It will also appear on the results page.
 
 ## Known limitations
 
-- No backend, database, login or real fee data yet.
+- Exams, date sheet, results and CGPA screens are not built yet (Phases 4–5).
+- Admin window and registration-report screens are not built; the API exists.
 - Music playback is visual only; no audio is streamed.
-- The bundle includes Recharts up front, so the first load is larger than it
-  needs to be. Code splitting is planned with the results phase.
-- Sign out and other auth actions are disabled until Phase 2.
+- The frontend bundle includes Recharts up front, so first load is heavier than
+  needed. Code splitting is planned.
+- The database process must be running before the API; `npm run db:start` is step 1.

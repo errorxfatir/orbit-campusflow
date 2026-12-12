@@ -9,7 +9,6 @@ import {
   Library,
   Megaphone,
   MessageSquare,
-  Receipt,
   Settings,
   UserRound,
   Users,
@@ -18,6 +17,9 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { AdminShell } from '@/components/layout/AdminShell'
 import { AppShell } from '@/components/layout/AppShell'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { FeesPage } from '@/pages/FeesPage'
+import { MyCoursesPage } from '@/pages/MyCoursesPage'
+import { RegistrationPage } from '@/pages/RegistrationPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { ModulePage } from '@/pages/ModulePage'
 import { MorePage } from '@/pages/MorePage'
@@ -121,14 +123,10 @@ export default function App() {
           path="exams"
           element={later('Exams', 'Your date sheet, exam rooms and online papers.', CalendarDays)}
         />
-        <Route
-          path="fees"
-          element={later(
-            'Fees',
-            'Full fee history, challan receipts and payment records.',
-            Receipt,
-          )}
-        />
+        <Route path="fees" element={<FeesPage />} />
+        <Route path="registration" element={<RegistrationPage />} />
+        <Route path="my-courses" element={<MyCoursesPage />} />
+        <Route path="academics" element={<Navigate to="/registration" replace />} />
         <Route path="more" element={<MorePage />} />
         <Route
           path="search"

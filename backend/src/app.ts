@@ -5,7 +5,9 @@ import { env } from './config/env.js'
 import { errorHandler, notFoundHandler } from './lib/errors.js'
 import adminRouter from './routes/admin.js'
 import authRouter from './routes/auth.js'
+import coursesRouter from './routes/courses.js'
 import feesRouter from './routes/fees.js'
+import registrationsRouter from './routes/registrations.js'
 
 export function createApp() {
   const app = express()
@@ -28,6 +30,8 @@ export function createApp() {
 
   app.use('/api/auth', authRouter)
   app.use('/api/fees', feesRouter)
+  app.use('/api/courses', coursesRouter)
+  app.use('/api/registrations', registrationsRouter)
   app.use('/api/admin', adminRouter)
 
   app.use(notFoundHandler)

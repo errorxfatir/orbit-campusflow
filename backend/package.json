@@ -10,6 +10,7 @@
     "db:start": "tsx scripts/db-start.ts",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "load-test": "tsx scripts/load-test.ts",
     "test": "vitest run"
   },
   "prisma": {
