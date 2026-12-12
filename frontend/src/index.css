@@ -199,3 +199,38 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Printable date sheet: drop the app chrome and force dark text on white. */
+@media print {
+  aside,
+  header,
+  nav,
+  footer,
+  [role='dialog'] {
+    display: none !important;
+  }
+
+  body,
+  .bg-void,
+  .glass,
+  .glass-raised {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  * {
+    color: #111111 !important;
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .text-gradient {
+    -webkit-text-fill-color: #111111 !important;
+  }
+}

@@ -59,13 +59,14 @@ const examPlan: {
   room: string
   totalMarks: number
 }[] = [
-  { id: 'exam-os-mid', code: 'CSC301', title: 'Operating Systems — Midterm', type: 'midterm', date: '2026-12-20T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
-  { id: 'exam-db-mid', code: 'CSC302', title: 'Database Systems — Midterm', type: 'midterm', date: '2026-12-21T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
-  { id: 'exam-web-mid', code: 'CSC303', title: 'Web Engineering — Midterm', type: 'midterm', date: '2026-12-22T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 2', totalMarks: 50 },
-  { id: 'exam-daa-mid', code: 'CSC304', title: 'Algorithms — Midterm', type: 'midterm', date: '2026-12-23T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
-  // Deliberate clash: same room and time as the Algorithms midterm.
-  { id: 'exam-net-mid', code: 'CSC305', title: 'Computer Networks — Midterm', type: 'midterm', date: '2026-12-23T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
-  { id: 'exam-ai-mid', code: 'CSC306', title: 'Artificial Intelligence — Midterm', type: 'midterm', date: '2026-12-24T00:00:00+05:00', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 3', totalMarks: 50 },
+  { id: 'exam-os-mid', code: 'CSC301', title: 'Operating Systems — Midterm', type: 'midterm', date: '2026-12-20T00:00:00Z', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
+  { id: 'exam-db-mid', code: 'CSC302', title: 'Database Systems — Midterm', type: 'midterm', date: '2026-12-21T00:00:00Z', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
+  { id: 'exam-web-mid', code: 'CSC303', title: 'Web Engineering — Midterm', type: 'midterm', date: '2026-12-22T00:00:00Z', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 2', totalMarks: 50 },
+  { id: 'exam-daa-mid', code: 'CSC304', title: 'Algorithms — Midterm', type: 'midterm', date: '2026-12-23T00:00:00Z', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 1', totalMarks: 50 },
+  // Same day as Algorithms, later slot: no room clash. Move it to 09:00 to see
+  // the clash check block publication.
+  { id: 'exam-net-mid', code: 'CSC305', title: 'Computer Networks — Midterm', type: 'midterm', date: '2026-12-23T00:00:00Z', startTime: '14:00', durationMinutes: 120, room: 'Exam Hall 3', totalMarks: 50 },
+  { id: 'exam-ai-mid', code: 'CSC306', title: 'Artificial Intelligence — Midterm', type: 'midterm', date: '2026-12-24T00:00:00Z', startTime: '09:00', durationMinutes: 120, room: 'Exam Hall 3', totalMarks: 50 },
 ]
 
 const quizQuestions = [
@@ -258,7 +259,7 @@ async function main() {
         durationMinutes: exam.durationMinutes,
         room: exam.room,
         totalMarks: exam.totalMarks,
-        isDateSheetPublished: false,
+        isDateSheetPublished: true,
         isResultPublished: false,
         revised: false,
       },
@@ -272,6 +273,7 @@ async function main() {
         durationMinutes: exam.durationMinutes,
         room: exam.room,
         totalMarks: exam.totalMarks,
+        isDateSheetPublished: true,
       },
     })
   }
@@ -319,6 +321,49 @@ async function main() {
     create: { semester: SEMESTER, startTime: windowStart, endTime: windowEnd, isOpen: true },
   })
 
+  // Demo registrations so the student dashboard, date sheet and results have content.
+  const demoStudent = await prisma.user.findUniqueOrThrow({
+    where: { email: 'fatir.imtiaz@orbit.edu' },
+  })
+  const demoCourses = await prisma.course.findMany({
+    where: { code: { in: ['CSC301', 'CSC302', 'CSC303', 'CSC305'] } },
+  })
+  for (const course of demoCourses) {
+    await prisma.registration.upsert({
+      where: { studentId_courseId: { studentId: demoStudent.id, courseId: course.id } },
+      update: { status: 'registered', waitlistPosition: null },
+      create: { studentId: demoStudent.id, courseId: course.id, status: 'registered' },
+    })
+  }
+
+  for (const course of await prisma.course.findMany({ select: { id: true } })) {
+    const enrolled = await prisma.registration.count({
+      where: { courseId: course.id, status: 'registered' },
+    })
+    await prisma.course.update({ where: { id: course.id }, data: { enrolledCount: enrolled } })
+  }
+
+  // A fresh online quiz on every seed, so the demo account can take it again.
+  await prisma.examAttempt.deleteMany({
+    where: { examId: 'exam-db-quiz', studentId: demoStudent.id },
+  })
+  await prisma.result.deleteMany({ where: { examId: 'exam-db-quiz', studentId: demoStudent.id } })
+
+  // One graded, published paper so the results page shows a real GPA on first login.
+  await prisma.exam.update({ where: { id: 'exam-os-mid' }, data: { isResultPublished: true } })
+  await prisma.result.upsert({
+    where: { examId_studentId: { examId: 'exam-os-mid', studentId: demoStudent.id } },
+    update: { marks: 41, grade: 'A-' },
+    create: {
+      examId: 'exam-os-mid',
+      studentId: demoStudent.id,
+      marks: 41,
+      totalMarks: 50,
+      grade: 'A-',
+      semester: SEMESTER,
+    },
+  })
+
   for (const student of seenStudents) {
     await prisma.notification.createMany({
       data: [
@@ -337,7 +382,7 @@ async function main() {
   console.log(`  Students: ${seenStudents.length} (2 unpaid, 1 defaulter)`)
   console.log(`  Admin: ${admin.email}`)
   console.log(`  Courses: ${courses.length} (CSC306 has 5 seats, HUM301 has 3)`)
-  console.log('  Exams: 6 scheduled (one deliberate room clash) + 1 online quiz with 12 questions')
+  console.log('  Exams: 6 on the published date sheet + 1 online quiz with 12 questions')
   console.log('  Registration window: OPEN for semester 5')
   console.log('')
   console.log('Demo logins:')

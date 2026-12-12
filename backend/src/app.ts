@@ -4,10 +4,13 @@ import cookieParser from 'cookie-parser'
 import { env } from './config/env.js'
 import { errorHandler, notFoundHandler } from './lib/errors.js'
 import adminRouter from './routes/admin.js'
+import adminAcademicRouter from './routes/admin-academic.js'
 import authRouter from './routes/auth.js'
+import examsRouter from './routes/exams.js'
 import coursesRouter from './routes/courses.js'
 import feesRouter from './routes/fees.js'
 import registrationsRouter from './routes/registrations.js'
+import resultsRouter from './routes/results.js'
 
 export function createApp() {
   const app = express()
@@ -32,7 +35,10 @@ export function createApp() {
   app.use('/api/fees', feesRouter)
   app.use('/api/courses', coursesRouter)
   app.use('/api/registrations', registrationsRouter)
+  app.use('/api/exams', examsRouter)
+  app.use('/api/results', resultsRouter)
   app.use('/api/admin', adminRouter)
+  app.use('/api/admin', adminAcademicRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

@@ -17,12 +17,12 @@ Every rubric line is mapped to a phase and a test in
 | ----- | -------------------------------------------------------------- | ---------------- |
 | 1     | Dashboard UI, visual identity, responsive shell                | Complete         |
 | 2     | Database, seed, auth, roles, fees, Verify Challan, admin challans | Complete      |
-| 3     | Course registration, atomic seats, waitlist, drop, load test   | Core complete    |
-| 4     | Exams, date sheet, clash detection, online MCQ exam            | Not started      |
-| 5     | Results, CGPA, admin overview, CSV, screenshots, ZIP           | Not started      |
+| 3     | Course registration, atomic seats, waitlist, drop, load test   | Complete         |
+| 4     | Exams, date sheet, clash detection, online MCQ exam            | Complete         |
+| 5     | Results, CGPA, admin overview, CSV, screenshots, ZIP           | Complete         |
 
-Admin window control, admin registration reports and CSV exist in the API. Their
-screens, plus exams and results, are the next work.
+All screens in the brief are built. The API test suite has 22 tests; `npm test`
+in `backend/` runs them against a real PostgreSQL database.
 
 ## Stack
 
@@ -71,7 +71,7 @@ Any PostgreSQL works too: copy `.env.example` to `backend/.env`, set
 ```bash
 cd frontend && npm run build        # typecheck + production build
 cd backend && npm run typecheck
-cd backend && npm test              # 14 API tests
+cd backend && npm test              # 22 API tests
 ```
 
 ## Demo accounts
@@ -124,7 +124,56 @@ Rate limiting is keyed per student, so it cannot hide an overbooking bug.
 7. **Loading, retry and error states** on every data screen, with toasts and
    disabled buttons during requests.
 
-## Grading scale (planned, shown on Results page in Phase 5)
+## Exams and date sheet
+
+- The date sheet is personalized: only registered courses, sorted by date, with a
+  **Print** button and print styles that drop the app chrome.
+- Online papers do not appear as room entries. They are listed on **Exams** with
+  their window and a **Take exam** action.
+- Entry is blocked with *Exam entry blocked: fee unpaid* when the challan is not
+  paid, and with *not registered* when the course is not on the student's list.
+- The server owns the clock. An attempt stores `startedAt`; the deadline is
+  `min(startedAt + duration, closesAt)`. A refresh restores answers and the timer.
+- Answers autosave with a debounced PATCH. The answer key never leaves the server
+  before submission. At zero the client submits, and a late manual submit gets
+  `409 DEADLINE_PASSED` after the server stores the last saved answers.
+- Grading happens on submit. Results reach the student only after an admin
+  publishes the exam.
+- Admins publish the date sheet from **Admin → Exams & date sheet**. Publishing
+  runs the clash check and refuses while a room or student-group clash exists;
+  editing a published exam marks it revised and notifies students.
+
+## Results and CGPA
+
+Results are computed from published exams only, and only for the signed-in
+student. Multiple exams for one course are summed into one course percentage, so
+the credit hours count once. Semester GPA is credit-weighted; CGPA runs across
+semesters in order. The page shows the grading scale so the numbers are checkable.
+
+## Screenshots
+
+`screenshots/` holds 16 captures at 1440 px:
+
+| File | Screen |
+| ---- | ------ |
+| `01-dashboard.png` | Student dashboard |
+| `02-login.png` | Login |
+| `03-registration.png` | Course registration |
+| `04-my-courses.png` | My courses |
+| `05-fees.png` | Fee and challan |
+| `06-date-sheet.png` | Printable date sheet |
+| `07-exams.png` | Online exams |
+| `08-results.png` | Results and CGPA |
+| `09-exam-taking.png` | Exam in progress with server timer |
+| `10-admin-overview.png` | Admin overview |
+| `11-admin-challans.png` | Challan management |
+| `12-admin-registrations.png` | Registration reports |
+| `13-admin-window.png` | Registration window |
+| `14-admin-exams.png` | Exams and date sheet |
+| `15-admin-results.png` | Results management |
+| `16-verify-challan.png` | Public Verify Challan |
+
+## Grading scale (shown on the Results page)
 
 A+ 4.00 (90+), A 3.75 (85–89), A- 3.50 (80–84), B+ 3.25 (75–79), B 3.00 (70–74),
 B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00 (below 50).
@@ -135,23 +184,33 @@ B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00
 backend/
   prisma/schema.prisma   All eight tables, indexes and constraints
   prisma/seed.ts         10 students, 2 unpaid, 1 defaulter, admin, 8 courses,
-                         6 exams with one clash, 1 quiz with 12 questions
+                         a published date sheet with 6 exams, 1 online quiz
+                         with 12 questions, demo registrations and one result
   scripts/db-start.ts    Local PostgreSQL without root
   scripts/load-test.ts   The 50-student concurrency proof
-  src/routes/            auth, fees, courses, registrations, admin
-  test/api.test.ts       14 API tests
+  src/lib/academics.ts   Time, clash detection, grading, GPA/CGPA
+  src/routes/            auth, fees, courses, registrations, exams, results,
+                         admin, admin-academic
+  test/api.test.ts       14 API tests (auth, fees, roles, challans)
+  test/academics.test.ts 8 tests (date sheet, exam entry, grading, GPA, clash)
 frontend/src/
   components/            UI primitives, dashboard cards, layout, admin, music
   pages/                 Login, Verify Challan, Dashboard, Registration,
-                         My Courses, Fees, admin pages
+                         My Courses, Fees, Date Sheet, Exams, Take Exam,
+                         Results, admin pages
 docs/CITE-2026-rubric.md Rubric, API and edge-case checklist
+screenshots/             16 captures used in the submission
 ```
 
-## Known limitations
+## Known limitations and improvements
 
-- Exams, date sheet, results and CGPA screens are not built yet (Phases 4–5).
-- Admin window and registration-report screens are not built; the API exists.
+- Payments are simulated by design; no gateway is called.
+- The online quiz is graded on the server at submit. There is no question bank
+  editor in the UI: admins create exams through the API (`POST /api/admin/exams`),
+  and the seed ships one 12-question paper.
+- Exam dates are date-only values shown in UTC so a browser time zone cannot
+  shift them; times are entered as 24-hour strings.
 - Music playback is visual only; no audio is streamed.
 - The frontend bundle includes Recharts up front, so first load is heavier than
-  needed. Code splitting is planned.
+  needed. Code splitting is the next performance step.
 - The database process must be running before the API; `npm run db:start` is step 1.

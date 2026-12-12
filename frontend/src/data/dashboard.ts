@@ -61,7 +61,7 @@ export const student = {
 }
 
 export const heroStats = [
-  { id: 'cgpa', label: 'CGPA', shortLabel: 'CGPA', value: '3.37', helper: '+0.12', tone: 'violet' as const },
+  { id: 'cgpa', label: 'CGPA', shortLabel: 'CGPA', value: '3.50', helper: '+0.25', tone: 'violet' as const },
   {
     id: 'events',
     label: 'Upcoming events',
@@ -116,15 +116,15 @@ export const semesterPerformance = [
   { semester: 'Sem 2', short: 'S2', gpa: 3.21 },
   { semester: 'Sem 3', short: 'S3', gpa: 3.16 },
   { semester: 'Sem 4', short: 'S4', gpa: 3.25 },
-  { semester: 'Sem 5', short: 'S5', gpa: 3.37 },
+  { semester: 'Sem 5', short: 'S5', gpa: 3.5 },
 ]
 
 export const academicSummary = {
-  cgpa: 3.37,
+  cgpa: 3.5,
   maxCgpa: 4,
   targetCgpa: 3.5,
   lastSemesterGpa: 3.25,
-  improvement: 0.12,
+  improvement: 0.25,
   creditsCompleted: 78,
 }
 

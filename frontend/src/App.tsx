@@ -3,7 +3,6 @@ import {
   BookOpen,
   CalendarDays,
   CalendarCheck2,
-  ClipboardList,
   FileText,
   GraduationCap,
   Library,
@@ -17,6 +16,10 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { AdminShell } from '@/components/layout/AdminShell'
 import { AppShell } from '@/components/layout/AppShell'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { DateSheetPage } from '@/pages/DateSheetPage'
+import { ExamsPage } from '@/pages/ExamsPage'
+import { ResultsPage } from '@/pages/ResultsPage'
+import { TakeExamPage } from '@/pages/TakeExamPage'
 import { FeesPage } from '@/pages/FeesPage'
 import { MyCoursesPage } from '@/pages/MyCoursesPage'
 import { RegistrationPage } from '@/pages/RegistrationPage'
@@ -25,6 +28,10 @@ import { ModulePage } from '@/pages/ModulePage'
 import { MorePage } from '@/pages/MorePage'
 import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
 import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
+import { AdminExamsPage } from '@/pages/admin/AdminExamsPage'
+import { AdminRegistrationsPage } from '@/pages/admin/AdminRegistrationsPage'
+import { AdminResultsPage } from '@/pages/admin/AdminResultsPage'
+import { AdminWindowPage } from '@/pages/admin/AdminWindowPage'
 import { ChallanManagementPage } from '@/pages/admin/ChallanManagementPage'
 
 const later = (title: string, description: string, icon: typeof BookOpen) => (
@@ -119,10 +126,9 @@ export default function App() {
             MessageSquare,
           )}
         />
-        <Route
-          path="exams"
-          element={later('Exams', 'Your date sheet, exam rooms and online papers.', CalendarDays)}
-        />
+        <Route path="exams" element={<ExamsPage />} />
+        <Route path="datesheet" element={<DateSheetPage />} />
+        <Route path="results" element={<ResultsPage />} />
         <Route path="fees" element={<FeesPage />} />
         <Route path="registration" element={<RegistrationPage />} />
         <Route path="my-courses" element={<MyCoursesPage />} />
@@ -137,6 +143,15 @@ export default function App() {
           )}
         />
       </Route>
+
+      <Route
+        path="/exams/:examId/take"
+        element={
+          <ProtectedRoute roles={['student', 'teacher']}>
+            <TakeExamPage />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/admin"
@@ -160,38 +175,10 @@ export default function App() {
           path="courses"
           element={adminLater('Manage courses', 'Add courses, edit details and change seat counts.', BookOpen)}
         />
-        <Route
-          path="registrations"
-          element={adminLater(
-            'Registration reports',
-            'Registered and waitlisted students per course, with CSV export.',
-            ClipboardList,
-          )}
-        />
-        <Route
-          path="window"
-          element={adminLater(
-            'Registration window',
-            'Open or close registration and show students their assigned slot.',
-            CalendarDays,
-          )}
-        />
-        <Route
-          path="exams"
-          element={adminLater(
-            'Exams and date sheet',
-            'Create exams, detect clashes and publish the date sheet.',
-            FileText,
-          )}
-        />
-        <Route
-          path="results"
-          element={adminLater(
-            'Results management',
-            'Graded attempts, corrections and result publication.',
-            GraduationCap,
-          )}
-        />
+        <Route path="registrations" element={<AdminRegistrationsPage />} />
+        <Route path="window" element={<AdminWindowPage />} />
+        <Route path="exams" element={<AdminExamsPage />} />
+        <Route path="results" element={<AdminResultsPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

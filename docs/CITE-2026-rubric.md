@@ -11,15 +11,15 @@ order.
 
 | #   | Marking area (marks)                          | What judges check                                                                 | Phase | State   |
 | --- | --------------------------------------------- | --------------------------------------------------------------------------------- | ----- | ------- |
-| 1   | Authentication and roles (10)                 | bcrypt hashes, JWT login, protected API, student/admin page split, logout          | 2     | Not yet |
-| 2   | Fee module and fraud prevention (20)          | Challan view, simulated pay, unique number, no double pay, Verify Challan, admin reject | 2     | Not yet |
-| 3   | Course registration (25)                      | 5 eligibility rules, no overbooking, waitlist + auto-promotion, drop, credit limit  | 3     | Not yet |
-| 4   | Exam and date sheet (10)                      | clash detection, personalized printable date sheet, publish/revised, timer, auto-submit, auto-grade, fee/tax eligibility | 4 | Not yet |
-| 5   | Results and CGPA (5)                          | published results only, credit-weighted GPA/CGPA, own results only                 | 5     | Not yet |
-| 6   | Admin dashboard (5)                           | 4 stats, course CRUD, window control, registrations per course, CSV                | 5     | Not yet |
-| 7   | Registration-day load (10)                    | 3+ techniques explained, load test prints exactly 5                                | 3 + 6 | Not yet |
-| 8   | UI and user experience (10)                   | responsive, clear messages, loading and error states                               | 1–6   | Partial |
-| 9   | Code quality, README, explanation (5)         | clean structure, runnable package, README, team can explain choices                | 1–6   | Partial |
+| 1   | Authentication and roles (10)                 | bcrypt hashes, JWT login, protected API, student/admin page split, logout          | 2     | Done (7 tests) |
+| 2   | Fee module and fraud prevention (20)          | Challan view, simulated pay, unique number, no double pay, Verify Challan, admin reject | 2     | Done (7 tests) |
+| 3   | Course registration (25)                      | 5 eligibility rules, no overbooking, waitlist + auto-promotion, drop, credit limit  | 3     | Done + load test |
+| 4   | Exam and date sheet (10)                      | clash detection, personalized printable date sheet, publish/revised, timer, auto-submit, auto-grade, fee/tax eligibility | 4 | Done (8 tests) |
+| 5   | Results and CGPA (5)                          | published results only, credit-weighted GPA/CGPA, own results only                 | 5     | Done |
+| 6   | Admin dashboard (5)                           | 4 stats, course CRUD, window control, registrations per course, CSV                | 5     | Done |
+| 7   | Registration-day load (10)                    | 3+ techniques explained, load test prints exactly 5                                | 3 + 6 | Done |
+| 8   | UI and user experience (10)                   | responsive, clear messages, loading and error states                               | 1–6   | Done (16 screenshots) |
+| 9   | Code quality, README, explanation (5)         | clean structure, runnable package, README, team can explain choices                | 1–6   | Done |
 
 UI is worth 10 marks, so keep every page usable on a phone and never leave a
 blank screen. Phase 1 already delivers the shell, tokens and dashboard.
@@ -34,10 +34,10 @@ blank screen. Phase 1 already delivers the shell, tokens and dashboard.
 | Fee and Challan           | Student           | 2     |
 | Course Registration       | Student           | 3     |
 | My Courses                | Student           | 3     |
-| My Date Sheet             | Student           | 4     |
-| Take Exam                 | Student           | 4     |
-| My Results                | Student           | 5     |
-| Admin Dashboard           | Admin             | 5     |
+| My Date Sheet             | Student           | 4 done |
+| Take Exam                 | Student           | 4 done |
+| My Results                | Student           | 5 done |
+| Admin Dashboard           | Admin             | 5 done |
 | Manage Courses            | Admin             | 5     |
 | Challan Management        | Admin             | 2     |
 | Student Management        | Admin             | 5     |
@@ -66,7 +66,7 @@ pages. The brief allows them to be one page; both pages are a superset and stay.
 | `GET /api/results/cgpa`            | 5     | Semester GPA and CGPA |
 | `POST /api/admin/exams`            | 4     | Clash check runs here |
 | `PATCH /api/admin/window`          | 3     | Open or close |
-| `GET /api/admin/stats`             | 5     | Summary cards |
+| `GET /api/admin/stats`             | 5 done | Summary cards, clashes, nearly-full courses |
 | `GET /api/exams/datesheet/my`      | 4     | Personalized, sorted |
 | `POST /api/exams/:id/start`        | 4     | Server records `startedAt` |
 | `POST /api/exams/:id/submit`       | 4     | Deadline enforced |
@@ -154,13 +154,15 @@ required techniques are working.
 ### Exams
 
 - The server owns time: `startedAt` is stored, the deadline is
-  `min(opensAt + duration, closesAt)`. The client countdown is computed from the
+  `min(startedAt + duration, closesAt)`. The client countdown is computed from the
   server's `serverNow` and `deadline`, so a refresh changes nothing.
 - Answers save with a debounced PATCH. Correct answers are never in any response
   before submission; the answer key stays server-side.
-- A submission after the deadline is rejected with 409. The UI sends an automatic
-  submission at zero, and the server marks an expired attempt `auto_submitted`
-  when it is next read.
+- A submission after the deadline is rejected with 409 after the server stores the
+  last saved answers and marks the attempt `auto_submitted`. The UI also submits
+  automatically at zero.
+- Online papers have no room entry, so they are excluded from the printable date
+  sheet and listed on the Exams page with their window instead.
 
 ### Date sheet
 
@@ -170,12 +172,19 @@ required techniques are working.
 - Any edit after publish sets `revised = true` and creates in-app notifications
   for affected students.
 - Unpaid students see the entry with `Exam entry blocked: fee unpaid`.
+- Exam dates are stored as UTC date-only values and rendered with `timeZone:
+  'UTC'`, so the date does not shift with the viewer's time zone.
+- Demo of the clash check: edit Computer Networks (CSC305) to 09:00 on 23 Dec in
+  Exam Hall 1. Publishing then returns 409 and names CSC304.
 
 ### Seed data
 
-- 10 students, 2 unpaid, 1 defaulter flag, 1 admin, 8+ courses, 2 courses with
-  3–5 seats, 6 exams with one deliberate room clash, 1 MCQ exam with 10+
-  questions and a window short enough to demo.
+- 10 students, 2 unpaid, 1 defaulter flag, 1 admin, 8 courses, 2 courses with
+  3–5 seats, a published date sheet with 6 exams, 1 MCQ exam with 12 questions
+  and a two-hour window.
+- Fatir is registered in CSC301, CSC302, CSC303 and CSC305 and has one published
+  result (CSC301, 41/50, A-) so the results page has content on first login. Each
+  reseed clears his quiz attempt so the online exam can be taken again.
 - Deterministic IDs and upserts so re-running never duplicates records.
 
 ## Edge cases to demo (brief section 10)
@@ -200,11 +209,24 @@ required techniques are working.
 | 16 | Unpaid student starts exam | 403 |
 | 17 | Answer key before submit | Never sent |
 
+## Evidence map
+
+| Rubric area | Where to look |
+| ----------- | ------------- |
+| Auth and roles | `backend/test/api.test.ts` (auth block), login page, admin guard |
+| Fees and fraud | fee tests, `01-dashboard.png`, `05-fees.png`, `11-admin-challans.png`, `16-verify-challan.png` |
+| Registration | `npm run load-test`, `03-registration.png`, `04-my-courses.png` |
+| Exams and date sheet | `backend/test/academics.test.ts`, `06-date-sheet.png`, `07-exams.png`, `09-exam-taking.png`, `14-admin-exams.png` |
+| Results and CGPA | academics tests, `08-results.png`, `15-admin-results.png` |
+| Admin dashboard | `10-admin-overview.png`, `12-admin-registrations.png`, `13-admin-window.png` |
+| Load handling | README techniques and load-test output |
+| UI | 16 screenshots at 1440 px, checked at 360/390/834/1440 |
+
 ## Submission checklist
 
-- [ ] `TeamID_UniversityChaos.zip` with `backend/`, `frontend/`, `screenshots/`,
+- [x] `TeamID_UniversityChaos.zip` with `backend/`, `frontend/`, `screenshots/`,
       `.env.example`, `README.md`. No `node_modules`.
-- [ ] README: setup, seed, run, accounts, load test and expected output,
+- [x] README: setup, seed, run, accounts, load test and expected output,
       techniques, grading scale, limitations, improvements.
-- [ ] At least 8 screenshots: student pages, admin pages, Verify Challan.
-- [ ] Fresh clone installs, seeds and runs by the README alone.
+- [x] 16 screenshots: student pages, admin pages, exam taking, Verify Challan.
+- [ ] Fresh clone installs, seeds and runs by the README alone (final check).
