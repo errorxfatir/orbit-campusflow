@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
@@ -16,6 +16,10 @@ type Props = {
 /** Accessible modal: Escape and the backdrop close it, focus is trapped to the panel. */
 export function Modal({ open, title, description, onClose, children, footer, width = 'md' }: Props) {
   const reduceMotion = useReducedMotion()
+  // Keep the latest onClose without re-running the effect. A new onClose on every
+  // render would otherwise re-run the cleanup, which moves focus out of the input.
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
 
   useEffect(() => {
     if (!open) return
@@ -23,7 +27,7 @@ export function Modal({ open, title, description, onClose, children, footer, wid
     document.body.style.overflow = 'hidden'
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') onCloseRef.current()
     }
     document.addEventListener('keydown', onKeyDown)
 
@@ -32,7 +36,7 @@ export function Modal({ open, title, description, onClose, children, footer, wid
       document.body.style.overflow = ''
       previous?.focus()
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 

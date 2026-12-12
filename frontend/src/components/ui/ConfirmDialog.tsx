@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { AlertTriangle, Loader2, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -26,6 +26,11 @@ export function ConfirmDialog({
   onCancel,
 }: Props) {
   const reduceMotion = useReducedMotion()
+  // Refs keep the effect from re-running (and restoring focus) on every render.
+  const onCancelRef = useRef(onCancel)
+  const pendingRef = useRef(pending)
+  onCancelRef.current = onCancel
+  pendingRef.current = pending
 
   useEffect(() => {
     if (!open) return
@@ -33,7 +38,7 @@ export function ConfirmDialog({
     document.body.style.overflow = 'hidden'
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !pending) onCancel()
+      if (event.key === 'Escape' && !pendingRef.current) onCancelRef.current()
     }
     document.addEventListener('keydown', onKeyDown)
 
@@ -42,7 +47,7 @@ export function ConfirmDialog({
       document.body.style.overflow = ''
       previous?.focus()
     }
-  }, [open, pending, onCancel])
+  }, [open])
 
   if (!open) return null
 

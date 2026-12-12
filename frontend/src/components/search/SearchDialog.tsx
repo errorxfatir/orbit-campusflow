@@ -17,6 +17,9 @@ export function SearchDialog({ open, onClose }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [term, setTerm] = useState('')
   const [debounced, setDebounced] = useState('')
+  // A new onClose on every render would reset the box and drop the typed text.
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
 
   useEffect(() => {
     const id = window.setTimeout(() => setDebounced(term.trim()), 220)
@@ -29,7 +32,7 @@ export function SearchDialog({ open, onClose }: Props) {
     setDebounced('')
     const id = window.setTimeout(() => inputRef.current?.focus(), 40)
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') onCloseRef.current()
     }
     document.addEventListener('keydown', onKeyDown)
     document.body.style.overflow = 'hidden'
@@ -38,7 +41,7 @@ export function SearchDialog({ open, onClose }: Props) {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = ''
     }
-  }, [open, onClose])
+  }, [open])
 
   const courses = useQuery({
     queryKey: ['search', 'courses', debounced],
