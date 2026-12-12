@@ -1,0 +1,202 @@
+// Orbit / CampusFlow — PostgreSQL schema
+// Prisma 6, provider postgresql. Run `npm run db:push` to apply.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  student
+  admin
+  teacher
+}
+
+enum RegistrationStatus {
+  registered
+  waitlisted
+  dropped
+}
+
+enum ChallanStatus {
+  generated
+  paid
+  rejected
+}
+
+enum ExamType {
+  midterm
+  final
+}
+
+enum AttemptStatus {
+  in_progress
+  submitted
+  auto_submitted
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  rollNumber    String   @unique
+  email         String   @unique
+  passwordHash  String
+  role          Role     @default(student)
+  semester      Int
+  department    String
+  isFeeDefaulter Boolean @default(false)
+  createdAt     DateTime @default(now())
+
+  challans       Challan[]
+  registrations  Registration[]
+  attempts       ExamAttempt[]
+  results        Result[]
+  notifications  Notification[]
+
+  @@index([role])
+  @@index([semester])
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  title        String
+  creditHours  Int
+  semester     Int
+  department   String
+  totalSeats   Int
+  enrolledCount Int     @default(0)
+  createdAt    DateTime @default(now())
+
+  registrations Registration[]
+  exams         Exam[]
+
+  @@index([semester, department])
+  @@index([code])
+}
+
+model Registration {
+  id         String             @id @default(cuid())
+  studentId  String
+  courseId   String
+  status     RegistrationStatus @default(registered)
+  waitlistPosition Int?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  student User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  // One row per student and course. Re-registering after a drop revives the row.
+  @@unique([studentId, courseId])
+  @@index([courseId, status])
+  @@index([studentId, status])
+}
+
+model Challan {
+  id               String        @id @default(cuid())
+  challanNumber    String        @unique
+  studentId        String
+  amount           Int
+  status           ChallanStatus @default(generated)
+  paidAt           DateTime?
+  verificationCode String?       @unique
+  dueDate          DateTime
+  semester         Int
+  createdAt        DateTime      @default(now())
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, semester])
+  @@index([status])
+  @@index([challanNumber])
+}
+
+model Result {
+  id          String   @id @default(cuid())
+  examId      String
+  studentId   String
+  marks       Int
+  totalMarks  Int
+  grade       String
+  semester    Int
+  publishedAt DateTime @default(now())
+
+  exam    Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+  @@index([studentId])
+  @@index([examId])
+}
+
+model RegistrationWindow {
+  id        String   @id @default(cuid())
+  semester  Int      @unique
+  startTime DateTime
+  endTime   DateTime
+  isOpen    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model Exam {
+  id                  String   @id @default(cuid())
+  courseId            String
+  title               String
+  type                ExamType
+  date                DateTime
+  startTime           String // "10:00", 24-hour, local campus time
+  durationMinutes     Int
+  room                String
+  totalMarks          Int
+  questions           Json?
+  opensAt             DateTime?
+  closesAt            DateTime?
+  isDateSheetPublished Boolean @default(false)
+  isResultPublished   Boolean  @default(false)
+  revised             Boolean  @default(false)
+  createdAt           DateTime @default(now())
+
+  course  Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  attempts ExamAttempt[]
+  results  Result[]
+
+  @@index([courseId])
+  @@index([isDateSheetPublished])
+}
+
+model ExamAttempt {
+  id          String       @id @default(cuid())
+  examId      String
+  studentId   String
+  answers     Json         @default("[]")
+  startedAt   DateTime     @default(now())
+  submittedAt DateTime?
+  score       Int?
+  status      AttemptStatus @default(in_progress)
+
+  exam    Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+  @@index([studentId])
+  @@index([examId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  type      String    @default("info")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

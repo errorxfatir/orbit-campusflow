@@ -1,20 +1,32 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, GraduationCap, LogOut, Settings, UserRound } from 'lucide-react'
+import {
+  ChevronDown,
+  GraduationCap,
+  Loader2,
+  LogOut,
+  Receipt,
+  Settings,
+  UserRound,
+} from 'lucide-react'
 import { NotificationBell } from '@/components/layout/NotificationBell'
-import { student } from '@/data/dashboard'
 import { useDismiss } from '@/hooks/useDismiss'
+import { useLogout, useMe } from '@/hooks/useAuth'
+import { initialsOf } from '@/lib/format'
 
 const menuItems = [
   { label: 'My profile', to: '/profile', icon: UserRound },
+  { label: 'Fee and challan', to: '/fees', icon: Receipt },
   { label: 'My grades', to: '/grades', icon: GraduationCap },
   { label: 'Settings', to: '/settings', icon: Settings },
 ]
 
-/** Search, notifications and the profile dropdown for desktop. */
+/** Notifications and the profile dropdown for desktop. */
 export function ProfileMenu() {
   const [open, setOpen] = useState(false)
   const ref = useDismiss<HTMLDivElement>(open, () => setOpen(false))
+  const { data: user } = useMe()
+  const logout = useLogout()
 
   return (
     <div className="flex items-center gap-1.5" ref={ref}>
@@ -26,27 +38,26 @@ export function ProfileMenu() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-haspopup="menu"
+          aria-label="Open profile menu"
           className="flex items-center gap-2 rounded-full p-1 pr-2 transition hover:bg-white/[0.06]"
         >
           <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-neon via-magenta to-pink text-xs font-bold text-white ring-2 ring-white/15">
-            {student.initials}
+            {initialsOf(user?.name ?? 'Orbit')}
           </span>
-          <ChevronDown
-            className={`size-4 text-lavender transition ${open ? 'rotate-180' : ''}`}
-          />
+          <ChevronDown className={`size-4 text-lavender transition ${open ? 'rotate-180' : ''}`} />
         </button>
 
         {open ? (
           <div
             role="menu"
             aria-label="Profile menu"
-            className="glass-raised absolute right-0 top-12 z-50 w-60 rounded-card p-1.5 shadow-card"
+            className="glass-raised absolute right-0 top-12 z-50 w-64 rounded-card p-1.5 shadow-card"
           >
             <div className="px-2.5 py-2.5">
-              <p className="text-sm font-semibold text-ice">{student.fullName}</p>
-              <p className="truncate text-xs text-lavender-dim">{student.email}</p>
+              <p className="text-sm font-semibold text-ice">{user?.name}</p>
+              <p className="truncate text-xs text-lavender-dim">{user?.email}</p>
               <p className="mt-1.5 inline-flex rounded-full bg-white/[0.06] px-2 py-0.5 text-[0.625rem] text-lavender ring-1 ring-white/10">
-                {student.semester} · {student.programme}
+                Semester {user?.semester} · {user?.department}
               </p>
             </div>
 
@@ -68,11 +79,16 @@ export function ProfileMenu() {
             <div className="my-1 h-px bg-line" />
             <button
               type="button"
-              disabled
-              title="Sign in arrives with the authentication phase"
-              className="flex w-full cursor-not-allowed items-center gap-2.5 rounded-[0.7rem] px-2.5 py-2 text-[0.8125rem] text-lavender-dim opacity-60"
+              role="menuitem"
+              onClick={() => logout.mutate()}
+              disabled={logout.isPending}
+              className="flex w-full items-center gap-2.5 rounded-[0.7rem] px-2.5 py-2 text-[0.8125rem] text-lavender transition hover:bg-white/[0.06] hover:text-ice disabled:opacity-50"
             >
-              <LogOut className="size-4" strokeWidth={1.8} />
+              {logout.isPending ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <LogOut className="size-4" strokeWidth={1.8} />
+              )}
               Sign out
             </button>
           </div>

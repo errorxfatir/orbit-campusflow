@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { AcademicOverview } from '@/components/dashboard/AcademicOverview'
 import { AnnouncementsCard } from '@/components/dashboard/AnnouncementsCard'
 import { ExamsCard } from '@/components/dashboard/ExamsCard'
+import { FeeCard } from '@/components/dashboard/FeeCard'
 import { Hero } from '@/components/dashboard/Hero'
 import { MotivationCard } from '@/components/dashboard/MotivationCard'
 import { QuickActions } from '@/components/dashboard/QuickActions'
@@ -24,6 +25,8 @@ export function DashboardPage() {
       className="space-y-4 pt-4 lg:space-y-5 lg:pt-0"
     >
       <Hero />
+
+      <FeeCard />
 
       <MusicCard />
 

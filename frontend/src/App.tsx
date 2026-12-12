@@ -1,179 +1,202 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import {
   BookOpen,
   CalendarDays,
   CalendarCheck2,
+  ClipboardList,
   FileText,
   GraduationCap,
   Library,
-  MessageSquare,
   Megaphone,
+  MessageSquare,
+  Receipt,
   Settings,
   UserRound,
   Users,
 } from 'lucide-react'
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
+import { AdminShell } from '@/components/layout/AdminShell'
 import { AppShell } from '@/components/layout/AppShell'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { LoginPage } from '@/pages/LoginPage'
 import { ModulePage } from '@/pages/ModulePage'
 import { MorePage } from '@/pages/MorePage'
+import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
+import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
+import { ChallanManagementPage } from '@/pages/admin/ChallanManagementPage'
+
+const later = (title: string, description: string, icon: typeof BookOpen) => (
+  <ModulePage title={title} description={description} icon={icon} />
+)
+
+const adminLater = (title: string, description: string, icon: typeof BookOpen) => (
+  <ModulePage
+    title={title}
+    description={description}
+    icon={icon}
+    backTo="/admin/challans"
+    backLabel="Back to challans"
+  />
+)
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<AppShell />}>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/verify-challan" element={<VerifyChallanPage />} />
+
+      <Route
+        element={
+          <ProtectedRoute roles={['student', 'teacher']}>
+            <AppShell />
+          </ProtectedRoute>
+        }
+      >
         <Route index element={<DashboardPage />} />
         <Route
           path="academics"
-          element={
-            <ModulePage
-              title="Academics"
-              description="Your programme outline, enrolled courses and credit plan."
-              icon={BookOpen}
-            />
-          }
+          element={later('Academics', 'Your programme outline, enrolled courses and credit plan.', BookOpen)}
         />
         <Route
           path="schedule"
-          element={
-            <ModulePage
-              title="Schedule"
-              description="A full week view of your lectures, labs and rooms."
-              icon={CalendarDays}
-            />
-          }
+          element={later('Schedule', 'A full week view of your lectures, labs and rooms.', CalendarDays)}
         />
         <Route
           path="assignments"
-          element={
-            <ModulePage
-              title="Assignments"
-              description="Submit work, track feedback and see what is due next."
-              icon={FileText}
-            />
-          }
+          element={later(
+            'Assignments',
+            'Submit work, track feedback and see what is due next.',
+            FileText,
+          )}
         />
         <Route
           path="attendance"
-          element={
-            <ModulePage
-              title="Attendance"
-              description="Attendance by course with the minimum required percentage."
-              icon={CalendarCheck2}
-            />
-          }
+          element={later(
+            'Attendance',
+            'Attendance by course with the minimum required percentage.',
+            CalendarCheck2,
+          )}
         />
         <Route
           path="grades"
-          element={
-            <ModulePage
-              title="Grades"
-              description="Course results, semester GPA and your CGPA breakdown."
-              icon={GraduationCap}
-            />
-          }
+          element={later('Grades', 'Course results, semester GPA and your CGPA breakdown.', GraduationCap)}
         />
         <Route
           path="messages"
-          element={
-            <ModulePage
-              title="Messages"
-              description="Talk to your teachers and class groups in one place."
-              icon={MessageSquare}
-            />
-          }
+          element={later('Messages', 'Talk to your teachers and class groups in one place.', MessageSquare)}
         />
         <Route
           path="resources"
-          element={
-            <ModulePage
-              title="Resources"
-              description="Library material, past papers and lecture notes."
-              icon={Library}
-            />
-          }
+          element={later('Resources', 'Library material, past papers and lecture notes.', Library)}
         />
         <Route
           path="community"
-          element={
-            <ModulePage
-              title="Community"
-              description="Clubs, events and student groups around campus."
-              icon={Users}
-            />
-          }
+          element={later('Community', 'Clubs, events and student groups around campus.', Users)}
         />
         <Route
           path="settings"
-          element={
-            <ModulePage
-              title="Settings"
-              description="Profile details, notifications and appearance choices."
-              icon={Settings}
-            />
-          }
+          element={later('Settings', 'Profile details, notifications and appearance choices.', Settings)}
         />
         <Route
           path="profile"
-          element={
-            <ModulePage
-              title="Your profile"
-              description="Your details, roll number and programme information."
-              icon={UserRound}
-            />
-          }
+          element={later(
+            'Your profile',
+            'Your details, roll number and programme information.',
+            UserRound,
+          )}
         />
         <Route
           path="announcements"
-          element={
-            <ModulePage
-              title="Announcements"
-              description="Every campus notice, newest first."
-              icon={Megaphone}
-            />
-          }
+          element={later('Announcements', 'Every campus notice, newest first.', Megaphone)}
         />
         <Route
           path="orbit-ai"
-          element={
-            <ModulePage
-              title="Orbit AI"
-              description="Orbit's study assistant is being prepared. For now, your dashboard and tools are ready to use."
-              icon={MessageSquare}
-            />
-          }
+          element={later(
+            'Orbit AI',
+            "Orbit's study assistant is being prepared. For now, your dashboard and tools are ready to use.",
+            MessageSquare,
+          )}
         />
         <Route
           path="exams"
-          element={
-            <ModulePage
-              title="Exams"
-              description="Your date sheet, exam rooms and online papers."
-              icon={CalendarDays}
-            />
-          }
+          element={later('Exams', 'Your date sheet, exam rooms and online papers.', CalendarDays)}
+        />
+        <Route
+          path="fees"
+          element={later(
+            'Fees',
+            'Full fee history, challan receipts and payment records.',
+            Receipt,
+          )}
         />
         <Route path="more" element={<MorePage />} />
         <Route
           path="search"
-          element={
-            <ModulePage
-              title="Search"
-              description="Global search across courses, grades and people is not built yet."
-              icon={FileText}
-            />
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <ModulePage
-              title="Page not found"
-              description="The page you asked for does not exist. Use the links to get back on track."
-              icon={BookOpen}
-            />
-          }
+          element={later(
+            'Search',
+            'Global search across courses, grades and people is not built yet.',
+            FileText,
+          )}
         />
       </Route>
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute roles={['admin']}>
+            <AdminShell />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<AdminOverviewPage />} />
+        <Route path="challans" element={<ChallanManagementPage />} />
+        <Route
+          path="students"
+          element={adminLater(
+            'Student management',
+            'Search students by name or roll number and open their records.',
+            Users,
+          )}
+        />
+        <Route
+          path="courses"
+          element={adminLater('Manage courses', 'Add courses, edit details and change seat counts.', BookOpen)}
+        />
+        <Route
+          path="registrations"
+          element={adminLater(
+            'Registration reports',
+            'Registered and waitlisted students per course, with CSV export.',
+            ClipboardList,
+          )}
+        />
+        <Route
+          path="window"
+          element={adminLater(
+            'Registration window',
+            'Open or close registration and show students their assigned slot.',
+            CalendarDays,
+          )}
+        />
+        <Route
+          path="exams"
+          element={adminLater(
+            'Exams and date sheet',
+            'Create exams, detect clashes and publish the date sheet.',
+            FileText,
+          )}
+        />
+        <Route
+          path="results"
+          element={adminLater(
+            'Results management',
+            'Graded attempts, corrections and result publication.',
+            GraduationCap,
+          )}
+        />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

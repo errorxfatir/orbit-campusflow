@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.pgdata/
+*.pgdata
 dist-ssr/
 build/
 coverage/

@@ -1,0 +1,82 @@
+import { Router } from 'express'
+import bcrypt from 'bcrypt'
+import { rateLimit } from 'express-rate-limit'
+import { z } from 'zod'
+import { env } from '../config/env.js'
+import {
+  clearSessionCookie,
+  requireAuth,
+  setSessionCookie,
+  signSession,
+} from '../lib/auth.js'
+import { AppError } from '../lib/errors.js'
+import { prisma } from '../lib/prisma.js'
+import { publicUser } from '../lib/users.js'
+import { parse } from '../lib/validate.js'
+
+const router = Router()
+
+const loginLimiter = rateLimit({
+  windowMs: 5 * 60_000,
+  limit: env.NODE_ENV === 'test' ? 1000 : 12,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    error: {
+      code: 'TOO_MANY_ATTEMPTS',
+      message: 'Too many sign-in attempts. Please wait a few minutes and try again.',
+    },
+  },
+})
+
+const loginSchema = z.object({
+  identifier: z.string().trim().min(3, 'Enter your roll number or email.').max(120),
+  password: z.string().min(6, 'Password must be at least 6 characters.').max(128),
+})
+
+router.post('/login', loginLimiter, async (req, res) => {
+  const { identifier, password } = parse(loginSchema, req.body)
+
+  const user = await prisma.user.findFirst({
+    where: {
+      OR: [
+        { email: { equals: identifier.toLowerCase(), mode: 'insensitive' } },
+        { rollNumber: { equals: identifier, mode: 'insensitive' } },
+      ],
+    },
+  })
+
+  // Same message for an unknown account and a wrong password.
+  const hash = user?.passwordHash ?? '$2b$12$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvalidi'
+  const matches = await bcrypt.compare(password, hash)
+
+  if (!user || !matches) {
+    throw new AppError(401, 'INVALID_CREDENTIALS', 'Roll number or password is not correct.')
+  }
+
+  const token = signSession(user.id, {
+    role: user.role,
+    email: user.email,
+    name: user.name,
+    rollNumber: user.rollNumber,
+  })
+  setSessionCookie(res, token)
+
+  res.json({ user: publicUser(user) })
+})
+
+router.get('/me', requireAuth, async (req, res) => {
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id } })
+  if (!user) {
+    clearSessionCookie(res)
+    throw new AppError(401, 'UNAUTHENTICATED', 'This account no longer exists.')
+  }
+  res.json({ user: publicUser(user) })
+})
+
+router.post('/logout', (_req, res) => {
+  clearSessionCookie(res)
+  res.json({ ok: true })
+})
+
+export default router

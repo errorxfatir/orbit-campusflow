@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { Building2, CalendarDays, CheckCircle2, ChevronUp, GraduationCap } from 'lucide-react'
 import campusSunset from '@/assets/images/campus-sunset.webp'
 import { heroStats, student } from '@/data/dashboard'
+import { useMe } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
 
 const statIcons = {
@@ -37,6 +38,7 @@ function greeting() {
 }
 
 export function Hero() {
+  const { data: user } = useMe()
   const ref = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -74,7 +76,7 @@ export function Hero() {
 
           <h1 className="mt-4 font-display text-[1.75rem] leading-[1.15] tracking-tight text-ice sm:text-4xl lg:text-[3.25rem]">
             <span className="block font-normal text-ice/90">{greeting()},</span>
-            <span className="block text-gradient font-bold">{student.fullName}.</span>
+            <span className="block text-gradient font-bold">{user?.name ?? student.fullName}.</span>
           </h1>
 
           <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-ice/70 sm:text-sm">
