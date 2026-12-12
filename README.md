@@ -9,21 +9,22 @@ run registration windows, challans, exams and results.
 
 ## Status
 
-| Phase | Scope                         | State         |
-| ----- | ----------------------------- | ------------- |
-| 1     | Dashboard UI and visual shell | In progress   |
-| 2+    | Auth, fees, registration, exams, results, admin | Not started |
+| Phase | Scope                                               | State       |
+| ----- | --------------------------------------------------- | ----------- |
+| 1     | Dashboard UI, visual identity, responsive shell     | Complete    |
+| 2     | Authentication, roles, fee and challan module       | Not started |
+| 3     | Course registration, waitlist, concurrency          | Not started |
+| 4     | Exams, date sheet, results, admin modules           | Not started |
 
-Only Phase 1 is in progress. The environment is set up and the dashboard build
-starts after the reference mockups are added.
+Only Phase 1 is built. No backend exists yet.
 
 ## Stack
 
-Frontend: React 19, Vite, TypeScript, Tailwind CSS v4, React Router,
-TanStack Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
+Frontend: React 19, Vite, TypeScript, Tailwind CSS v4, React Router, TanStack
+Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
 
-Backend (later phases): Node.js, Express, TypeScript, PostgreSQL, Prisma,
-Zod, bcrypt, JWT in HTTP-only cookies.
+Backend (later phases): Node.js, Express, TypeScript, PostgreSQL, Prisma, Zod,
+bcrypt, JWT in HTTP-only cookies.
 
 ## Requirements
 
@@ -31,7 +32,7 @@ Zod, bcrypt, JWT in HTTP-only cookies.
 - npm 10 or newer
 - PostgreSQL 15 or newer (needed from Phase 2)
 
-## Install and run (frontend)
+## Install and run
 
 ```bash
 cd frontend
@@ -50,24 +51,62 @@ cd frontend && npm run build
 ## Project layout
 
 ```
-backend/            API (added in Phase 2)
-frontend/           React application
+backend/                 API (added in Phase 2)
+frontend/                React application
   src/
-    components/     Reusable UI and dashboard components
-    lib/            Utilities and API client
-    pages/          Route screens
-  public/           Static assets
-screenshots/        Submission screenshots (final phase)
-.env.example        Environment template
+    assets/images/       Optimised hero, quote and album artwork (WebP)
+    components/
+      brand/             Orbit logo mark and robot mascot (SVG)
+      dashboard/         Dashboard cards
+      layout/            Sidebar, topbar, mobile header, bottom nav, shell
+      music/             Player state and both player layouts
+      ui/                Card, Button, Badge primitives
+    config/              Navigation definitions
+    data/                Mock data for Phase 1
+    hooks/               Small shared hooks
+    lib/                 Utilities
+    pages/               Route screens
+mockups/                 Reference designs supplied for the Phase 1 build
+screenshots/             Submission screenshots (final phase)
+.env.example             Environment template
 ```
+
+## What Phase 1 includes
+
+- Desktop sidebar with the active gradient state, notification counts and the
+  Orbit AI entry, plus a bespoke SVG robot mascot.
+- Top bar with a search field that answers to Ctrl/Cmd + K, a notification
+  dropdown with a real unread count, and a profile menu.
+- Cinematic campus hero with a live greeting, parallax artwork and three
+  statistic cards.
+- Today's schedule timeline, academic overview (CGPA ring plus a semester GPA
+  chart with axis labels, a legend and a plain-language caption), quick actions.
+- Personal to-do list with add, complete and delete, priority markers, a progress
+  bar and persistence in `localStorage`.
+- Announcements, upcoming exams with a live countdown, and the motivational card.
+- Persistent music player: a glass bar on desktop and a compact card on phones.
+  Playback is simulated; every control changes real state and the timer runs.
+- Mobile layout with its own content order, fixed bottom navigation and a glowing
+  central Orbit button. Checked at 360, 375, 390, 414, 834 and 1440 px.
+- Reduced-motion support through the OS setting.
+
+## Data
+
+All dashboard numbers and names are fictional placeholder data in
+`frontend/src/data/dashboard.ts`. Phase 2 replaces these exports with API hooks.
+Routes for modules that are not built yet show an honest status page instead of
+invented data.
 
 ## Design tokens
 
-All color, type, radius, elevation and motion values live in
-`frontend/src/index.css` under `@theme`. Components use those tokens only, so
-the visual identity stays consistent.
+Color, type, radius, elevation and motion values live in `frontend/src/index.css`
+under `@theme`. Components use these tokens only, so the interface stays
+consistent.
 
-## Known limitations (current phase)
+## Known limitations
 
-- The backend, database and authentication are not built yet.
-- The dashboard shows placeholder data until Phase 2 endpoints exist.
+- No backend, database, login or real fee data yet.
+- Music playback is visual only; no audio is streamed.
+- The bundle includes Recharts up front, so the first load is larger than it
+  needs to be. Code splitting is planned with the results phase.
+- Sign out and other auth actions are disabled until Phase 2.
