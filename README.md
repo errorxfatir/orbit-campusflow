@@ -7,14 +7,20 @@ A university portal with a cinematic dark-futurist interface. Students use it fo
 fees, course registration, date sheets, online exams and results. Admins use it to
 run registration windows, challans, exams and results.
 
+The official brief is in [`CITE_2026_Web_Competition.pdf`](CITE_2026_Web_Competition.pdf).
+Every rubric line is mapped to a phase and a test in
+[`docs/CITE-2026-rubric.md`](docs/CITE-2026-rubric.md). That file is the working
+checklist and the demo script.
+
 ## Status
 
-| Phase | Scope                                               | State       |
-| ----- | --------------------------------------------------- | ----------- |
-| 1     | Dashboard UI, visual identity, responsive shell     | Complete    |
-| 2     | Authentication, roles, fee and challan module       | Not started |
-| 3     | Course registration, waitlist, concurrency          | Not started |
-| 4     | Exams, date sheet, results, admin modules           | Not started |
+| Phase | Scope                                                                 | State       |
+| ----- | --------------------------------------------------------------------- | ----------- |
+| 1     | Dashboard UI, visual identity, responsive shell                       | Complete    |
+| 2     | Authentication, roles, fee and challan module, Verify Challan         | Not started |
+| 3     | Course registration, waitlist, concurrency, load test                 | Not started |
+| 4     | Exams, date sheet, clash detection, online MCQ exam                   | Not started |
+| 5     | Results, CGPA, admin dashboard, CSV, polish, screenshots, ZIP         | Not started |
 
 Only Phase 1 is built. No backend exists yet.
 
@@ -51,7 +57,7 @@ cd frontend && npm run build
 ## Project layout
 
 ```
-backend/                 API (added in Phase 2)
+backend/                 API and load test (added in Phase 2)
 frontend/                React application
   src/
     assets/images/       Optimised hero, quote and album artwork (WebP)
@@ -66,7 +72,8 @@ frontend/                React application
     hooks/               Small shared hooks
     lib/                 Utilities
     pages/               Route screens
-mockups/                 Reference designs supplied for the Phase 1 build
+docs/                    Rubric map and demo checklist
+mockups/                 Reference designs supplied for Phase 1
 screenshots/             Submission screenshots (final phase)
 .env.example             Environment template
 ```
@@ -102,6 +109,12 @@ invented data.
 Color, type, radius, elevation and motion values live in `frontend/src/index.css`
 under `@theme`. Components use these tokens only, so the interface stays
 consistent.
+
+## Planned grading scale
+
+A+ 4.00 (90+), A 3.75 (85–89), A- 3.50 (80–84), B+ 3.25 (75–79), B 3.00 (70–74),
+B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00 (below
+50). It will also appear on the results page.
 
 ## Known limitations
 
