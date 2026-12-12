@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { SearchDialog } from '@/components/search/SearchDialog'
 import { MobileHeader } from '@/components/layout/MobileHeader'
 import { MobileNav } from '@/components/layout/MobileNav'
 import { NotificationProvider } from '@/components/layout/NotificationBell'
@@ -11,6 +12,15 @@ import { PlayerProvider } from '@/components/music/PlayerProvider'
 export function AppShell() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLDivElement>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  useEffect(() => {
+    function onOpen() {
+      setSearchOpen(true)
+    }
+    window.addEventListener('orbit:open-search', onOpen)
+    return () => window.removeEventListener('orbit:open-search', onOpen)
+  }, [])
 
   // A new route starts at the top of the page, like a normal page load.
   useEffect(() => {
@@ -42,6 +52,7 @@ export function AppShell() {
 
           <MobileNav />
           <MusicBar />
+          <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
         </div>
       </NotificationProvider>
     </PlayerProvider>

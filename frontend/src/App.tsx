@@ -1,17 +1,4 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import {
-  BookOpen,
-  CalendarDays,
-  CalendarCheck2,
-  FileText,
-  GraduationCap,
-  Library,
-  Megaphone,
-  MessageSquare,
-  Settings,
-  UserRound,
-  Users,
-} from 'lucide-react'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { AdminShell } from '@/components/layout/AdminShell'
 import { AppShell } from '@/components/layout/AppShell'
@@ -24,8 +11,10 @@ import { FeesPage } from '@/pages/FeesPage'
 import { MyCoursesPage } from '@/pages/MyCoursesPage'
 import { RegistrationPage } from '@/pages/RegistrationPage'
 import { LoginPage } from '@/pages/LoginPage'
-import { ModulePage } from '@/pages/ModulePage'
 import { MorePage } from '@/pages/MorePage'
+import { ProfilePage } from '@/pages/ProfilePage'
+import { ResourcesPage } from '@/pages/ResourcesPage'
+import { SettingsPage } from '@/pages/SettingsPage'
 import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
 import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
 import { AdminCoursesPage } from '@/pages/admin/AdminCoursesPage'
@@ -35,10 +24,6 @@ import { AdminResultsPage } from '@/pages/admin/AdminResultsPage'
 import { AdminStudentsPage } from '@/pages/admin/AdminStudentsPage'
 import { AdminWindowPage } from '@/pages/admin/AdminWindowPage'
 import { ChallanManagementPage } from '@/pages/admin/ChallanManagementPage'
-
-const later = (title: string, description: string, icon: typeof BookOpen) => (
-  <ModulePage title={title} description={description} icon={icon} />
-)
 
 export default function App() {
   return (
@@ -54,86 +39,18 @@ export default function App() {
         }
       >
         <Route index element={<DashboardPage />} />
-        <Route
-          path="academics"
-          element={later('Academics', 'Your programme outline, enrolled courses and credit plan.', BookOpen)}
-        />
-        <Route
-          path="schedule"
-          element={later('Schedule', 'A full week view of your lectures, labs and rooms.', CalendarDays)}
-        />
-        <Route
-          path="assignments"
-          element={later(
-            'Assignments',
-            'Submit work, track feedback and see what is due next.',
-            FileText,
-          )}
-        />
-        <Route
-          path="attendance"
-          element={later(
-            'Attendance',
-            'Attendance by course with the minimum required percentage.',
-            CalendarCheck2,
-          )}
-        />
-        <Route
-          path="grades"
-          element={later('Grades', 'Course results, semester GPA and your CGPA breakdown.', GraduationCap)}
-        />
-        <Route
-          path="messages"
-          element={later('Messages', 'Talk to your teachers and class groups in one place.', MessageSquare)}
-        />
-        <Route
-          path="resources"
-          element={later('Resources', 'Library material, past papers and lecture notes.', Library)}
-        />
-        <Route
-          path="community"
-          element={later('Community', 'Clubs, events and student groups around campus.', Users)}
-        />
-        <Route
-          path="settings"
-          element={later('Settings', 'Profile details, notifications and appearance choices.', Settings)}
-        />
-        <Route
-          path="profile"
-          element={later(
-            'Your profile',
-            'Your details, roll number and programme information.',
-            UserRound,
-          )}
-        />
-        <Route
-          path="announcements"
-          element={later('Announcements', 'Every campus notice, newest first.', Megaphone)}
-        />
-        <Route
-          path="orbit-ai"
-          element={later(
-            'Orbit AI',
-            "Orbit's study assistant is being prepared. For now, your dashboard and tools are ready to use.",
-            MessageSquare,
-          )}
-        />
-        <Route path="exams" element={<ExamsPage />} />
-        <Route path="datesheet" element={<DateSheetPage />} />
-        <Route path="results" element={<ResultsPage />} />
-        <Route path="fees" element={<FeesPage />} />
         <Route path="registration" element={<RegistrationPage />} />
         <Route path="my-courses" element={<MyCoursesPage />} />
-        <Route path="academics" element={<Navigate to="/registration" replace />} />
+        <Route path="fees" element={<FeesPage />} />
+        <Route path="datesheet" element={<DateSheetPage />} />
+        <Route path="exams" element={<ExamsPage />} />
+        <Route path="results" element={<ResultsPage />} />
+        <Route path="resources" element={<ResourcesPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="more" element={<MorePage />} />
-        <Route
-          path="search"
-          element={later(
-            'Search',
-            'Global search across courses, grades and people is not built yet.',
-            FileText,
-          )}
-        />
+        <Route path="academics" element={<Navigate to="/registration" replace />} />
+        <Route path="search" element={<Navigate to="/" replace />} />
       </Route>
 
       <Route
@@ -154,9 +71,9 @@ export default function App() {
         }
       >
         <Route index element={<AdminOverviewPage />} />
-        <Route path="challans" element={<ChallanManagementPage />} />
         <Route path="students" element={<AdminStudentsPage />} />
         <Route path="courses" element={<AdminCoursesPage />} />
+        <Route path="challans" element={<ChallanManagementPage />} />
         <Route path="registrations" element={<AdminRegistrationsPage />} />
         <Route path="window" element={<AdminWindowPage />} />
         <Route path="exams" element={<AdminExamsPage />} />

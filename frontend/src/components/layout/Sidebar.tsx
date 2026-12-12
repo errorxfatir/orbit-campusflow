@@ -1,5 +1,4 @@
 import { NavLink } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
 import { OrbitMark } from '@/components/brand/OrbitMark'
 import { RobotMascot } from '@/components/brand/RobotMascot'
 import { primaryNav } from '@/config/navigation'
@@ -60,20 +59,6 @@ export function Sidebar() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-5 rounded-card border border-neon/25 bg-neon/[0.08] p-3.5">
-          <p className="flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ice">
-            <Sparkles className="size-3.5 text-magenta" /> Need help?
-          </p>
-          <p className="mt-0.5 text-[0.6875rem] leading-snug text-lavender">Ask Orbit AI for a quick answer.</p>
-          <NavLink
-            to="/orbit-ai"
-            className="mt-2.5 inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[#e4b8ff] transition hover:text-ice"
-          >
-            Open Orbit AI
-            <ArrowRight className="size-3.5" />
-          </NavLink>
-        </div>
 
         <div className="relative mt-2 flex justify-center">
           <div className="pointer-events-none absolute bottom-4 size-32 rounded-full bg-neon/25 blur-3xl" />

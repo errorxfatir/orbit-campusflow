@@ -74,6 +74,18 @@ router.get('/me', requireAuth, async (req, res) => {
   res.json({ user: publicUser(user) })
 })
 
+const profileSchema = z.object({
+  name: z.string().trim().min(2, 'Enter your full name.').max(80),
+  department: z.string().trim().min(2, 'Enter your department.').max(80),
+})
+
+/** The student can change their own name and department, nothing else. */
+router.patch('/me', requireAuth, async (req, res) => {
+  const body = parse(profileSchema, req.body)
+  const user = await prisma.user.update({ where: { id: req.user!.id }, data: body })
+  res.json({ user: publicUser(user) })
+})
+
 router.post('/logout', (_req, res) => {
   clearSessionCookie(res)
   res.json({ ok: true })

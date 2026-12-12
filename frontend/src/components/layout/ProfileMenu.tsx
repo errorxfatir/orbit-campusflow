@@ -17,7 +17,7 @@ import { initialsOf } from '@/lib/format'
 const menuItems = [
   { label: 'My profile', to: '/profile', icon: UserRound },
   { label: 'Fee and challan', to: '/fees', icon: Receipt },
-  { label: 'My grades', to: '/grades', icon: GraduationCap },
+  { label: 'My results', to: '/results', icon: GraduationCap },
   { label: 'Settings', to: '/settings', icon: Settings },
 ]
 

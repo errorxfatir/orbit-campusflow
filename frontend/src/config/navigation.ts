@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Home,
   Library,
-  MessageSquare,
   Receipt,
   Settings,
 } from 'lucide-react'
@@ -33,10 +32,9 @@ export const primaryNav: NavItem[] = [
   { label: 'Settings', to: '/settings', icon: Settings },
 ]
 
-/** Bottom bar on phones: four destinations plus the Orbit action. */
+/** Bottom bar on phones. The centre slot is the search button. */
 export const mobileNav: NavItem[] = [
   { label: 'Home', to: '/', icon: Home, end: true },
   { label: 'Register', to: '/registration', icon: ClipboardList },
-  { label: 'Messages', to: '/messages', icon: MessageSquare, badge: 2 },
   { label: 'More', to: '/more', icon: Settings },
 ]
