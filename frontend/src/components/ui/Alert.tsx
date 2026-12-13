@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 type Tone = 'error' | 'success' | 'info'
 
 const styles: Record<Tone, { box: string; icon: typeof Info }> = {
-  error: { box: 'border-pink/30 bg-pink/10 text-[#ffc2d2]', icon: AlertCircle },
-  success: { box: 'border-cyan/30 bg-cyan/10 text-[#a8f7e9]', icon: CheckCircle2 },
-  info: { box: 'border-neon/30 bg-neon/10 text-[#dcb3ff]', icon: Info },
+  error: { box: 'border-pink/30 bg-pink/10 text-[#8c2a1e]', icon: AlertCircle },
+  success: { box: 'border-cyan/30 bg-cyan/10 text-[#2f6149]', icon: CheckCircle2 },
+  info: { box: 'border-neon/30 bg-neon/10 text-[#94401f]', icon: Info },
 }
 
 export function Alert({

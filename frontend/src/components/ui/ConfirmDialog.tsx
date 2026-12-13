@@ -85,7 +85,7 @@ export function ConfirmDialog({
             onClick={onCancel}
             disabled={pending}
             aria-label="Close dialog"
-            className="grid size-7 shrink-0 place-items-center rounded-full text-lavender-dim transition hover:bg-white/10 hover:text-ice disabled:opacity-40"
+            className="grid size-7 shrink-0 place-items-center rounded-full text-lavender-dim transition hover:bg-carbon/10 hover:text-ice disabled:opacity-40"
           >
             <X className="size-4" />
           </button>
@@ -101,7 +101,7 @@ export function ConfirmDialog({
             size="md"
             onClick={onConfirm}
             disabled={pending}
-            className={tone === 'danger' ? 'text-[#ffb4c7] ring-pink/30' : ''}
+            className={tone === 'danger' ? 'text-[#8c2a1e] ring-pink/30' : ''}
           >
             {pending ? <Loader2 className="size-3.5 animate-spin" /> : null}
             {pending ? 'Working…' : confirmLabel}

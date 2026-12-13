@@ -16,7 +16,7 @@ export function Visualizer({
         <span
           key={index}
           className={cn(
-            'w-[3px] rounded-full bg-gradient-to-t from-neon to-pink',
+            'w-[3px] rounded-full bg-carbon',
             isPlaying && 'animate-eq',
           )}
           style={{

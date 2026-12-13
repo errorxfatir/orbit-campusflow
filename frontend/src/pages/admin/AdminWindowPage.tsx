@@ -35,7 +35,7 @@ export function AdminWindowPage() {
 
   return (
     <div>
-      <h1 className="font-display text-xl font-semibold text-ice">Registration window</h1>
+      <h1 className="font-display text-xl text-ice">Registration window</h1>
       <p className="mt-1 text-xs text-lavender">
         Students can register only while the window is open and their fee is paid.
       </p>
@@ -54,7 +54,7 @@ export function AdminWindowPage() {
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-control bg-neon/15 text-[#e4b8ff] ring-1 ring-inset ring-neon/30">
+                <span className="grid size-10 place-items-center rounded-control bg-neon/15 text-[#94401f] ring-1 ring-inset ring-neon/30">
                   <CalendarClock className="size-4" />
                 </span>
                 <div>
@@ -74,14 +74,14 @@ export function AdminWindowPage() {
                 onClick={() => toggle.mutate(!window?.isOpen)}
                 disabled={toggle.isPending}
                 variant={window?.isOpen ? 'soft' : 'primary'}
-                className={window?.isOpen ? 'text-[#ffb4c7] ring-pink/25' : ''}
+                className={window?.isOpen ? 'text-[#8c2a1e] ring-pink/25' : ''}
               >
                 {toggle.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
                 {window?.isOpen ? 'Close registration' : 'Open registration'}
               </Button>
             </div>
 
-            <div className="mt-4 rounded-control bg-white/[0.03] px-3.5 py-3 text-[0.6875rem] leading-relaxed text-lavender-dim">
+            <div className="mt-4 rounded-control bg-carbon/[0.03] px-3.5 py-3 text-[0.6875rem] leading-relaxed text-lavender-dim">
               Closing the window blocks new registrations and drops immediately on the server. Opening it keeps
               existing records and lets students change their courses.
             </div>

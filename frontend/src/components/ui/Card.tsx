@@ -36,7 +36,7 @@ export function CardHeader({ icon, title, hint, action, className }: CardHeaderP
   return (
     <div className={cn('flex items-start justify-between gap-3 px-5 pt-5', className)}>
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="grid size-8 shrink-0 place-items-center rounded-control bg-white/[0.06] text-magenta ring-1 ring-white/10">
+        <span className="grid size-8 shrink-0 place-items-center rounded-control bg-carbon/[0.06] text-magenta ring-1 ring-line">
           {icon}
         </span>
         <div className="min-w-0">

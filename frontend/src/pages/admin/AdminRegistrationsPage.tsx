@@ -33,12 +33,12 @@ export function AdminRegistrationsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-ice">Registration reports</h1>
+          <h1 className="font-display text-xl text-ice">Registration reports</h1>
           <p className="mt-1 text-xs text-lavender">Every active registration and waitlist entry.</p>
         </div>
         <a
           href="/api/admin/registrations/export"
-          className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-white/[0.04] px-3 text-[0.6875rem] font-semibold text-ice transition hover:bg-white/[0.08]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-carbon/[0.04] px-3 text-[0.6875rem] font-semibold text-ice transition hover:bg-carbon/[0.08]"
         >
           <Download className="size-3.5" /> Export CSV
         </a>

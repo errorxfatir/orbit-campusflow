@@ -100,7 +100,7 @@ export function RegistrationPage() {
   return (
     <div className="pt-4">
       <div className="flex flex-col gap-1">
-        <h1 className="font-display text-xl font-semibold text-ice">Course registration</h1>
+        <h1 className="font-display text-xl text-ice">Course registration</h1>
         <p className="text-xs text-lavender">
           Semester {window?.semester ?? 5} · seats are claimed atomically, so nobody can take your place twice.
         </p>
@@ -132,9 +132,9 @@ export function RegistrationPage() {
             <p className="text-sm font-semibold text-ice">
               {credits} / {maxCredits}
             </p>
-            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10 sm:w-32">
+            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-carbon/10 sm:w-32">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-neon to-pink"
+                className="h-full rounded-full bg-carbon"
                 style={{ width: `${Math.min(100, (credits / maxCredits) * 100)}%` }}
               />
             </div>
@@ -169,8 +169,8 @@ export function RegistrationPage() {
           className={cn(
             'h-10 shrink-0 rounded-control border px-3 text-[0.6875rem] font-medium transition',
             onlyAvailable
-              ? 'border-neon/40 bg-neon/15 text-[#e4b8ff]'
-              : 'border-line bg-white/[0.03] text-lavender hover:text-ice',
+              ? 'border-neon/40 bg-neon/15 text-[#94401f]'
+              : 'border-line bg-carbon/[0.03] text-lavender hover:text-ice',
           )}
         >
           Only courses with free seats
@@ -230,16 +230,16 @@ export function RegistrationPage() {
 
                   <div className="mt-3">
                     <div className="flex items-center justify-between text-[0.625rem]">
-                      <span className={full ? 'text-[#ffb4c7]' : 'text-lavender-dim'}>
+                      <span className={full ? 'text-[#8c2a1e]' : 'text-lavender-dim'}>
                         {full ? 'Course full' : `${course.remainingSeats} seats free`}
                       </span>
                       <span className="text-lavender-dim">{seatPercent}% filled</span>
                     </div>
-                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-carbon/10">
                       <div
                         className={cn(
                           'h-full rounded-full transition-[width] duration-500',
-                          full ? 'bg-pink' : 'bg-gradient-to-r from-neon to-magenta',
+                          full ? 'bg-pink' : 'bg-carbon',
                         )}
                         style={{ width: `${seatPercent}%` }}
                       />

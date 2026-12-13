@@ -84,7 +84,7 @@ export function FeeCard() {
     return (
       <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-control bg-white/[0.06] text-lavender ring-1 ring-inset ring-white/10">
+          <span className="grid size-10 place-items-center rounded-control bg-carbon/[0.06] text-lavender ring-1 ring-inset ring-line">
             <Receipt className="size-4" />
           </span>
           <div>
@@ -92,7 +92,7 @@ export function FeeCard() {
             <p className="text-xs text-lavender-dim">The finance office has not generated your challan.</p>
           </div>
         </div>
-        <Link to="/fees" className="text-xs font-semibold text-[#e4b8ff] hover:text-ice">
+        <Link to="/fees" className="text-xs font-semibold text-[#94401f] hover:text-ice">
           Open Fees
         </Link>
       </Card>
@@ -105,7 +105,7 @@ export function FeeCard() {
     <>
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-control bg-neon/15 text-[#e4b8ff] ring-1 ring-inset ring-neon/30">
+          <span className="grid size-10 shrink-0 place-items-center rounded-control bg-neon/15 text-[#94401f] ring-1 ring-inset ring-neon/30">
             <CreditCard className="size-[18px]" />
           </span>
 
@@ -126,7 +126,7 @@ export function FeeCard() {
           </div>
 
           <div className="flex items-center justify-between gap-4 sm:justify-end">
-            <p className="font-display text-xl font-semibold tracking-tight text-ice">
+            <p className="font-display text-xl tracking-tight text-ice">
               {formatMoney(challan.amount)}
             </p>
             {challan.status === 'generated' ? (
@@ -137,13 +137,13 @@ export function FeeCard() {
             ) : challan.status === 'paid' ? (
               <Link
                 to="/verify-challan"
-                className="inline-flex h-10 items-center gap-1.5 rounded-control border border-line bg-white/[0.05] px-3.5 text-xs font-semibold text-ice transition hover:bg-white/[0.09]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-control border border-line bg-carbon/[0.05] px-3.5 text-xs font-semibold text-ice transition hover:bg-carbon/[0.09]"
               >
                 <ShieldCheck className="size-3.5 text-cyan" />
                 Verify
               </Link>
             ) : (
-              <Link to="/fees" className="text-xs font-semibold text-[#ffb4c7] hover:text-ice">
+              <Link to="/fees" className="text-xs font-semibold text-[#8c2a1e] hover:text-ice">
                 Details
               </Link>
             )}
@@ -151,7 +151,7 @@ export function FeeCard() {
         </div>
 
         {challan.status === 'paid' && challan.verificationCode ? (
-          <div className="flex flex-col gap-2 border-t border-line bg-white/[0.02] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex flex-col gap-2 border-t border-line bg-carbon/[0.02] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-2 text-[0.6875rem] text-lavender">
               <CheckCircle2 className="size-3.5 text-cyan" />
               Verification code
@@ -205,7 +205,7 @@ function CopyCodeButton({ code }: { code: string }) {
     <button
       type="button"
       onClick={() => void copy()}
-      className="inline-flex items-center gap-1 self-start rounded-full border border-line px-2.5 py-1 text-[0.625rem] font-medium text-lavender transition hover:bg-white/[0.06] hover:text-ice sm:self-auto"
+      className="inline-flex items-center gap-1 self-start rounded-full border border-line px-2.5 py-1 text-[0.625rem] font-medium text-lavender transition hover:bg-carbon/[0.06] hover:text-ice sm:self-auto"
     >
       <Copy className="size-3" />
       Copy code

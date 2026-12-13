@@ -90,7 +90,7 @@ export function TodoCard({ className }: { className?: string }) {
             type="button"
             onClick={() => setAdding((value) => !value)}
             aria-expanded={adding}
-            className="inline-flex items-center gap-1 rounded-full border border-neon/30 bg-neon/10 px-2.5 py-1 text-[0.6875rem] font-semibold text-[#e4b8ff] transition hover:bg-neon/20 hover:text-ice"
+            className="inline-flex items-center gap-1 rounded-full border border-neon/30 bg-neon/10 px-2.5 py-1 text-[0.6875rem] font-semibold text-[#94401f] transition hover:bg-neon/20 hover:text-ice"
           >
             {adding ? <X className="size-3" /> : <Plus className="size-3" />}
             {adding ? 'Cancel' : 'Add task'}
@@ -133,7 +133,7 @@ export function TodoCard({ className }: { className?: string }) {
                       className={cn(
                         'inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.5625rem] font-semibold capitalize transition ring-1 ring-inset',
                         priority === level
-                          ? 'bg-white/10 text-ice ring-white/25'
+                          ? 'bg-carbon/10 text-ice ring-line'
                           : 'text-lavender-dim ring-transparent hover:text-ice',
                       )}
                     >
@@ -145,7 +145,7 @@ export function TodoCard({ className }: { className?: string }) {
                 <button
                   type="submit"
                   disabled={!title.trim()}
-                  className="h-7 rounded-full bg-gradient-to-r from-neon to-pink px-3 text-[0.625rem] font-semibold text-white transition hover:brightness-110 disabled:opacity-40"
+                  className="h-7 rounded-full bg-carbon px-3 text-[0.625rem] font-semibold text-paper transition hover:brightness-110 disabled:opacity-40"
                 >
                   Add
                 </button>
@@ -173,7 +173,7 @@ export function TodoCard({ className }: { className?: string }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -8, height: 0 }}
                   transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                  className="group flex items-center gap-2.5 rounded-[0.6rem] px-1 py-1.5 transition hover:bg-white/[0.04]"
+                  className="group flex items-center gap-2.5 rounded-[0.6rem] px-1 py-1.5 transition hover:bg-carbon/[0.04]"
                 >
                   <button
                     type="button"
@@ -185,7 +185,7 @@ export function TodoCard({ className }: { className?: string }) {
                       'grid size-[1.15rem] shrink-0 place-items-center rounded-full border transition duration-200',
                       todo.done
                         ? 'border-cyan bg-cyan/20 text-cyan'
-                        : 'border-white/20 text-transparent hover:border-magenta hover:text-magenta/60',
+                        : 'border-line text-transparent hover:border-magenta hover:text-magenta/60',
                     )}
                   >
                     <Check className="size-3" strokeWidth={3} />
@@ -210,7 +210,7 @@ export function TodoCard({ className }: { className?: string }) {
                     type="button"
                     onClick={() => remove(todo.id)}
                     aria-label={`Delete "${todo.title}"`}
-                    className="grid size-6 shrink-0 place-items-center rounded-full text-lavender-dim opacity-0 transition hover:bg-white/10 hover:text-pink focus-visible:opacity-100 group-hover:opacity-100"
+                    className="grid size-6 shrink-0 place-items-center rounded-full text-lavender-dim opacity-0 transition hover:bg-carbon/10 hover:text-pink focus-visible:opacity-100 group-hover:opacity-100"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -220,7 +220,7 @@ export function TodoCard({ className }: { className?: string }) {
           </ul>
         )}
 
-        <div className="mt-3 rounded-[0.7rem] border border-line bg-white/[0.03] px-3 py-2">
+        <div className="mt-3 rounded-[0.7rem] border border-line bg-carbon/[0.03] px-3 py-2">
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-[0.6875rem] text-lavender">
               <Sparkles className="size-3 text-magenta" />
@@ -233,7 +233,7 @@ export function TodoCard({ className }: { className?: string }) {
             </span>
           </div>
           <div
-            className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/10"
+            className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-carbon/10"
             role="progressbar"
             aria-valuenow={percent}
             aria-valuemin={0}
@@ -241,7 +241,7 @@ export function TodoCard({ className }: { className?: string }) {
             aria-label="Today's task completion"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-neon via-magenta to-pink transition-[width] duration-500 ease-out"
+              className="h-full rounded-full bg-carbon transition-[width] duration-500 ease-out"
               style={{ width: `${percent}%` }}
             />
           </div>

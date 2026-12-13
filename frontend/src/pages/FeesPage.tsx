@@ -7,7 +7,7 @@ export function FeesPage() {
   return (
     <div className="pt-4">
       <div className="flex flex-col gap-1">
-        <h1 className="font-display text-xl font-semibold text-ice">Fee and challan</h1>
+        <h1 className="font-display text-xl text-ice">Fee and challan</h1>
         <p className="text-xs text-lavender">
           Your current semester challan, its status and the code you can use to verify it.
         </p>
@@ -27,7 +27,7 @@ export function FeesPage() {
             'Registration opens only for students with a paid challan.',
           ].map((step, index) => (
             <li key={step} className="flex gap-2.5">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[0.625rem] font-semibold text-ice ring-1 ring-inset ring-white/10">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-carbon/[0.06] text-[0.625rem] font-semibold text-ice ring-1 ring-inset ring-line">
                 {index + 1}
               </span>
               {step}
@@ -42,7 +42,7 @@ export function FeesPage() {
           </p>
           <Link
             to="/verify-challan"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#e4b8ff] hover:text-ice"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#94401f] hover:text-ice"
           >
             Open Verify Challan <ArrowRight className="size-3.5" />
           </Link>

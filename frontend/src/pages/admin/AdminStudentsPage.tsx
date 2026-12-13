@@ -59,7 +59,7 @@ export function AdminStudentsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-ice">Students</h1>
+          <h1 className="font-display text-xl text-ice">Students</h1>
           <p className="mt-1 text-xs text-lavender">
             Directory with fee status, registrations and the defaulter flag.
           </p>
@@ -153,8 +153,8 @@ export function AdminStudentsPage() {
                           className={cn(
                             'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.625rem] font-semibold ring-1 ring-inset transition',
                             student.isFeeDefaulter
-                              ? 'bg-pink/15 text-[#ffb4c7] ring-pink/30 hover:bg-pink/20'
-                              : 'bg-white/[0.05] text-lavender ring-white/10 hover:text-ice',
+                              ? 'bg-pink/15 text-[#8c2a1e] ring-pink/30 hover:bg-pink/20'
+                              : 'bg-carbon/[0.05] text-lavender ring-line hover:text-ice',
                           )}
                         >
                           {student.isFeeDefaulter ? (

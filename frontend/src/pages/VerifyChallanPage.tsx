@@ -74,13 +74,13 @@ export function VerifyChallanPage() {
     <div className="relative min-h-dvh overflow-hidden bg-void">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(160,32,240,0.22),transparent_55%),radial-gradient(ellipse_at_90%_100%,rgba(255,52,125,0.14),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(148,64,31,0.07),transparent_55%)]"
       />
 
       <header className="relative mx-auto flex max-w-4xl items-center justify-between px-4 py-5 sm:px-6">
         <Link to="/login" className="flex items-center gap-2.5" aria-label="Orbit home">
           <OrbitMark className="size-8" />
-          <span className="font-display text-sm font-semibold tracking-[0.24em] text-ice">ORBIT</span>
+          <span className="font-display text-sm tracking-[0.24em] text-ice">ORBIT</span>
         </Link>
         <Link
           to="/login"
@@ -93,11 +93,11 @@ export function VerifyChallanPage() {
 
       <main className="relative mx-auto w-full max-w-xl px-4 pb-16 pt-4 sm:px-6">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/25 bg-cyan/10 px-3 py-1 text-[0.6875rem] font-medium text-[#a8f7e9]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/25 bg-cyan/10 px-3 py-1 text-[0.6875rem] font-medium text-[#2f6149]">
             <BadgeCheck className="size-3.5" />
             Public verification
           </span>
-          <h1 className="mt-3 font-display text-2xl font-semibold text-ice sm:text-3xl">Verify a fee challan</h1>
+          <h1 className="mt-3 font-display text-2xl text-ice sm:text-3xl">Verify a fee challan</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-lavender">
             Enter the challan number and its verification code. This page confirms if a challan is real, paid or fake.
           </p>
@@ -151,7 +151,7 @@ export function VerifyChallanPage() {
         {result && result.challan && style && ResultIcon ? (
           <div className="glass mt-4 overflow-hidden rounded-panel shadow-card" role="status">
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
-              <span className="grid size-9 place-items-center rounded-control bg-white/[0.06] ring-1 ring-inset ring-white/10">
+              <span className="grid size-9 place-items-center rounded-control bg-carbon/[0.06] ring-1 ring-inset ring-line">
                 <ResultIcon
                   className={
                     result.result === 'paid'
@@ -206,7 +206,7 @@ export function VerifyChallanPage() {
               </div>
             </dl>
 
-            <div className="border-t border-line bg-white/[0.02] px-5 py-3">
+            <div className="border-t border-line bg-carbon/[0.02] px-5 py-3">
               <p className="text-[0.625rem] leading-relaxed text-lavender-dim">
                 This page shows the same record the finance office holds. A challan that is not listed here is not valid.
               </p>

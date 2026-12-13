@@ -27,7 +27,7 @@ export function NotificationMenu({ items, onClose, onMarkAllRead }: Props) {
         <button
           type="button"
           onClick={onClose}
-          className="grid size-6 place-items-center rounded-full text-lavender-dim hover:bg-white/10 hover:text-ice"
+          className="grid size-6 place-items-center rounded-full text-lavender-dim hover:bg-carbon/10 hover:text-ice"
           aria-label="Close notifications"
         >
           <X className="size-3.5" />
@@ -38,13 +38,13 @@ export function NotificationMenu({ items, onClose, onMarkAllRead }: Props) {
         {items.map((item) => (
           <li
             key={item.id}
-            className="rounded-[0.7rem] px-2.5 py-2 transition hover:bg-white/[0.05]"
+            className="rounded-[0.7rem] px-2.5 py-2 transition hover:bg-carbon/[0.05]"
           >
             <div className="flex items-start gap-2.5">
               <span
                 className={cn(
                   'mt-1.5 size-1.5 shrink-0 rounded-full',
-                  item.unread ? 'bg-magenta' : 'bg-white/20',
+                  item.unread ? 'bg-magenta' : 'bg-carbon/20',
                 )}
               />
               <div className="min-w-0">

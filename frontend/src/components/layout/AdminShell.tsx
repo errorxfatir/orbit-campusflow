@@ -32,17 +32,12 @@ export function AdminShell() {
 
   return (
     <div className="min-h-dvh bg-void">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(160,32,240,0.14),transparent_55%),radial-gradient(ellipse_at_90%_20%,rgba(255,52,125,0.08),transparent_50%)]"
-      />
-
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-line bg-ink/80 backdrop-blur-2xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-line bg-ink lg:flex">
         <div className="flex items-center gap-3 px-5 pb-5 pt-6">
           <OrbitMark className="size-9" />
           <div className="leading-none">
-            <p className="font-display text-base font-semibold tracking-[0.22em] text-ice">ORBIT</p>
-            <p className="mt-1 text-[0.5625rem] uppercase tracking-[0.16em] text-lavender-dim">Admin console</p>
+            <p className="font-display text-lg tracking-[0.16em] text-ice">ORBIT</p>
+            <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-lavender-dim">Admin console</p>
           </div>
         </div>
 
@@ -56,8 +51,8 @@ export function AdminShell() {
                 cn(
                   'flex items-center gap-3 rounded-control px-3 py-2.5 text-[0.8125rem] transition',
                   isActive
-                    ? 'bg-gradient-to-r from-neon to-magenta font-semibold text-white shadow-[0_10px_26px_-12px_rgba(224,43,255,0.8)]'
-                    : 'font-medium text-lavender hover:bg-white/[0.05] hover:text-ice',
+                    ? 'bg-carbon font-medium text-paper'
+                    : 'font-medium text-lavender hover:bg-carbon/[0.05] hover:text-ice',
                 )
               }
             >
@@ -69,7 +64,7 @@ export function AdminShell() {
 
         <div className="border-t border-line p-3">
           <div className="flex items-center gap-2.5 rounded-control px-2 py-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-neon to-pink text-[0.625rem] font-bold text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-carbon text-[0.625rem] font-medium text-paper">
               {user?.name
                 .split(' ')
                 .map((part) => part[0])
@@ -85,7 +80,7 @@ export function AdminShell() {
             type="button"
             onClick={() => logout.mutate()}
             disabled={logout.isPending}
-            className="mt-1 flex w-full items-center gap-2 rounded-control px-3 py-2 text-xs text-lavender transition hover:bg-white/[0.06] hover:text-ice disabled:opacity-50"
+            className="mt-1 flex w-full items-center gap-2 rounded-control px-3 py-2 text-xs text-lavender transition hover:bg-carbon/[0.06] hover:text-ice disabled:opacity-50"
           >
             {logout.isPending ? <Loader2 className="size-4 animate-spin" /> : <LogOut className="size-4" />}
             Sign out
@@ -94,11 +89,11 @@ export function AdminShell() {
       </aside>
 
       <div className="relative lg:pl-[248px]">
-        <header className="sticky top-0 z-30 border-b border-line bg-void/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-line bg-void">
           <div className="flex items-center justify-between gap-3 px-4 py-3 lg:hidden">
             <div className="flex items-center gap-2">
               <OrbitMark className="size-7" />
-              <span className="font-display text-xs font-semibold tracking-[0.22em] text-ice">ADMIN</span>
+              <span className="font-display text-sm tracking-[0.18em] text-ice">ADMIN</span>
             </div>
             <button
               type="button"
@@ -118,9 +113,7 @@ export function AdminShell() {
                 className={({ isActive }) =>
                   cn(
                     'whitespace-nowrap rounded-full px-3 py-1.5 text-[0.6875rem] transition',
-                    isActive
-                      ? 'bg-gradient-to-r from-neon to-magenta font-semibold text-white'
-                      : 'bg-white/[0.05] text-lavender',
+                    isActive ? 'bg-carbon font-medium text-paper' : 'bg-carbon/[0.05] text-lavender',
                   )
                 }
               >

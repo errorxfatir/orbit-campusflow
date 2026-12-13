@@ -33,7 +33,7 @@ function Toggle({
         onClick={() => onChange(!checked)}
         className={cn(
           'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition',
-          checked ? 'bg-gradient-to-r from-neon to-pink' : 'bg-white/[0.12]',
+          checked ? 'bg-carbon' : 'bg-carbon/[0.12]',
         )}
       >
         <span
@@ -66,7 +66,7 @@ export function SettingsPage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-xl font-semibold text-ice">Settings</h1>
+      <h1 className="font-display text-xl text-ice">Settings</h1>
       <p className="text-xs text-lavender">Changes are saved on this device. Your account details stay on the server.</p>
 
       <div className="mt-4 grid gap-3 lg:grid-cols-2">
@@ -85,7 +85,7 @@ export function SettingsPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               to="/profile"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[0.6rem] bg-white/[0.07] px-3 text-xs font-semibold text-ice ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.11]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[0.6rem] bg-carbon/[0.07] px-3 text-xs font-semibold text-ice ring-1 ring-inset ring-line transition hover:bg-carbon/[0.11]"
             >
               Edit profile
             </Link>
@@ -161,7 +161,7 @@ export function SettingsPage() {
                 update('volume', value)
                 player.setVolume(value)
               }}
-              className="h-1 flex-1 cursor-pointer accent-magenta"
+              className="h-1 flex-1 cursor-pointer accent-[#1b1a13]"
             />
             <span className="w-9 text-right text-[0.6875rem] tabular-nums text-lavender">
               {Math.round(prefs.volume * 100)}%

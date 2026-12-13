@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 const dotTone = {
   pink: 'bg-pink shadow-[0_0_0_3px_rgba(255,52,125,0.16)]',
-  violet: 'bg-neon shadow-[0_0_0_3px_rgba(160,32,240,0.16)]',
+  violet: 'bg-neon shadow-[0_0_0_3px_rgba(22,21,15,0.12)]',
   cyan: 'bg-cyan shadow-[0_0_0_3px_rgba(40,230,195,0.16)]',
 }
 

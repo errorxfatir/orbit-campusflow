@@ -57,7 +57,7 @@ export function ResourcesPage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-xl font-semibold text-ice">Resources</h1>
+      <h1 className="font-display text-xl text-ice">Resources</h1>
       <p className="text-xs text-lavender">
         Notes, past papers and lab manuals for semester 5. {resources.length} items in the library.
       </p>
@@ -83,8 +83,8 @@ export function ResourcesPage() {
               className={cn(
                 'whitespace-nowrap rounded-full px-3 py-1.5 text-[0.6875rem] font-semibold transition',
                 kind === item.id
-                  ? 'bg-gradient-to-r from-neon to-magenta text-white'
-                  : 'bg-white/[0.05] text-lavender ring-1 ring-inset ring-white/10 hover:text-ice',
+                  ? 'bg-carbon text-paper'
+                  : 'bg-carbon/[0.05] text-lavender ring-1 ring-inset ring-line hover:text-ice',
               )}
             >
               {item.label}
@@ -110,7 +110,7 @@ export function ResourcesPage() {
             return (
               <Card key={resource.id} className="flex flex-col gap-2 p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-control bg-neon/12 text-[#e4b8ff] ring-1 ring-inset ring-neon/25">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-control bg-neon/12 text-[#94401f] ring-1 ring-inset ring-neon/25">
                     <Icon className="size-4" />
                   </span>
                   <Badge tone="neutral">{kindLabel[resource.kind]}</Badge>
@@ -131,7 +131,7 @@ export function ResourcesPage() {
                   <button
                     type="button"
                     onClick={() => setOpen(resource)}
-                    className="text-[0.6875rem] font-semibold text-[#e4b8ff] transition hover:text-ice"
+                    className="text-[0.6875rem] font-semibold text-[#94401f] transition hover:text-ice"
                   >
                     Open
                   </button>
@@ -166,7 +166,7 @@ export function ResourcesPage() {
               <Badge tone="neutral">Updated {formatDate(open.updated)}</Badge>
             </div>
             <p className="text-xs leading-relaxed text-lavender">{open.description}</p>
-            <p className="rounded-control bg-white/[0.03] px-3 py-2 text-[0.625rem] leading-relaxed text-lavender-dim">
+            <p className="rounded-control bg-carbon/[0.03] px-3 py-2 text-[0.625rem] leading-relaxed text-lavender-dim">
               The full print copy is at the library desk under {open.course}. The download is a text study copy for
               revision.
             </p>

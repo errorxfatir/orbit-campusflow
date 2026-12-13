@@ -6,14 +6,12 @@ import { cn } from '@/lib/utils'
 
 export function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-line bg-ink/80 backdrop-blur-2xl lg:flex">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_50%_0%,rgba(160,32,240,0.22),transparent_70%)]" />
-
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-line bg-ink lg:flex">
       <div className="relative flex items-center gap-3 px-6 pb-5 pt-7">
-        <OrbitMark className="size-10 drop-shadow-[0_0_16px_rgba(224,43,255,0.55)]" />
+        <OrbitMark className="size-9" />
         <div className="leading-none">
-          <p className="font-display text-lg font-semibold tracking-[0.22em] text-ice">ORBIT</p>
-          <p className="mt-1 text-[0.625rem] tracking-[0.16em] text-lavender-dim">ACADEMIA OF YOUR OWN</p>
+          <p className="font-display text-xl tracking-[0.16em] text-ice">ORBIT</p>
+          <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-lavender-dim">CampusFlow</p>
         </div>
       </div>
 
@@ -28,8 +26,8 @@ export function Sidebar() {
                   cn(
                     'group relative flex items-center gap-3 rounded-control px-3.5 py-2.5 text-[0.875rem] transition duration-200',
                     isActive
-                      ? 'bg-gradient-to-r from-neon via-magenta to-pink font-semibold text-white shadow-[0_10px_30px_-10px_rgba(224,43,255,0.75)]'
-                      : 'font-medium text-lavender hover:bg-white/[0.05] hover:text-ice',
+                      ? 'bg-carbon font-medium text-paper'
+                      : 'font-medium text-lavender hover:bg-carbon/[0.05] hover:text-ice',
                   )
                 }
               >
@@ -38,7 +36,7 @@ export function Sidebar() {
                     <item.icon
                       className={cn(
                         'size-[18px] shrink-0 transition',
-                        isActive ? 'text-white' : 'text-lavender-dim group-hover:text-magenta',
+                        isActive ? 'text-paper' : 'text-lavender-dim group-hover:text-neon',
                       )}
                       strokeWidth={1.8}
                     />
@@ -47,7 +45,7 @@ export function Sidebar() {
                       <span
                         className={cn(
                           'grid min-w-5 place-items-center rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold',
-                          isActive ? 'bg-white/25 text-white' : 'bg-pink text-white',
+                          isActive ? 'bg-paper/25 text-paper' : 'bg-pink text-paper',
                         )}
                       >
                         {item.badge}
@@ -61,7 +59,7 @@ export function Sidebar() {
         </ul>
 
         <div className="relative mt-2 flex justify-center">
-          <div className="pointer-events-none absolute bottom-4 size-32 rounded-full bg-neon/25 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-4 size-32 rounded-full bg-carbon/10 blur-3xl" />
           <RobotMascot className="relative h-[168px] w-[150px] animate-float-slow" />
         </div>
       </nav>

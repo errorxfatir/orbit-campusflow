@@ -26,7 +26,7 @@ export function ScheduleCard({ className }: { className?: string }) {
       <ol className="relative mt-4 flex-1 px-5 pb-5">
         <span
           aria-hidden="true"
-          className="absolute bottom-5 left-[5.45rem] top-1 w-px bg-gradient-to-b from-neon via-neon/40 to-transparent"
+          className="absolute bottom-5 left-[5.45rem] top-1 w-px bg-gradient-to-b from-carbon/40 via-carbon/15 to-transparent"
         />
 
         {schedule.map((item, index) => (
@@ -41,7 +41,7 @@ export function ScheduleCard({ className }: { className?: string }) {
                 'relative z-10 mt-[0.42rem] size-2.5 shrink-0 rounded-full',
                 index === schedule.length - 1
                   ? 'bg-cyan shadow-[0_0_0_4px_rgba(40,230,195,0.14)]'
-                  : 'bg-neon shadow-[0_0_0_4px_rgba(160,32,240,0.16)]',
+                  : 'bg-neon shadow-[0_0_0_4px_rgba(22,21,15,0.12)]',
               )}
             />
 

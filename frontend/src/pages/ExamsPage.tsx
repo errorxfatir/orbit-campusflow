@@ -19,7 +19,7 @@ export function ExamsPage() {
   return (
     <div className="pt-4">
       <div>
-        <h1 className="font-display text-xl font-semibold text-ice">Exams</h1>
+        <h1 className="font-display text-xl text-ice">Exams</h1>
         <p className="text-xs text-lavender">
           Online papers for your registered courses. The server keeps the timer, so a refresh is safe.
         </p>
@@ -41,11 +41,11 @@ export function ExamsPage() {
           ))
         ) : isError ? (
           <Card className="p-4">
-            <p className="text-xs text-[#ffb4c7]">{errorMessage(error)}</p>
+            <p className="text-xs text-[#8c2a1e]">{errorMessage(error)}</p>
             <button
               type="button"
               onClick={() => void refetch()}
-              className="mt-2 text-xs font-semibold text-[#e4b8ff]"
+              className="mt-2 text-xs font-semibold text-[#94401f]"
             >
               Try again
             </button>
@@ -61,7 +61,7 @@ export function ExamsPage() {
         ) : (
           data?.data.map((exam) => (
             <Card key={exam.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-              <span className="grid size-10 shrink-0 place-items-center rounded-control bg-neon/12 text-[#e4b8ff] ring-1 ring-inset ring-neon/25">
+              <span className="grid size-10 shrink-0 place-items-center rounded-control bg-neon/12 text-[#94401f] ring-1 ring-inset ring-neon/25">
                 <FileText className="size-4" />
               </span>
 
@@ -96,7 +96,7 @@ export function ExamsPage() {
                 ) : exam.canTake || exam.attempt?.status === 'in_progress' ? (
                   <Link
                     to={`/exams/${exam.id}/take`}
-                    className="inline-flex items-center gap-1 rounded-control bg-gradient-to-r from-neon to-pink px-3 py-2 text-[0.6875rem] font-semibold text-white transition hover:brightness-110"
+                    className="inline-flex items-center gap-1 rounded-control bg-carbon px-3 py-2 text-[0.6875rem] font-semibold text-paper transition hover:brightness-110"
                   >
                     {exam.attempt?.status === 'in_progress' ? 'Resume exam' : 'Take exam'}
                     <ArrowRight className="size-3.5" />

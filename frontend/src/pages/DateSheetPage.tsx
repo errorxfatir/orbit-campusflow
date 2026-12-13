@@ -19,7 +19,7 @@ export function DateSheetPage() {
     <div className="pt-4 print:pt-0">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-ice">My date sheet</h1>
+          <h1 className="font-display text-xl text-ice">My date sheet</h1>
           <p className="text-xs text-lavender">
             Semester {data?.semester ?? 5} · only your registered courses, sorted by date.
           </p>
@@ -52,7 +52,7 @@ export function DateSheetPage() {
           : isError
             ? (
                 <Card className="p-4">
-                  <p className="text-xs text-[#ffb4c7]">{errorMessage(error)}</p>
+                  <p className="text-xs text-[#8c2a1e]">{errorMessage(error)}</p>
                   <Button variant="soft" size="sm" className="mt-2" onClick={() => void refetch()}>
                     Try again
                   </Button>
@@ -80,11 +80,11 @@ export function DateSheetPage() {
                   )
                 : data?.entries.map((entry) => (
                     <Card key={entry.id} className="flex gap-3 p-4">
-                      <div className="grid w-14 shrink-0 place-items-center rounded-control bg-white/[0.05] py-2 ring-1 ring-inset ring-white/10">
+                      <div className="grid w-14 shrink-0 place-items-center rounded-control bg-carbon/[0.05] py-2 ring-1 ring-inset ring-line">
                         <p className="text-[0.5625rem] uppercase text-lavender-dim">
                           {examDayParts(entry.date).month}
                         </p>
-                        <p className="font-display text-lg font-semibold leading-none text-ice">
+                        <p className="font-display text-lg leading-none text-ice">
                           {examDayParts(entry.date).day}
                         </p>
                       </div>
@@ -110,7 +110,7 @@ export function DateSheetPage() {
                           {formatExamDate(entry.date)} · {entry.title}
                         </p>
                         {entry.blocked ? (
-                          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-pink/10 px-2 py-1 text-[0.625rem] font-medium text-[#ffb4c7] ring-1 ring-inset ring-pink/25">
+                          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-pink/10 px-2 py-1 text-[0.625rem] font-medium text-[#8c2a1e] ring-1 ring-inset ring-pink/25">
                             <AlertTriangle className="size-3" /> {entry.blocked}
                           </p>
                         ) : null}

@@ -84,7 +84,7 @@ export function ChallanManagementPage() {
   return (
     <div>
       <div className="flex flex-col gap-1">
-        <h1 className="font-display text-xl font-semibold text-ice">Challan management</h1>
+        <h1 className="font-display text-xl text-ice">Challan management</h1>
         <p className="text-xs text-lavender">
           Every fee challan, its status and its verification code. Reject a challan when fraud is found.
         </p>
@@ -104,8 +104,8 @@ export function ChallanManagementPage() {
               className={cn(
                 'rounded-full px-3 py-1.5 text-[0.6875rem] font-medium transition',
                 status === filter.value
-                  ? 'bg-gradient-to-r from-neon to-magenta text-white'
-                  : 'border border-line bg-white/[0.03] text-lavender hover:text-ice',
+                  ? 'bg-carbon text-paper'
+                  : 'border border-line bg-carbon/[0.03] text-lavender hover:text-ice',
               )}
             >
               {filter.label}
@@ -151,7 +151,7 @@ export function ChallanManagementPage() {
           </div>
         ) : rows.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="grid size-11 place-items-center rounded-card bg-white/[0.05] text-lavender-dim">
+            <span className="grid size-11 place-items-center rounded-card bg-carbon/[0.05] text-lavender-dim">
               <Receipt className="size-5" />
             </span>
             <p className="mt-3 text-sm font-semibold text-ice">No challans match</p>
@@ -176,7 +176,7 @@ export function ChallanManagementPage() {
                 </thead>
                 <tbody>
                   {rows.map((row) => (
-                    <tr key={row.id} className="border-b border-line/60 last:border-0 hover:bg-white/[0.025]">
+                    <tr key={row.id} className="border-b border-line/60 last:border-0 hover:bg-carbon/[0.025]">
                       <td className="px-4 py-3">
                         <p className="font-medium text-ice">{row.challanNumber}</p>
                         <p className="text-[0.625rem] text-lavender-dim">Sem {row.semester}</p>
@@ -199,7 +199,7 @@ export function ChallanManagementPage() {
                           <button
                             type="button"
                             onClick={() => setTarget(row)}
-                            className="inline-flex items-center gap-1 rounded-full border border-pink/25 px-2.5 py-1 text-[0.625rem] font-semibold text-[#ffb4c7] transition hover:bg-pink/10"
+                            className="inline-flex items-center gap-1 rounded-full border border-pink/25 px-2.5 py-1 text-[0.625rem] font-semibold text-[#8c2a1e] transition hover:bg-pink/10"
                           >
                             <ShieldX className="size-3" />
                             Reject
@@ -234,7 +234,7 @@ export function ChallanManagementPage() {
                     <button
                       type="button"
                       onClick={() => setTarget(row)}
-                      className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-pink/25 px-2.5 py-1 text-[0.625rem] font-semibold text-[#ffb4c7]"
+                      className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-pink/25 px-2.5 py-1 text-[0.625rem] font-semibold text-[#8c2a1e]"
                     >
                       <ShieldX className="size-3" /> Reject challan
                     </button>

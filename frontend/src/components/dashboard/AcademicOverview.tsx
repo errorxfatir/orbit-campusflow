@@ -60,28 +60,21 @@ export function AcademicOverview({ className }: { className?: string }) {
         <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:gap-1.5">
           <div className="relative grid size-[7.5rem] place-items-center">
             <svg viewBox="0 0 128 128" className="size-full -rotate-90" aria-hidden="true">
-              <defs>
-                <linearGradient id="cgpa-ring" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#A020F0" />
-                  <stop offset="0.6" stopColor="#E02BFF" />
-                  <stop offset="1" stopColor="#FF347D" />
-                </linearGradient>
-              </defs>
-              <circle cx="64" cy="64" r={radius} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth="9" />
+              <circle cx="64" cy="64" r={radius} fill="none" stroke="rgb(22 21 15 / 0.1)" strokeWidth="7" />
               <circle
                 cx="64"
                 cy="64"
                 r={radius}
                 fill="none"
-                stroke="url(#cgpa-ring)"
-                strokeWidth="9"
+                stroke="#1b1a13"
+                strokeWidth="7"
                 strokeLinecap="round"
                 strokeDasharray={`${circumference * ratio} ${circumference}`}
                 className="transition-[stroke-dasharray] duration-700 ease-out"
               />
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
-              <p className="font-display text-[1.65rem] font-semibold leading-none text-ice">
+              <p className="font-display text-[1.65rem] leading-none text-ice">
                 {academicSummary.cgpa.toFixed(2)}
               </p>
               <p className="mt-1 text-[0.5625rem] uppercase tracking-[0.14em] text-lavender-dim">
@@ -104,7 +97,7 @@ export function AcademicOverview({ className }: { className?: string }) {
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-1.5">
             <p className="text-[0.6875rem] font-medium text-lavender">GPA per semester</p>
-            <span className="inline-flex items-center gap-1 rounded-full bg-cyan/10 px-2 py-0.5 text-[0.625rem] font-semibold text-[#8ff3e3] ring-1 ring-inset ring-cyan/25">
+            <span className="inline-flex items-center gap-1 rounded-full bg-cyan/10 px-2 py-0.5 text-[0.625rem] font-semibold text-[#2f6149] ring-1 ring-inset ring-cyan/25">
               <TrendingUp className="size-3" />+{academicSummary.improvement.toFixed(2)}
             </span>
           </div>
@@ -114,11 +107,11 @@ export function AcademicOverview({ className }: { className?: string }) {
               <AreaChart data={semesterPerformance} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gpa-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#E02BFF" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="#E02BFF" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#94401f" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="#94401f" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="rgb(255 255 255 / 0.06)" vertical={false} />
+                <CartesianGrid stroke="rgb(22 21 15 / 0.09)" vertical={false} />
                 <XAxis
                   dataKey="short"
                   tickLine={false}
@@ -135,16 +128,16 @@ export function AcademicOverview({ className }: { className?: string }) {
                   width={28}
                   tickFormatter={(value: number) => value.toFixed(1)}
                 />
-                <Tooltip content={<GpaTooltip />} cursor={{ stroke: 'rgb(255 255 255 / 0.18)' }} />
-                <ReferenceLine y={averageGpa} stroke="rgb(170 161 196 / 0.38)" strokeDasharray="4 4" />
+                <Tooltip content={<GpaTooltip />} cursor={{ stroke: 'rgb(22 21 15 / 0.25)' }} />
+                <ReferenceLine y={averageGpa} stroke="rgb(22 21 15 / 0.35)" strokeDasharray="4 4" />
                 <Area
                   type="monotone"
                   dataKey="gpa"
-                  stroke="#E02BFF"
-                  strokeWidth={2.4}
+                  stroke="#1b1a13"
+                  strokeWidth={1.8}
                   fill="url(#gpa-fill)"
-                  dot={{ r: 3, fill: '#1a0f2b', stroke: '#E02BFF', strokeWidth: 2 }}
-                  activeDot={{ r: 4.5, fill: '#FF347D', stroke: '#fff', strokeWidth: 1.5 }}
+                  dot={{ r: 2.5, fill: '#efeae0', stroke: '#1b1a13', strokeWidth: 1.6 }}
+                  activeDot={{ r: 4, fill: '#94401f', stroke: '#efeae0', strokeWidth: 1.5 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -152,11 +145,11 @@ export function AcademicOverview({ className }: { className?: string }) {
 
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.5625rem] text-lavender-dim">
             <span className="inline-flex items-center gap-1">
-              <span className="h-[2px] w-3.5 rounded-full bg-magenta" />
+              <span className="h-[2px] w-3.5 rounded-full bg-carbon" />
               Your GPA
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-3.5 border-t border-dashed border-lavender/50" />
+              <span className="w-3.5 border-t border-dashed border-line-strong" />
               Average {averageGpa.toFixed(2)}
             </span>
           </div>

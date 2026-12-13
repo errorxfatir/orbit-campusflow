@@ -19,7 +19,7 @@ export function MusicBar() {
           <img
             src={albumArt}
             alt={`Album art for ${player.track.title}`}
-            className="size-11 rounded-[0.6rem] object-cover ring-1 ring-white/15"
+            className="size-11 rounded-[0.6rem] object-cover sepia-[0.2] saturate-[0.7] ring-1 ring-line"
           />
           <div className="min-w-0">
             <p className="truncate text-[0.8125rem] font-semibold text-ice">{player.track.title}</p>
@@ -35,7 +35,7 @@ export function MusicBar() {
             type="button"
             onClick={player.toggle}
             aria-label={player.isPlaying ? 'Pause' : 'Play'}
-            className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-neon via-magenta to-pink text-white shadow-glow-pink transition hover:brightness-110 active:scale-95"
+            className="grid size-10 place-items-center rounded-full bg-carbon text-paper shadow-glow-pink transition hover:brightness-110 active:scale-95"
           >
             {player.isPlaying ? (
               <Pause className="size-4" fill="currentColor" />
@@ -62,7 +62,7 @@ export function MusicBar() {
             max={1000}
             value={Math.round(progress * 1000)}
             onChange={(event) => player.seek(Number(event.target.value) / 1000)}
-            className="h-1 w-full cursor-pointer accent-magenta"
+            className="h-1 w-full cursor-pointer accent-[#1b1a13]"
           />
           <span className="w-9 shrink-0 text-[0.625rem] tabular-nums text-lavender-dim">
             {formatTime(player.track.lengthSeconds)}
@@ -81,7 +81,7 @@ export function MusicBar() {
             max={100}
             value={Math.round(player.volume * 100)}
             onChange={(event) => player.setVolume(Number(event.target.value) / 100)}
-            className="h-1 w-20 cursor-pointer accent-magenta"
+            className="h-1 w-20 cursor-pointer accent-[#1b1a13]"
           />
         </div>
 
@@ -91,7 +91,7 @@ export function MusicBar() {
           aria-label={player.liked ? 'Remove from favourites' : 'Add to favourites'}
           aria-pressed={player.liked}
           className={cn(
-            'grid size-9 shrink-0 place-items-center rounded-full transition hover:bg-white/[0.07]',
+            'grid size-9 shrink-0 place-items-center rounded-full transition hover:bg-carbon/[0.07]',
             player.liked ? 'text-pink' : 'text-lavender-dim hover:text-ice',
           )}
         >
@@ -116,7 +116,7 @@ function IconButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-8 place-items-center rounded-full text-lavender transition hover:bg-white/[0.07] hover:text-ice active:scale-95"
+      className="grid size-8 place-items-center rounded-full text-lavender transition hover:bg-carbon/[0.07] hover:text-ice active:scale-95"
     >
       {children}
     </button>

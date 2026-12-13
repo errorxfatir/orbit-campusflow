@@ -105,11 +105,11 @@ export function TakeExamPage() {
       <div className="grid min-h-dvh place-items-center bg-void px-4">
         <div className="glass w-full max-w-md rounded-panel p-7 text-center">
           <CheckCircle2 className="mx-auto size-8 text-cyan" />
-          <h1 className="mt-3 font-display text-xl font-semibold text-ice">Exam submitted</h1>
+          <h1 className="mt-3 font-display text-xl text-ice">Exam submitted</h1>
           <p className="mt-1 text-xs text-lavender">
             {result.status === 'auto_submitted' ? 'Time ended, so Orbit submitted your saved answers.' : 'Your answers are safe.'}
           </p>
-          <p className="mt-5 font-display text-4xl font-semibold text-gradient">
+          <p className="mt-5 font-display text-4xl text-gradient">
             {result.score}/{result.totalMarks}
           </p>
           <p className="mt-1 text-sm text-lavender">
@@ -169,8 +169,8 @@ export function TakeExamPage() {
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold tabular-nums ring-1 ring-inset',
               (secondsLeft ?? 0) < 60
-                ? 'bg-pink/15 text-[#ffb4c7] ring-pink/30'
-                : 'bg-white/[0.06] text-ice ring-white/10',
+                ? 'bg-pink/15 text-[#8c2a1e] ring-pink/30'
+                : 'bg-carbon/[0.06] text-ice ring-line',
             )}
             role="timer"
             aria-live="off"
@@ -206,7 +206,7 @@ export function TakeExamPage() {
                     'flex cursor-pointer items-center gap-3 rounded-control border px-3 py-2.5 text-sm transition',
                     selected
                       ? 'border-neon/50 bg-neon/10 text-ice'
-                      : 'border-line bg-white/[0.02] text-lavender hover:border-line-strong hover:text-ice',
+                      : 'border-line bg-carbon/[0.02] text-lavender hover:border-line-strong hover:text-ice',
                   )}
                 >
                   <input
@@ -214,7 +214,7 @@ export function TakeExamPage() {
                     name={question.id}
                     checked={selected}
                     onChange={() => setAnswers((current) => ({ ...current, [question.id]: choice }))}
-                    className="size-4 accent-[#E02BFF]"
+                    className="size-4 accent-[#94401f]"
                   />
                   <span className="flex-1">{option}</span>
                 </label>
@@ -260,10 +260,10 @@ export function TakeExamPage() {
                   className={cn(
                     'grid aspect-square place-items-center rounded-md text-[0.6875rem] font-semibold transition',
                     questionIndex === index
-                      ? 'bg-gradient-to-br from-neon to-magenta text-white'
+                      ? 'bg-carbon text-paper'
                       : isAnswered
-                        ? 'bg-cyan/15 text-[#a8f7e9] ring-1 ring-inset ring-cyan/30'
-                        : 'bg-white/[0.05] text-lavender ring-1 ring-inset ring-white/10',
+                        ? 'bg-cyan/15 text-[#2f6149] ring-1 ring-inset ring-cyan/30'
+                        : 'bg-carbon/[0.05] text-lavender ring-1 ring-inset ring-line',
                   )}
                 >
                   {questionIndex + 1}

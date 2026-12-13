@@ -61,7 +61,7 @@ export function AccessDenied() {
   return (
     <div className="grid min-h-dvh place-items-center bg-void px-4">
       <div className="glass w-full max-w-md rounded-panel p-7 text-center" role="alert">
-        <p className="font-display text-4xl font-semibold text-gradient">403</p>
+        <p className="font-display text-4xl text-gradient">403</p>
         <h1 className="mt-2 text-lg font-semibold text-ice">Access denied</h1>
         <p className="mt-2 text-sm leading-relaxed text-lavender">
           This area is for university administrators. Your account does not have permission to open it.

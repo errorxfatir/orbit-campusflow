@@ -32,11 +32,6 @@ export function AppShell() {
     <PlayerProvider>
       <NotificationProvider>
         <div className="relative min-h-dvh bg-void">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(160,32,240,0.16),transparent_55%),radial-gradient(ellipse_at_95%_10%,rgba(255,52,125,0.1),transparent_50%)]"
-          />
-
           <Sidebar />
 
           <div className="relative lg:pl-[264px]">

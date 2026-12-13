@@ -14,7 +14,7 @@ export function ResultsPage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-xl font-semibold text-ice">My results</h1>
+      <h1 className="font-display text-xl text-ice">My results</h1>
       <p className="text-xs text-lavender">
         Published exams only. Each course counts once, weighted by its credit hours.
       </p>
@@ -26,11 +26,11 @@ export function ResultsPage() {
         </div>
       ) : isError ? (
         <Card className="mt-4 p-4">
-          <p className="text-xs text-[#ffb4c7]">{errorMessage(error)}</p>
+          <p className="text-xs text-[#8c2a1e]">{errorMessage(error)}</p>
           <button
             type="button"
             onClick={() => void refetch()}
-            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#e4b8ff]"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#94401f]"
           >
             <Loader2 className="size-3.5" /> Try again
           </button>
@@ -40,19 +40,19 @@ export function ResultsPage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <Card className="p-4">
               <p className="text-[0.625rem] uppercase tracking-[0.14em] text-lavender-dim">Overall CGPA</p>
-              <p className="mt-1 font-display text-3xl font-semibold text-gradient">
+              <p className="mt-1 font-display text-3xl text-gradient">
                 {data.cgpa.toFixed(2)}
               </p>
               <p className="mt-1 text-[0.625rem] text-lavender-dim">out of 4.00</p>
             </Card>
             <Card className="p-4">
               <p className="text-[0.625rem] uppercase tracking-[0.14em] text-lavender-dim">Credits counted</p>
-              <p className="mt-1 font-display text-3xl font-semibold text-ice">{data.totalCredits}</p>
+              <p className="mt-1 font-display text-3xl text-ice">{data.totalCredits}</p>
               <p className="mt-1 text-[0.625rem] text-lavender-dim">published courses</p>
             </Card>
             <Card className="p-4">
               <p className="text-[0.625rem] uppercase tracking-[0.14em] text-lavender-dim">Published results</p>
-              <p className="mt-1 font-display text-3xl font-semibold text-ice">{data.publishedResults}</p>
+              <p className="mt-1 font-display text-3xl text-ice">{data.publishedResults}</p>
               <p className="mt-1 text-[0.625rem] text-lavender-dim">exam papers</p>
             </Card>
           </div>
@@ -77,11 +77,11 @@ export function ResultsPage() {
                     <div className="flex items-center gap-4 text-right">
                       <div>
                         <p className="text-[0.5625rem] uppercase tracking-wide text-lavender-dim">GPA</p>
-                        <p className="font-display text-lg font-semibold text-ice">{semester.gpa.toFixed(2)}</p>
+                        <p className="font-display text-lg text-ice">{semester.gpa.toFixed(2)}</p>
                       </div>
                       <div>
                         <p className="text-[0.5625rem] uppercase tracking-wide text-lavender-dim">CGPA</p>
-                        <p className="font-display text-lg font-semibold text-[#e4b8ff]">
+                        <p className="font-display text-lg text-[#94401f]">
                           {semester.runningCgpa.toFixed(2)}
                         </p>
                       </div>
@@ -117,10 +117,10 @@ export function ResultsPage() {
                                 className={cn(
                                   'inline-flex min-w-8 justify-center rounded-full px-2 py-0.5 text-[0.625rem] font-semibold',
                                   row.points >= 3
-                                    ? 'bg-cyan/15 text-[#a8f7e9] ring-1 ring-inset ring-cyan/30'
+                                    ? 'bg-cyan/15 text-[#2f6149] ring-1 ring-inset ring-cyan/30'
                                     : row.points >= 2
-                                      ? 'bg-amber/15 text-[#ffd9a1] ring-1 ring-inset ring-amber/30'
-                                      : 'bg-pink/15 text-[#ffb4c7] ring-1 ring-inset ring-pink/30',
+                                      ? 'bg-amber/15 text-[#7a5a24] ring-1 ring-inset ring-amber/30'
+                                      : 'bg-pink/15 text-[#8c2a1e] ring-1 ring-inset ring-pink/30',
                                 )}
                               >
                                 {row.grade}
@@ -148,7 +148,7 @@ export function ResultsPage() {
               {data.scale.map((row) => (
                 <div
                   key={row.grade}
-                  className="flex items-center justify-between rounded-control bg-white/[0.03] px-2.5 py-1.5 text-[0.625rem] ring-1 ring-inset ring-white/[0.06]"
+                  className="flex items-center justify-between rounded-control bg-carbon/[0.03] px-2.5 py-1.5 text-[0.625rem] ring-1 ring-inset ring-line[0.06]"
                 >
                   <span className="font-semibold text-ice">{row.grade}</span>
                   <span className="text-lavender-dim">{row.min}+</span>

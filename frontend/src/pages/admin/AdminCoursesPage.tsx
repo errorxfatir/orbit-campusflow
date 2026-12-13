@@ -110,7 +110,7 @@ export function AdminCoursesPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-ice">Courses</h1>
+          <h1 className="font-display text-xl text-ice">Courses</h1>
           <p className="mt-1 text-xs text-lavender">
             Add courses, change seats and credits. Seats cannot drop below current enrolments.
           </p>

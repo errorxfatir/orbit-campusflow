@@ -9,7 +9,7 @@ export function MorePage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-lg font-semibold text-ice">More</h1>
+      <h1 className="font-display text-lg text-ice">More</h1>
       <p className="mt-1 text-xs text-lavender-dim">Everything else in your Orbit workspace.</p>
 
       <Card className="mt-4 divide-y divide-line overflow-hidden">
@@ -17,14 +17,14 @@ export function MorePage() {
           <Link
             key={item.to}
             to={item.to}
-            className="flex min-h-[3.25rem] items-center gap-3 px-4 py-3 transition hover:bg-white/[0.04]"
+            className="flex min-h-[3.25rem] items-center gap-3 px-4 py-3 transition hover:bg-carbon/[0.04]"
           >
-            <span className="grid size-8 place-items-center rounded-control bg-white/[0.06] text-magenta ring-1 ring-inset ring-white/10">
+            <span className="grid size-8 place-items-center rounded-control bg-carbon/[0.06] text-magenta ring-1 ring-inset ring-line">
               <item.icon className="size-4" strokeWidth={1.8} />
             </span>
             <span className="flex-1 text-[0.8125rem] font-medium text-ice">{item.label}</span>
             {item.badge ? (
-              <span className="grid size-5 place-items-center rounded-full bg-pink text-[0.5625rem] font-bold text-white">
+              <span className="grid size-5 place-items-center rounded-full bg-pink text-[0.5625rem] font-bold text-paper">
                 {item.badge}
               </span>
             ) : null}

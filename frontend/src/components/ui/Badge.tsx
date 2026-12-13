@@ -4,11 +4,11 @@ import { cn } from '@/lib/utils'
 type Tone = 'violet' | 'pink' | 'cyan' | 'neutral' | 'amber'
 
 const tones: Record<Tone, string> = {
-  violet: 'bg-neon/15 text-[#d9b3ff] ring-neon/30',
-  pink: 'bg-pink/15 text-[#ffb3c9] ring-pink/30',
-  cyan: 'bg-cyan/15 text-[#9df5e6] ring-cyan/30',
-  amber: 'bg-amber/15 text-[#ffd9a1] ring-amber/30',
-  neutral: 'bg-white/[0.06] text-lavender ring-white/10',
+  violet: 'bg-neon/15 text-[#94401f] ring-neon/30',
+  pink: 'bg-pink/15 text-[#8c2a1e] ring-pink/30',
+  cyan: 'bg-cyan/15 text-[#2f6149] ring-cyan/30',
+  amber: 'bg-amber/15 text-[#7a5a24] ring-amber/30',
+  neutral: 'bg-carbon/[0.06] text-lavender ring-line',
 }
 
 export function Badge({

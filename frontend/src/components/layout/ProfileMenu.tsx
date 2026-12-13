@@ -39,9 +39,9 @@ export function ProfileMenu() {
           aria-expanded={open}
           aria-haspopup="menu"
           aria-label="Open profile menu"
-          className="flex items-center gap-2 rounded-full p-1 pr-2 transition hover:bg-white/[0.06]"
+          className="flex items-center gap-2 rounded-full p-1 pr-2 transition hover:bg-carbon/[0.06]"
         >
-          <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-neon via-magenta to-pink text-xs font-bold text-white ring-2 ring-white/15">
+          <span className="grid size-9 place-items-center rounded-full bg-carbon text-xs font-medium text-paper">
             {initialsOf(user?.name ?? 'Orbit')}
           </span>
           <ChevronDown className={`size-4 text-lavender transition ${open ? 'rotate-180' : ''}`} />
@@ -56,7 +56,7 @@ export function ProfileMenu() {
             <div className="px-2.5 py-2.5">
               <p className="text-sm font-semibold text-ice">{user?.name}</p>
               <p className="truncate text-xs text-lavender-dim">{user?.email}</p>
-              <p className="mt-1.5 inline-flex rounded-full bg-white/[0.06] px-2 py-0.5 text-[0.625rem] text-lavender ring-1 ring-white/10">
+              <p className="mt-1.5 inline-flex rounded-full bg-carbon/[0.05] px-2 py-0.5 text-[0.625rem] text-lavender ring-1 ring-line">
                 Semester {user?.semester} · {user?.department}
               </p>
             </div>
@@ -69,7 +69,7 @@ export function ProfileMenu() {
                 to={item.to}
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 rounded-[0.7rem] px-2.5 py-2 text-[0.8125rem] text-lavender transition hover:bg-white/[0.06] hover:text-ice"
+                className="flex items-center gap-2.5 rounded-[0.4rem] px-2.5 py-2 text-[0.8125rem] text-lavender transition hover:bg-carbon/[0.06] hover:text-ice"
               >
                 <item.icon className="size-4" strokeWidth={1.8} />
                 {item.label}
@@ -82,7 +82,7 @@ export function ProfileMenu() {
               role="menuitem"
               onClick={() => logout.mutate()}
               disabled={logout.isPending}
-              className="flex w-full items-center gap-2.5 rounded-[0.7rem] px-2.5 py-2 text-[0.8125rem] text-lavender transition hover:bg-white/[0.06] hover:text-ice disabled:opacity-50"
+              className="flex w-full items-center gap-2.5 rounded-[0.4rem] px-2.5 py-2 text-[0.8125rem] text-lavender transition hover:bg-carbon/[0.06] hover:text-ice disabled:opacity-50"
             >
               {logout.isPending ? (
                 <Loader2 className="size-4 animate-spin" />

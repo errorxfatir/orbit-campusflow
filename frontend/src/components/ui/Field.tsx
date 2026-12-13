@@ -43,7 +43,7 @@ export function Field({ id, label, error, hint, rightSlot, className, ...props }
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-[0.6875rem] text-[#ffb4c7]">
+        <p id={`${id}-error`} className="mt-1.5 text-[0.6875rem] text-[#8c2a1e]">
           {error}
         </p>
       ) : null}

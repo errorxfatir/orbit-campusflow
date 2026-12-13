@@ -47,7 +47,7 @@ export function ExamsCard({ className }: { className?: string }) {
         title="Upcoming exams"
         hint="Your next paper"
         action={
-          <span className="inline-flex items-center gap-1 rounded-full bg-pink/12 px-2 py-1 text-[0.625rem] font-semibold tabular-nums text-[#ffb4c7] ring-1 ring-inset ring-pink/25">
+          <span className="inline-flex items-center gap-1 rounded-full bg-pink/12 px-2 py-1 text-[0.625rem] font-semibold tabular-nums text-[#8c2a1e] ring-1 ring-inset ring-pink/25">
             <Clock className="size-3" />
             {countdown}
           </span>
@@ -55,8 +55,8 @@ export function ExamsCard({ className }: { className?: string }) {
       />
 
       <div className="mt-3 flex flex-1 flex-col gap-3 px-5 pb-5">
-        <div className="flex items-start gap-3 rounded-[0.85rem] border border-line bg-white/[0.035] p-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-control bg-neon/15 text-[#d9b3ff] ring-1 ring-inset ring-neon/25">
+        <div className="flex items-start gap-3 rounded-[0.85rem] border border-line bg-carbon/[0.035] p-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-control bg-neon/15 text-[#94401f] ring-1 ring-inset ring-neon/25">
             <FileText className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ export function ExamsCard({ className }: { className?: string }) {
           </div>
           <Link
             to="/exams"
-            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-neon to-magenta px-3 py-1.5 text-[0.625rem] font-semibold text-white transition hover:brightness-110"
+            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-carbon px-3 py-1.5 text-[0.625rem] font-semibold text-paper transition hover:brightness-110"
           >
             Prepare
             <ArrowRight className="size-3" />

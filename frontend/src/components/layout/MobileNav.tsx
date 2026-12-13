@@ -13,7 +13,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Mobile"
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/90 backdrop-blur-2xl lg:hidden"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink lg:hidden"
     >
       <ul className="grid grid-cols-4 items-end px-2 pb-2 pt-2">
         <MobileItem item={first} />
@@ -26,10 +26,10 @@ export function MobileNav() {
             aria-label="Search Orbit"
             className="-mt-7 flex flex-col items-center gap-1"
           >
-            <span className="grid size-14 place-items-center rounded-full bg-gradient-to-br from-neon via-magenta to-pink text-white shadow-[0_0_0_5px_rgba(7,6,12,0.95),0_12px_30px_-6px_rgba(224,43,255,0.9)] transition active:scale-95">
+            <span className="grid size-14 place-items-center rounded-full bg-carbon text-paper shadow-[0_0_0_4px_var(--color-void),0_10px_24px_-14px_rgba(22,21,15,0.9)] transition active:scale-95">
               <Search className="size-6" />
             </span>
-            <span className="text-[0.625rem] font-semibold text-[#e4b8ff]">Search</span>
+            <span className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-neon">Search</span>
           </button>
         </li>
 
@@ -55,15 +55,15 @@ function MobileItem({ item }: { item: (typeof mobileNav)[number] }) {
         {({ isActive }) => (
           <>
             {isActive ? (
-              <span className="absolute inset-x-4 -top-2 h-[2px] rounded-full bg-gradient-to-r from-neon to-pink" />
+              <span className="absolute inset-x-4 -top-2 h-[2px] rounded-full bg-carbon" />
             ) : null}
             <item.icon
-              className={cn('size-5', isActive ? 'text-magenta' : 'text-lavender-dim')}
+              className={cn('size-5', isActive ? 'text-ice' : 'text-lavender-dim')}
               strokeWidth={isActive ? 2.2 : 1.8}
             />
             <span>{item.label}</span>
             {item.badge ? (
-              <span className="absolute right-2 top-1 grid size-4 place-items-center rounded-full bg-pink text-[0.5rem] font-bold text-white">
+              <span className="absolute right-2 top-1 grid size-4 place-items-center rounded-full bg-pink text-[0.5rem] font-medium text-paper">
                 {item.badge}
               </span>
             ) : null}

@@ -11,10 +11,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-gradient-to-r from-neon via-magenta to-pink text-white shadow-glow-pink hover:brightness-110',
-  soft: 'bg-white/[0.07] text-ice ring-1 ring-white/10 hover:bg-white/[0.11]',
-  ghost: 'text-lavender hover:bg-white/[0.06] hover:text-ice',
+  primary: 'bg-carbon text-paper hover:bg-neon',
+  soft: 'bg-carbon/[0.06] text-ice ring-1 ring-line hover:bg-carbon/[0.1]',
+  ghost: 'text-lavender hover:bg-carbon/[0.06] hover:text-ice',
 }
 
 const sizes: Record<Size, string> = {
@@ -34,7 +33,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex select-none items-center justify-center font-semibold transition duration-200 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex select-none items-center justify-center font-medium transition duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
         variants[variant],
         sizes[size],
         className,

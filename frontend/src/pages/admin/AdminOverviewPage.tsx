@@ -29,7 +29,7 @@ export function AdminOverviewPage() {
   return (
     <div>
       <p className="text-[0.6875rem] uppercase tracking-[0.16em] text-lavender-dim">Admin console</p>
-      <h1 className="mt-1 font-display text-xl font-semibold text-ice">Overview</h1>
+      <h1 className="mt-1 font-display text-xl text-ice">Overview</h1>
       <p className="mt-1 text-xs text-lavender">Today at a glance. Every number comes from the database.</p>
 
       {isError ? (
@@ -49,7 +49,7 @@ export function AdminOverviewPage() {
           : data && (
               <>
                 {[
-                  { label: 'Students', value: data.students, icon: Users, tint: 'text-[#d9b3ff]' },
+                  { label: 'Students', value: data.students, icon: Users, tint: 'text-[#94401f]' },
                   { label: 'Paid challans', value: data.paidChallans, icon: Wallet, tint: 'text-cyan' },
                   { label: 'Unpaid challans', value: data.unpaidChallans, icon: Receipt, tint: 'text-amber' },
                   { label: 'Registrations today', value: data.registrationsToday, icon: CalendarClock, tint: 'text-pink' },
@@ -59,7 +59,7 @@ export function AdminOverviewPage() {
                       <p className="text-[0.625rem] uppercase tracking-[0.12em] text-lavender-dim">{item.label}</p>
                       <item.icon className={`size-4 ${item.tint}`} />
                     </div>
-                    <p className="mt-2 font-display text-2xl font-semibold text-ice">{item.value}</p>
+                    <p className="mt-2 font-display text-2xl text-ice">{item.value}</p>
                   </Card>
                 ))}
               </>
@@ -76,7 +76,7 @@ export function AdminOverviewPage() {
         <Card className="p-4">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-ice">Registration window</p>
-            <Link to="/admin/window" className="text-[0.625rem] font-semibold text-[#e4b8ff]">
+            <Link to="/admin/window" className="text-[0.625rem] font-semibold text-[#94401f]">
               Manage
             </Link>
           </div>
@@ -84,7 +84,7 @@ export function AdminOverviewPage() {
             <div className="mt-2 text-xs text-lavender">
               <p>
                 Semester {data.window.semester} is{' '}
-                <span className={data.window.isOpen ? 'text-cyan' : 'text-[#ffb4c7]'}>
+                <span className={data.window.isOpen ? 'text-cyan' : 'text-[#8c2a1e]'}>
                   {data.window.isOpen ? 'open' : 'closed'}
                 </span>
               </p>
@@ -123,7 +123,7 @@ export function AdminOverviewPage() {
           to="/admin/challans"
           className="glass group flex items-center gap-3 rounded-card p-4 transition hover:border-line-strong"
         >
-          <span className="grid size-9 place-items-center rounded-control bg-neon/15 text-[#e4b8ff]">
+          <span className="grid size-9 place-items-center rounded-control bg-neon/15 text-[#94401f]">
             <Receipt className="size-4" />
           </span>
           <span className="flex-1 text-sm font-semibold text-ice">Challan management</span>
@@ -133,7 +133,7 @@ export function AdminOverviewPage() {
           to="/admin/exams"
           className="glass group flex items-center gap-3 rounded-card p-4 transition hover:border-line-strong"
         >
-          <span className="grid size-9 place-items-center rounded-control bg-neon/15 text-[#e4b8ff]">
+          <span className="grid size-9 place-items-center rounded-control bg-neon/15 text-[#94401f]">
             <AlertTriangle className="size-4" />
           </span>
           <span className="flex-1 text-sm font-semibold text-ice">Exams and date sheet</span>

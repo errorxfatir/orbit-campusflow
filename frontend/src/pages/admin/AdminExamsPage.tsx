@@ -108,7 +108,7 @@ export function AdminExamsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-ice">Exams and date sheet</h1>
+          <h1 className="font-display text-xl text-ice">Exams and date sheet</h1>
           <p className="mt-1 text-xs text-lavender">
             Publishing runs the clash check. A clash keeps the date sheet hidden.
           </p>
@@ -148,7 +148,7 @@ export function AdminExamsPage() {
           ))
         ) : isError ? (
           <Card className="p-4">
-            <p className="text-xs text-[#ffb4c7]">{errorMessage(error)}</p>
+            <p className="text-xs text-[#8c2a1e]">{errorMessage(error)}</p>
           </Card>
         ) : (
           data?.data.map((exam) => (
@@ -174,13 +174,13 @@ export function AdminExamsPage() {
                   </p>
                 </div>
                 {exam.clashes.length > 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-pink/12 px-2.5 py-1 text-[0.625rem] font-semibold text-[#ffb4c7] ring-1 ring-inset ring-pink/25">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-pink/12 px-2.5 py-1 text-[0.625rem] font-semibold text-[#8c2a1e] ring-1 ring-inset ring-pink/25">
                     <AlertTriangle className="size-3" /> Clash
                   </span>
                 ) : null}
               </div>
               {exam.clashes.length > 0 ? (
-                <p className="mt-2 text-[0.625rem] text-[#ffb4c7]">{exam.clashes.map((c) => c.message).join(' ')}</p>
+                <p className="mt-2 text-[0.625rem] text-[#8c2a1e]">{exam.clashes.map((c) => c.message).join(' ')}</p>
               ) : null}
             </Card>
           ))

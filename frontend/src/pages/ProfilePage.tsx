@@ -40,13 +40,13 @@ export function ProfilePage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-xl font-semibold text-ice">My profile</h1>
+      <h1 className="font-display text-xl text-ice">My profile</h1>
       <p className="text-xs text-lavender">Your campus record. Your name and department can be edited.</p>
 
       <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_20rem]">
         <Card className="p-5">
           <div className="flex items-center gap-3">
-            <span className="grid size-14 place-items-center rounded-full bg-gradient-to-br from-neon via-magenta to-pink text-lg font-bold text-white ring-2 ring-white/15">
+            <span className="grid size-14 place-items-center rounded-full bg-carbon text-lg font-bold text-paper ring-2 ring-line">
               {initialsOf(user?.name ?? 'Orbit')}
             </span>
             <div className="min-w-0">

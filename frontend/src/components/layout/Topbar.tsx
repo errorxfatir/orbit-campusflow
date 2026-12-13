@@ -35,9 +35,9 @@ export function Topbar() {
             onClick={openSearch}
             placeholder="Search courses, notes, pages…"
             aria-label="Open search"
-            className="h-11 w-full cursor-pointer rounded-full border border-line bg-ink/60 pl-11 pr-24 text-[0.8125rem] text-ice outline-none backdrop-blur-xl transition placeholder:text-lavender-dim hover:border-line-strong focus:border-neon/50 focus:bg-ink/80 focus:ring-2 focus:ring-neon/25"
+            className="h-11 w-full cursor-pointer rounded-control border border-line bg-ink pl-11 pr-24 text-[0.8125rem] text-ice outline-none transition placeholder:text-lavender-dim hover:border-line-strong focus:border-ice/40"
           />
-          <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-line bg-white/[0.05] px-1.5 py-1 text-[0.625rem] font-medium text-lavender-dim xl:flex">
+          <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded border border-line bg-carbon/[0.04] px-1.5 py-1 font-mono text-[0.5625rem] uppercase tracking-wide text-lavender-dim xl:flex">
             Ctrl + K
           </kbd>
         </div>

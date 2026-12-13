@@ -15,7 +15,7 @@ const ToastContext = createContext<ToastApi | null>(null)
 const tones: Record<Tone, { icon: typeof Info; ring: string }> = {
   success: { icon: CheckCircle2, ring: 'ring-cyan/30 text-cyan' },
   error: { icon: XCircle, ring: 'ring-pink/30 text-pink' },
-  info: { icon: Info, ring: 'ring-neon/30 text-[#d9b3ff]' },
+  info: { icon: Info, ring: 'ring-neon/30 text-[#94401f]' },
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -77,7 +77,7 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: () => void }) {
         type="button"
         onClick={onClose}
         aria-label="Dismiss message"
-        className="grid size-5 shrink-0 place-items-center rounded-full text-lavender-dim transition hover:bg-white/10 hover:text-ice"
+        className="grid size-5 shrink-0 place-items-center rounded-full text-lavender-dim transition hover:bg-carbon/10 hover:text-ice"
       >
         <X className="size-3.5" />
       </button>

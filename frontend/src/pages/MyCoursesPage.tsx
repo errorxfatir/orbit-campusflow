@@ -47,7 +47,7 @@ export function MyCoursesPage() {
   return (
     <div className="pt-4">
       <div className="flex flex-col gap-1">
-        <h1 className="font-display text-xl font-semibold text-ice">My courses</h1>
+        <h1 className="font-display text-xl text-ice">My courses</h1>
         <p className="text-xs text-lavender">
           Semester {data?.meta.window?.semester ?? 5} · {registered.length} registered ·{' '}
           {waitlisted.length} waitlisted
@@ -57,14 +57,14 @@ export function MyCoursesPage() {
       <Card className="mt-4 flex items-center justify-between gap-4 p-4">
         <div>
           <p className="text-[0.625rem] uppercase tracking-[0.14em] text-lavender-dim">Credit load</p>
-          <p className="mt-1 font-display text-xl font-semibold text-ice">
+          <p className="mt-1 font-display text-xl text-ice">
             {credits} <span className="text-sm font-normal text-lavender">/ {maxCredits}</span>
           </p>
         </div>
         <div className="flex-1">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-carbon/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-neon to-pink transition-[width] duration-500"
+              className="h-full rounded-full bg-carbon transition-[width] duration-500"
               style={{ width: `${Math.min(100, (credits / maxCredits) * 100)}%` }}
             />
           </div>
@@ -83,7 +83,7 @@ export function MyCoursesPage() {
 
       {isError ? (
         <div className="glass mt-4 rounded-card p-4">
-          <p className="text-xs text-[#ffb4c7]">{errorMessage(error)}</p>
+          <p className="text-xs text-[#8c2a1e]">{errorMessage(error)}</p>
           <Button variant="soft" size="sm" className="mt-2" onClick={() => void refetch()}>
             Try again
           </Button>
@@ -101,7 +101,7 @@ export function MyCoursesPage() {
         ) : (
           registrations.map((row) => (
             <Card key={row.id} className="flex items-center gap-3 p-4">
-              <span className="grid size-9 shrink-0 place-items-center rounded-control bg-neon/12 text-[#e4b8ff] ring-1 ring-inset ring-neon/25">
+              <span className="grid size-9 shrink-0 place-items-center rounded-control bg-neon/12 text-[#94401f] ring-1 ring-inset ring-neon/25">
                 <BookOpen className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
@@ -123,7 +123,7 @@ export function MyCoursesPage() {
               <button
                 type="button"
                 onClick={() => setDropping(row)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1.5 text-[0.625rem] text-lavender transition hover:border-pink/30 hover:text-[#ffb4c7]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1.5 text-[0.625rem] text-lavender transition hover:border-pink/30 hover:text-[#8c2a1e]"
               >
                 <LogOut className="size-3" /> Drop
               </button>
@@ -141,7 +141,7 @@ export function MyCoursesPage() {
           </p>
           <Link
             to="/registration"
-            className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#e4b8ff] hover:text-ice"
+            className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#94401f] hover:text-ice"
           >
             Open registration <ArrowRight className="size-3.5" />
           </Link>
