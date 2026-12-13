@@ -51,6 +51,10 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
 - Numbers on the labels are shortcuts: press **1** to **8** to open page 01 to 08
   (01 to 07 for admin), and **0** for the centre page. A key with no page after it
   does nothing.
+- The keys work on any page, not only inside the navigator. Typing in a field or
+  holding Ctrl, Alt or Cmd does nothing.
+- The **1–8** button next to Orbit in a desktop header lists every page with its
+  number, so the shortcuts can be learned without opening the orbit.
 - The student dashboard also keeps a small inline orbit card, so the main pages
   are one tap away without opening the navigator.
 - The landing page shows the same orbit with features only: the pages cannot be
@@ -262,6 +266,8 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `28-fees-paper.png` | Fee and challan (paper) |
 | `31-dashboard-dark-mobile.png` | Dashboard on a phone (midnight) |
 | `36-admin-no-sidebar.png` | Admin console with the orbit header only |
+| `38-page-shortcuts.png` | Page shortcut list in the header (student) |
+| `39-page-shortcuts-admin.png` | Page shortcut list in the header (admin) |
 
 ## Grading scale (shown on the Results page)
 

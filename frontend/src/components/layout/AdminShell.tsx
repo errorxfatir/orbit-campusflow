@@ -3,6 +3,8 @@ import { Link, Outlet } from 'react-router-dom'
 import { Loader2, LogOut, Orbit } from 'lucide-react'
 import { OrbitMark } from '@/components/brand/OrbitMark'
 import { OrbitNav } from '@/components/nav/OrbitNav'
+import { ShortcutKeys } from '@/components/nav/ShortcutKeys'
+import { ShortcutSheet } from '@/components/nav/ShortcutSheet'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { adminOrbitPages } from '@/config/navigation'
 import { useLogout, useMe } from '@/hooks/useAuth'
@@ -37,6 +39,12 @@ export function AdminShell() {
             Orbit
           </button>
 
+          <ShortcutSheet
+            pages={adminOrbitPages}
+            home={{ label: 'Overview', to: '/admin' }}
+            className="hidden sm:block"
+          />
+
           <div className="ml-auto flex items-center gap-1.5">
             <span className="hidden truncate text-[0.6875rem] text-lavender-dim xl:block">
               {user?.name ?? 'Administrator'}
@@ -62,6 +70,8 @@ export function AdminShell() {
       <main className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-5 sm:px-6 lg:px-8">
         <Outlet />
       </main>
+
+      <ShortcutKeys pages={adminOrbitPages} home="/admin" />
 
       <OrbitNav
         open={navOpen}

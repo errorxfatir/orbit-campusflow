@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import { Orbit, Search } from 'lucide-react'
 import { OrbitMark } from '@/components/brand/OrbitMark'
 import { ProfileMenu } from '@/components/layout/ProfileMenu'
+import { ShortcutSheet } from '@/components/nav/ShortcutSheet'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { studentOrbitPages } from '@/config/navigation'
 
 function openSearch() {
   window.dispatchEvent(new Event('orbit:open-search'))
@@ -39,6 +41,8 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
           <Orbit className="size-4" />
           Orbit
         </button>
+
+        <ShortcutSheet pages={studentOrbitPages} home={{ label: 'Home', to: '/' }} />
 
         <div className="relative ml-2 min-w-0 max-w-[32rem] flex-1">
           <label htmlFor="global-search" className="sr-only">

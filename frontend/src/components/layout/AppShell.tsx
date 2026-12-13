@@ -5,6 +5,7 @@ import { MobileHeader } from '@/components/layout/MobileHeader'
 import { NotificationProvider } from '@/components/layout/NotificationBell'
 import { Topbar } from '@/components/layout/Topbar'
 import { OrbitNav } from '@/components/nav/OrbitNav'
+import { ShortcutKeys } from '@/components/nav/ShortcutKeys'
 import { studentOrbitPages } from '@/config/navigation'
 import { MusicBar } from '@/components/music/MusicBar'
 import { PlayerProvider } from '@/components/music/PlayerProvider'
@@ -44,6 +45,8 @@ export function AppShell() {
 
           <MusicBar />
           <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+          <ShortcutKeys pages={studentOrbitPages} home="/" />
+
           <OrbitNav
             open={navOpen}
             onClose={() => setNavOpen(false)}
