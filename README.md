@@ -48,16 +48,8 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
 - Keyboard: focus moves into the navigator on open, Tab and Shift+Tab stay inside
   it, and the close button shows a rust ring. Esc, the close button or the browser
   Back button closes it, and focus returns to the **Orbit** button.
-- Numbers on the labels are shortcuts: press **1** to **8** to open page 01 to 08
-  (01 to 07 for admin), and **0** for the centre page. A key with no page after it
-  does nothing.
-- The keys work on any page, not only inside the navigator. Typing in a field or
-  holding Ctrl, Alt or Cmd does nothing.
-- The **1–8 to open a page** button next to Orbit in a desktop header lists every
-  page with its number, so the shortcuts can be learned without opening the orbit.
-- Every number key also plays a soft note: nine notes of one pentatonic scale, so
-  a run of keys makes a short melody. A key with no page after it still plays its
-  note. **Settings → Music → Key sounds** turns the notes off.
+- The labels are numbered, and those numbers are keyboard shortcuts. They work
+  on any page, with a note for each key. See **Page numbers and key sounds**.
 - The student dashboard also keeps a small inline orbit card, so the main pages
   are one tap away without opening the navigator.
 - The landing page shows the same orbit with features only: the pages cannot be
@@ -65,6 +57,29 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
 
 Admin uses the same navigator with its own pages (Overview, Students, Courses,
 Challans, Reports, Window, Exams, Results).
+
+## Page numbers and key sounds
+
+Every page carries a number: `00` for the centre page, then `01` to `08` around
+it. Admin stops at `07`.
+
+- Open the orbit and pick a label, or press its number on any page. `0` opens the
+  centre page.
+- The **1–8 to open a page** button beside Orbit lists every number and page, so
+  the keys can be learned at a glance. Click outside it or press Esc to close.
+- Each key plays one short note. The nine notes belong to one pentatonic scale, so
+  any run of keys makes a melody and no two notes clash. Key `0` is the lowest
+  note, key `8` the highest. A key with no page after it (admin `8`, or `9`) still
+  plays its note.
+- Holding a key down does not repeat the note.
+- **Settings → Music → Key sounds** turns the notes off, and saves the choice on
+  the device.
+- The keys stay quiet while a text field has focus, while the search or the orbit
+  is open, and when Ctrl, Alt or Cmd is held.
+
+Code: `frontend/src/components/nav/ShortcutKeys.tsx` (keys on a page),
+`OrbitNav.tsx` (keys inside the orbit), `ShortcutSheet.tsx` (the number list) and
+`frontend/src/lib/keySound.ts` (the notes).
 
 ## Themes
 
@@ -226,6 +241,15 @@ page is marked in rust._
 
 _On a phone the same navigator adds a full list of pages under the sphere._
 
+![Page shortcut list opened from the header](screenshots/38-page-shortcuts.png)
+
+_The **1–8 to open a page** button lists every number with its page. The open
+page is in rust._
+
+![Key sounds switch in Settings](screenshots/40-key-sounds.png)
+
+_**Settings → Music → Key sounds**: one note for each page number, on or off._
+
 ### Midnight (dark theme)
 
 ![Landing page, midnight theme](screenshots/29-landing-dark.png)
@@ -271,6 +295,7 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `36-admin-no-sidebar.png` | Admin console with the orbit header only |
 | `38-page-shortcuts.png` | Page shortcut list in the header (student) |
 | `39-page-shortcuts-admin.png` | Page shortcut list in the header (admin) |
+| `40-key-sounds.png` | Key sounds switch in Settings → Music |
 
 ## Grading scale (shown on the Results page)
 
