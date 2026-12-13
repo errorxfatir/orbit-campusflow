@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { OrbitSystem } from '@/components/landing/OrbitSystem'
@@ -14,36 +15,118 @@ type OrbitNavProps = {
   caption: string
 }
 
+const FOCUSABLE = 'a[href], button:not([disabled])'
+
 /**
  * The only navigation surface. It opens over any page, shows the portal as an
  * orbit, and closes as soon as a page is chosen. On phones the ring has less
  * room, so a plain list of the same pages sits under it.
+ *
+ * Keyboard and history: the overlay takes focus on open, keeps Tab inside it,
+ * gives focus back to the button that opened it, and closes on browser Back.
  */
 export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const panelRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
+  const pushedRef = useRef(false)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
 
   useEffect(() => {
     if (!open) return
+
+    triggerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
     panelRef.current?.focus()
+
+    // One extra history entry, so the browser Back button closes the overlay
+    // instead of leaving the page.
+    history.pushState({ orbitNav: true }, '')
+    pushedRef.current = true
+
+    function close() {
+      onCloseRef.current()
+    }
+
+    /** Close, then drop the entry we added. */
+    function closeAndRewind() {
+      close()
+      if (pushedRef.current) {
+        pushedRef.current = false
+        history.back()
+      }
+    }
+
+    function onPopState() {
+      // The browser already moved back past our entry.
+      if (!pushedRef.current) return
+      pushedRef.current = false
+      close()
+    }
+
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeAndRewind()
+      }
     }
+
+    window.addEventListener('popstate', onPopState)
     window.addEventListener('keydown', onKeyDown)
-    const previous = document.body.style.overflow
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
     return () => {
+      window.removeEventListener('popstate', onPopState)
       window.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previous
+      document.body.style.overflow = previousOverflow
+      pushedRef.current = false
+      const trigger = triggerRef.current
+      triggerRef.current = null
+      trigger?.focus()
     }
-  }, [open, onClose])
+    // Only the open flag matters: a new `onClose` must not push a second entry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   if (!open) return null
 
   function goHome() {
     navigate(home.to)
     onClose()
+  }
+
+  /** Tab and Shift+Tab stay inside the overlay. */
+  function trapTab(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key !== 'Tab') return
+    const panel = panelRef.current
+    if (!panel) return
+    const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (element) => element.getClientRects().length > 0,
+    )
+    if (items.length === 0) return
+    const first = items[0]
+    const last = items[items.length - 1]
+    const active = document.activeElement
+
+    if (!event.shiftKey && active === last) {
+      event.preventDefault()
+      first.focus()
+    } else if (event.shiftKey && (active === first || active === panel)) {
+      event.preventDefault()
+      last.focus()
+    }
+  }
+
+  /** Esc, the close button and the browser Back all rewind the history entry. */
+  function closeAndRewind() {
+    onClose()
+    if (pushedRef.current) {
+      pushedRef.current = false
+      history.back()
+    }
   }
 
   return (
@@ -53,6 +136,7 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
       aria-modal="true"
       aria-label="Navigate Orbit"
       tabIndex={-1}
+      onKeyDown={trapTab}
       className="fixed inset-0 z-50 flex flex-col bg-void outline-none"
     >
       <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3 sm:px-6">
@@ -64,9 +148,9 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
         </div>
         <button
           type="button"
-          onClick={onClose}
+          onClick={closeAndRewind}
           aria-label="Close navigation"
-          className="grid size-9 place-items-center rounded-full text-lavender ring-1 ring-line transition outline-none hover:bg-carbon/[0.06] hover:text-ice focus-visible:ring-2 focus-visible:ring-line-strong"
+          className="grid size-9 place-items-center rounded-full text-lavender ring-1 ring-line transition outline-none hover:bg-carbon/[0.06] hover:text-ice focus-visible:ring-2 focus-visible:ring-neon"
         >
           <X className="size-4" />
         </button>
@@ -99,7 +183,11 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
                 <Link
                   to={home.to}
                   onClick={onClose}
-                  className="flex items-baseline gap-2 border-b border-line py-2.5 text-[0.8125rem] text-ice"
+                  aria-current={pathname === home.to ? 'page' : undefined}
+                  className={cn(
+                    'flex items-baseline gap-2 border-b border-line py-2.5 text-[0.8125rem] transition-colors',
+                    pathname === home.to ? 'text-neon' : 'text-ice',
+                  )}
                 >
                   <span className="font-mono text-[0.5rem] uppercase tracking-wide text-lavender-dim">
                     00
@@ -118,7 +206,14 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
                       pathname === page.to ? 'text-neon' : 'text-ice',
                     )}
                   >
-                    <span className={cn('font-mono text-[0.5rem]', pathname === page.to ? 'text-neon' : 'text-lavender-dim')}>{page.no}</span>
+                    <span
+                      className={cn(
+                        'font-mono text-[0.5rem]',
+                        pathname === page.to ? 'text-neon' : 'text-lavender-dim',
+                      )}
+                    >
+                      {page.no}
+                    </span>
                     {page.label}
                   </Link>
                 </li>
