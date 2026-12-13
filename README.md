@@ -32,6 +32,27 @@ Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
 Backend: Node.js, Express 5, TypeScript, PostgreSQL, Prisma 6, Zod, bcrypt, JWT
 in an HTTP-only cookie, express-rate-limit.
 
+## Navigation: the orbit
+
+There is no side menu and no bottom bar. The navigation **is** the orbit.
+
+- Every header (student, admin, landing) has an **Orbit** button. It opens a
+  full-screen navigator over the page.
+- The sphere in the centre is the home page. The other pages sit on rings around
+  it and turn slowly; drag the sphere to turn the rings by hand.
+- Pages are eight, so they split into two rings of four. The open page is marked
+  in rust. The close button, `Esc`, or a backdrop press closes the navigator, and
+  picking a page closes it too.
+- On phones the inner ring has no room, so the navigator adds a plain two-column
+  list of every page under the sphere. Nothing is out of reach with one thumb.
+- The student dashboard also keeps a small inline orbit card, so the main pages
+  are one tap away without opening the navigator.
+- The landing page shows the same orbit with features only: the pages cannot be
+  opened before sign-in, so its sphere opens the form instead.
+
+Admin uses the same navigator with its own pages (Overview, Students, Courses,
+Challans, Reports, Window, Exams, Results).
+
 ## Themes
 
 Two themes share one design system:
@@ -181,7 +202,16 @@ _Student dashboard: fees, schedule, GPA trend and quick actions._
 
 ![Admin overview, paper theme](screenshots/26-admin-overview-paper.png)
 
-_Admin overview: live counts from the database._
+_Admin overview: live counts from the database, no side menu._
+
+![Orbit navigator over a student page](screenshots/34-orbit-nav-desktop.png)
+
+_The orbit navigator: the sphere is Home, the pages turn around it, and the open
+page is marked in rust._
+
+![Orbit navigator on a phone](screenshots/35-orbit-nav-mobile.png)
+
+_On a phone the same navigator adds a full list of pages under the sphere._
 
 ### Midnight (dark theme)
 
@@ -194,6 +224,10 @@ _Admin overview: live counts from the database._
 ![Settings with the theme switch](screenshots/33-settings-dark.png)
 
 _Settings → Appearance: Paper, Midnight or System._
+
+![Orbit navigator, midnight theme](screenshots/37-orbit-nav-midnight.png)
+
+_The navigator in midnight: the same rings, the same rust marker._
 
 ### Other captures
 
@@ -221,6 +255,7 @@ _Settings → Appearance: Paper, Midnight or System._
 | `27-admin-courses-paper.png` | Course management (paper) |
 | `28-fees-paper.png` | Fee and challan (paper) |
 | `31-dashboard-dark-mobile.png` | Dashboard on a phone (midnight) |
+| `36-admin-no-sidebar.png` | Admin console with the orbit header only |
 
 ## Grading scale (shown on the Results page)
 

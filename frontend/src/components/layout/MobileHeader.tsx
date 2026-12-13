@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Orbit } from 'lucide-react'
 import { OrbitMark } from '@/components/brand/OrbitMark'
 import { NotificationBell } from '@/components/layout/NotificationBell'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
@@ -6,7 +7,7 @@ import { useMe } from '@/hooks/useAuth'
 import { initialsOf } from '@/lib/format'
 
 /** Compact top bar for phones and tablets. */
-export function MobileHeader() {
+export function MobileHeader({ onOpenNav }: { onOpenNav: () => void }) {
   const { data: user } = useMe()
 
   return (
@@ -18,6 +19,15 @@ export function MobileHeader() {
         </Link>
 
         <div className="flex items-center gap-0.5">
+          <button
+            type="button"
+            onClick={onOpenNav}
+            aria-label="Open orbit navigation"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-carbon px-3 text-[0.6875rem] font-medium text-paper"
+          >
+            <Orbit className="size-4" />
+            Orbit
+          </button>
           <ThemeToggle className="ring-0" />
           <NotificationBell className="size-9" />
           <Link

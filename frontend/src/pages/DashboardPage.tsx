@@ -5,6 +5,7 @@ import { ExamsCard } from '@/components/dashboard/ExamsCard'
 import { FeeCard } from '@/components/dashboard/FeeCard'
 import { Hero } from '@/components/dashboard/Hero'
 import { MotivationCard } from '@/components/dashboard/MotivationCard'
+import { OrbitCard } from '@/components/dashboard/OrbitCard'
 import { QuickActions } from '@/components/dashboard/QuickActions'
 import { ScheduleCard } from '@/components/dashboard/ScheduleCard'
 import { TodoCard } from '@/components/dashboard/TodoCard'
@@ -37,7 +38,8 @@ export function DashboardPage() {
         <AcademicOverview className="md:order-5 md:col-span-2 lg:order-2 lg:col-span-5" />
         <AnnouncementsCard className="md:order-6 md:col-span-2 lg:order-5 lg:col-span-4" />
         <ExamsCard className="md:order-4 md:col-span-1 lg:order-6 lg:col-span-4" />
-        <MotivationCard className="md:order-7 md:col-span-2 lg:order-7 lg:col-span-12" />
+        <OrbitCard className="md:order-7 md:col-span-2 lg:order-7 lg:col-span-7" />
+        <MotivationCard className="md:order-8 md:col-span-2 lg:order-8 lg:col-span-5" />
       </div>
     </motion.div>
   )

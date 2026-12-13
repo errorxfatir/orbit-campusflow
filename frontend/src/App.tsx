@@ -11,7 +11,6 @@ import { FeesPage } from '@/pages/FeesPage'
 import { MyCoursesPage } from '@/pages/MyCoursesPage'
 import { RegistrationPage } from '@/pages/RegistrationPage'
 import { LoginPage } from '@/pages/LoginPage'
-import { MorePage } from '@/pages/MorePage'
 import { ProfilePage } from '@/pages/ProfilePage'
 import { ResourcesPage } from '@/pages/ResourcesPage'
 import { SettingsPage } from '@/pages/SettingsPage'
@@ -48,7 +47,6 @@ export default function App() {
         <Route path="resources" element={<ResourcesPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="profile" element={<ProfilePage />} />
-        <Route path="more" element={<MorePage />} />
         <Route path="academics" element={<Navigate to="/registration" replace />} />
         <Route path="search" element={<Navigate to="/" replace />} />
       </Route>

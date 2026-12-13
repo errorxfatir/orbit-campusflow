@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
-import { Search } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Orbit, Search } from 'lucide-react'
+import { OrbitMark } from '@/components/brand/OrbitMark'
 import { ProfileMenu } from '@/components/layout/ProfileMenu'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
@@ -7,8 +9,8 @@ function openSearch() {
   window.dispatchEvent(new Event('orbit:open-search'))
 }
 
-/** Desktop toolbar: global search with a Ctrl/Cmd + K shortcut, alerts, profile. */
-export function Topbar() {
+/** Desktop toolbar: the orbit navigator, global search, alerts and profile. */
+export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -23,8 +25,22 @@ export function Topbar() {
   return (
     <header className="sticky top-0 z-30 hidden px-6 pb-4 pt-6 lg:block xl:px-8">
       <div className="pointer-events-none absolute inset-0 -bottom-6 bg-gradient-to-b from-void via-void/85 to-transparent" />
-      <div className="relative flex items-center gap-4">
-        <div className="relative min-w-0 max-w-[32rem] flex-1">
+      <div className="relative flex items-center gap-3">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Orbit home">
+          <OrbitMark className="size-8" />
+          <span className="font-display text-xl tracking-[0.16em] text-ice">ORBIT</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={onOpenNav}
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-carbon px-4 text-[0.8125rem] font-medium text-paper transition hover:bg-neon"
+        >
+          <Orbit className="size-4" />
+          Orbit
+        </button>
+
+        <div className="relative ml-2 min-w-0 max-w-[32rem] flex-1">
           <label htmlFor="global-search" className="sr-only">
             Search Orbit
           </label>

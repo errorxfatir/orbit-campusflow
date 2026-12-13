@@ -659,3 +659,100 @@ html.theme-switching *::after {
     box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Orbit on the signed-in dashboard.
+   Same motion as the landing page, but drawn with the app tokens.
+--------------------------------------------------------------------------- */
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border: 1px dashed var(--color-line);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.orbit-node {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  translate: -50% -50%;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background-color: var(--color-surface);
+  padding: 0.28rem 0.45rem;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ice);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.orbit-node:hover,
+.orbit-node:focus-visible {
+  background-color: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.orbit-node-no {
+  color: var(--color-lavender-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.orbit-node:hover .orbit-node-no,
+.orbit-node:focus-visible .orbit-node-no {
+  opacity: 0.55;
+}
+
+.orbit-node-current,
+.orbit-node-current:hover,
+.orbit-node-current:focus-visible {
+  border-color: var(--color-neon);
+  background-color: var(--color-surface);
+  color: var(--color-neon);
+}
+
+.orbit-node-current .orbit-node-no,
+.orbit-node-current:hover .orbit-node-no {
+  color: var(--color-neon);
+  opacity: 0.65;
+}
+
+.orbit-node-inner {
+  display: none;
+}
+
+.orbit-ring-inner {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .orbit-node-inner {
+    display: inline-flex;
+  }
+
+  .orbit-ring-inner {
+    display: block;
+  }
+}
+
+/* The dashboard sphere is a little smaller, so the labels keep a clear gap. */
+.orbit-sphere {
+  width: 31%;
+}
+
+/* On the signed-out landing the ring only lists features, so it must not look
+   like a row of links. */
+.lp-node-static:hover,
+.lp-node-static:focus-visible {
+  background-color: var(--lp-paper);
+  border-color: var(--lp-rule);
+  color: var(--lp-ink);
+}

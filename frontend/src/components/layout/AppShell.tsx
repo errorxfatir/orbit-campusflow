@@ -2,10 +2,10 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { SearchDialog } from '@/components/search/SearchDialog'
 import { MobileHeader } from '@/components/layout/MobileHeader'
-import { MobileNav } from '@/components/layout/MobileNav'
 import { NotificationProvider } from '@/components/layout/NotificationBell'
-import { Sidebar } from '@/components/layout/Sidebar'
 import { Topbar } from '@/components/layout/Topbar'
+import { OrbitNav } from '@/components/nav/OrbitNav'
+import { studentOrbitPages } from '@/config/navigation'
 import { MusicBar } from '@/components/music/MusicBar'
 import { PlayerProvider } from '@/components/music/PlayerProvider'
 
@@ -13,6 +13,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLDivElement>(null)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [navOpen, setNavOpen] = useState(false)
 
   useEffect(() => {
     function onOpen() {
@@ -32,22 +33,24 @@ export function AppShell() {
     <PlayerProvider>
       <NotificationProvider>
         <div className="relative min-h-dvh bg-void">
-          <Sidebar />
+          <MobileHeader onOpenNav={() => setNavOpen(true)} />
+          <Topbar onOpenNav={() => setNavOpen(true)} />
 
-          <div className="relative lg:pl-[264px]">
-            <MobileHeader />
-            <Topbar />
-
-            <div ref={mainRef}>
-              <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 sm:px-6 lg:px-8 lg:pb-32 xl:px-10">
-                <Outlet />
-              </main>
-            </div>
+          <div ref={mainRef}>
+            <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 sm:px-6 lg:px-8 lg:pb-32 xl:px-10">
+              <Outlet />
+            </main>
           </div>
 
-          <MobileNav />
           <MusicBar />
           <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+          <OrbitNav
+            open={navOpen}
+            onClose={() => setNavOpen(false)}
+            pages={studentOrbitPages}
+            home={{ label: 'Home', to: '/' }}
+            caption="Student portal"
+          />
         </div>
       </NotificationProvider>
     </PlayerProvider>

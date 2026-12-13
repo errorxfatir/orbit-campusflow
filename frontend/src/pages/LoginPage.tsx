@@ -114,7 +114,11 @@ export function LoginPage() {
               turns around the same record, so nothing has to be checked twice.
             </p>
 
-            <OrbitSystem onEnter={openSignIn} />
+            <OrbitSystem
+              onEnter={openSignIn}
+              linked={false}
+              hint="Drag the sphere to turn the orbit · Sign in to open a page"
+            />
 
             <dl className="mt-10 grid max-w-[33rem] grid-cols-3 border-t border-[var(--lp-rule)]">
               {FACTS.map((fact) => (
