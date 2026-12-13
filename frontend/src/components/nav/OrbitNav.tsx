@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { OrbitSystem } from '@/components/landing/OrbitSystem'
 import type { OrbitPage } from '@/config/navigation'
+import { playKeyTone } from '@/lib/keySound'
 import { cn } from '@/lib/utils'
 
 type OrbitNavProps = {
@@ -96,12 +97,14 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
     if (!open) return
     function onNumberKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.repeat) return
       const target = event.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         return
       }
       if (event.key !== '0' && !/^[1-9]$/.test(event.key)) return
       event.preventDefault()
+      playKeyTone(event.key)
       if (event.key === '0') {
         navigate(home.to)
         onClose()

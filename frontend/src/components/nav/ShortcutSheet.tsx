@@ -39,6 +39,7 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
   }, [open])
 
   const rows = [{ no: '00', label: home.label, to: home.to }, ...pages]
+  const topNumber = pages.length
 
   return (
     <div ref={sheetRef} className={cn('relative shrink-0', className)}>
@@ -46,16 +47,19 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label="Page shortcuts"
-        title="Page shortcuts"
+        aria-label={`Page shortcuts: press 1 to ${topNumber} to open a page`}
+        title="Which page does each number open?"
         className={cn(
-          'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-[0.625rem] tracking-wide transition outline-none',
+          'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-[0.625rem] uppercase tracking-[0.1em] transition outline-none',
           open
             ? 'border-carbon bg-carbon text-paper'
             : 'border-line text-lavender-dim hover:border-line-strong hover:text-ice focus-visible:ring-2 focus-visible:ring-neon',
         )}
       >
-        1–8
+        <span className={cn('tabular-nums', open ? 'text-paper' : 'text-ice')}>
+          1–{topNumber}
+        </span>
+        <span>to open a page</span>
       </button>
 
       {open ? (

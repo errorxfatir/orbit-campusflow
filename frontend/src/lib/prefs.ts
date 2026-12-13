@@ -8,6 +8,8 @@ export type Prefs = {
   examReminders: boolean
   compactLists: boolean
   volume: number
+  /** A short note for each page number key. */
+  navSound: boolean
 }
 
 const KEY = 'orbit.prefs.v1'
@@ -21,6 +23,7 @@ export const defaultPrefs: Prefs = {
   examReminders: true,
   compactLists: false,
   volume: 0.65,
+  navSound: true,
 }
 
 export function readPrefs(): Prefs {

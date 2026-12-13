@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { useLogout, useMe } from '@/hooks/useAuth'
 import { usePrefs, useThemeMode, type ThemeMode } from '@/lib/prefs'
+import { playKeyTone } from '@/lib/keySound'
 import { cn } from '@/lib/utils'
 
 function Toggle({
@@ -200,6 +201,17 @@ export function SettingsPage() {
           <Button size="sm" variant="soft" className="mt-3" onClick={player.toggle}>
             {player.isPlaying ? 'Pause player' : 'Play sample'}
           </Button>
+          <div className="mt-2 divide-y divide-line">
+            <Toggle
+              checked={prefs.navSound}
+              onChange={(value) => {
+                update('navSound', value)
+                if (value) playKeyTone('4')
+              }}
+              label="Key sounds"
+              description="Each page number plays its own note. Press a run of numbers to make a short melody."
+            />
+          </div>
         </Card>
       </div>
 

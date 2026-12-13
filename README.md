@@ -53,8 +53,11 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
   does nothing.
 - The keys work on any page, not only inside the navigator. Typing in a field or
   holding Ctrl, Alt or Cmd does nothing.
-- The **1–8** button next to Orbit in a desktop header lists every page with its
-  number, so the shortcuts can be learned without opening the orbit.
+- The **1–8 to open a page** button next to Orbit in a desktop header lists every
+  page with its number, so the shortcuts can be learned without opening the orbit.
+- Every number key also plays a soft note: nine notes of one pentatonic scale, so
+  a run of keys makes a short melody. A key with no page after it still plays its
+  note. **Settings → Music → Key sounds** turns the notes off.
 - The student dashboard also keeps a small inline orbit card, so the main pages
   are one tap away without opening the navigator.
 - The landing page shows the same orbit with features only: the pages cannot be
