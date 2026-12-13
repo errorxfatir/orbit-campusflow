@@ -91,6 +91,31 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
+  // Number keys open the page with that label: 1 opens 01, 0 opens the centre.
+  useEffect(() => {
+    if (!open) return
+    function onNumberKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return
+      }
+      if (event.key !== '0' && !/^[1-9]$/.test(event.key)) return
+      event.preventDefault()
+      if (event.key === '0') {
+        navigate(home.to)
+        onClose()
+        return
+      }
+      const page = pages.find((item) => item.no === event.key.padStart(2, '0'))
+      if (!page) return
+      navigate(page.to)
+      onClose()
+    }
+    window.addEventListener('keydown', onNumberKey)
+    return () => window.removeEventListener('keydown', onNumberKey)
+  }, [open, pages, navigate, onClose, home.to])
+
   if (!open) return null
 
   function goHome() {
@@ -172,7 +197,8 @@ export function OrbitNav({ open, onClose, pages, home, caption }: OrbitNavProps)
           />
 
           <p className="mt-5 text-center font-mono text-[0.5rem] uppercase tracking-[0.12em] text-lavender-dim">
-            Drag the sphere to turn the rings · Pick a page
+            Drag the sphere · Pick a page
+            <span className="hidden sm:inline"> · Press a number to open its page</span>
             <span className="hidden sm:inline"> · Esc to close</span>
           </p>
 

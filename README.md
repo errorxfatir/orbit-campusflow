@@ -48,6 +48,9 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
 - Keyboard: focus moves into the navigator on open, Tab and Shift+Tab stay inside
   it, and the close button shows a rust ring. Esc, the close button or the browser
   Back button closes it, and focus returns to the **Orbit** button.
+- Numbers on the labels are shortcuts: press **1** to **8** to open page 01 to 08
+  (01 to 07 for admin), and **0** for the centre page. A key with no page after it
+  does nothing.
 - The student dashboard also keeps a small inline orbit card, so the main pages
   are one tap away without opening the navigator.
 - The landing page shows the same orbit with features only: the pages cannot be
