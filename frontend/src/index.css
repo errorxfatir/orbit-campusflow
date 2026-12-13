@@ -244,3 +244,269 @@
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Landing — paper edition.
+   A light, print-like front door: flat paper, hairlines, ink, one accent.
+   Everything is scoped under .lp so the app keeps its own dark surface.
+--------------------------------------------------------------------------- */
+.lp {
+  --lp-paper: #efeae0;
+  --lp-paper-2: #e6e1d5;
+  --lp-ink: #16150f;
+  --lp-ink-soft: #4f4e43;
+  --lp-ink-mute: #7c7a6d;
+  --lp-rule: rgb(22 21 15 / 0.16);
+  --lp-accent: #94401f;
+  color-scheme: light;
+  background-color: var(--lp-paper);
+  color: var(--lp-ink);
+}
+
+.lp ::selection {
+  background: rgb(148 64 31 / 0.18);
+  color: var(--lp-ink);
+}
+
+.lp :focus-visible {
+  outline: 2px solid var(--lp-ink);
+  outline-offset: 2px;
+}
+
+.lp-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.lp-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.lp-hairline {
+  background-color: var(--lp-ink);
+  opacity: 0.25;
+}
+
+.lp-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--lp-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 0.5rem;
+  color: var(--lp-ink);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.lp-input::placeholder {
+  color: rgb(22 21 15 / 0.32);
+}
+
+.lp-input:focus {
+  border-bottom-color: var(--lp-ink);
+}
+
+.lp-input:-webkit-autofill,
+.lp-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--lp-ink);
+  box-shadow: 0 0 0 100px var(--lp-paper-2) inset;
+}
+
+.lp-submit {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--lp-ink);
+  color: var(--lp-paper);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+.lp-submit:hover:enabled {
+  background-color: var(--lp-accent);
+}
+
+.lp-submit:disabled {
+  opacity: 0.6;
+}
+
+.lp-demo {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid transparent;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.lp-demo:hover {
+  border-color: var(--lp-rule);
+  background-color: rgb(255 255 255 / 0.32);
+}
+
+/* Orbit field ------------------------------------------------------------- */
+
+.lp-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border: 1px dashed var(--lp-rule);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.lp-node {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  translate: -50% -50%;
+  border: 1px solid var(--lp-rule);
+  border-radius: 2px;
+  background-color: var(--lp-paper);
+  padding: 0.38rem 0.6rem 0.38rem 0.45rem;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lp-ink);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.lp-node:hover,
+.lp-node:focus-visible {
+  background-color: var(--lp-ink);
+  border-color: var(--lp-ink);
+  color: var(--lp-paper);
+}
+
+.lp-node-no {
+  color: var(--lp-ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-node:hover .lp-node-no,
+.lp-node:focus-visible .lp-node-no {
+  color: rgb(239 234 224 / 0.55);
+}
+
+/* Sphere ------------------------------------------------------------------ */
+
+.lp-sphere {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 35%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #16160f;
+  cursor: grab;
+  touch-action: none;
+  box-shadow:
+    0 22px 45px -26px rgb(22 21 15 / 0.7),
+    0 0 0 1px rgb(239 234 224 / 0.1);
+  transition: box-shadow 220ms ease;
+}
+
+.lp-sphere:hover {
+  box-shadow:
+    0 26px 50px -24px rgb(22 21 15 / 0.75),
+    0 0 0 2px rgb(148 64 31 / 0.6);
+}
+
+.lp-sphere:active {
+  cursor: grabbing;
+}
+
+.lp-sphere-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 32% 24%, #5b5b4c 0%, #2e2e25 42%, #16160f 78%, #0c0c07 100%);
+}
+
+.lp-sphere-grid {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+}
+
+.lp-globe {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.lp-meridian,
+.lp-latitude {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgb(239 234 224 / 0.24);
+  border-radius: 9999px;
+  backface-visibility: visible;
+}
+
+.lp-meridian {
+  width: 100%;
+  height: 100%;
+}
+
+.lp-sphere-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.16), transparent 46%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgb(0 0 0 / 0.45) 100%);
+}
+
+.lp-sphere-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: #efeae0;
+  text-align: center;
+}
+
+/* The inner ring needs room, so phones get the outer ring only. */
+.lp-node-inner {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lp-node-inner {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-node {
+    gap: 0.35rem;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+}
