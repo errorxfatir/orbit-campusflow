@@ -18,13 +18,15 @@ export const ORBIT_PAGES: OrbitNode[] = [
   { no: '05', label: 'Courses', to: '/my-courses', ring: 'inner', slot: 0 },
   { no: '06', label: 'Exams', to: '/exams', ring: 'inner', slot: 1 },
   { no: '07', label: 'Resources', to: '/resources', ring: 'inner', slot: 2 },
-  { no: '08', label: 'Challan check', to: '/verify-challan', ring: 'inner', slot: 3 },
+  { no: '08', label: 'Challan', to: '/verify-challan', ring: 'inner', slot: 3 },
 ]
 
 /** Each ring has four slots. Speed is degrees of turn per second. */
 const RINGS = {
   outer: { count: 4, offset: -90, speed: 3.2 },
-  inner: { count: 4, offset: -45, speed: -4.6 },
+  // Both rings turn at the same rate, so a page from one ring never runs into
+  // a page from the other.
+  inner: { count: 4, offset: -45, speed: 3.2 },
 } as const
 
 const MERIDIANS = [0, 30, 60, 90, 120, 150]

@@ -42,13 +42,13 @@ export function Hero() {
         alt=""
         fetchPriority="high"
         style={{ y: reduceMotion ? 0 : imageY }}
-        className="absolute inset-0 -z-10 size-full scale-[1.06] object-cover object-[62%_center] grayscale-[0.45] sepia-[0.3] saturate-[0.7]"
+        className="photo-muted absolute inset-0 -z-10 size-full scale-[1.06] object-cover object-[62%_center]"
       />
 
       {/* Paper veil on the text side: the photo stays visible on the right. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(96deg,#efeae0_0%,rgba(239,234,224,0.96)_32%,rgba(239,234,224,0.62)_58%,rgba(239,234,224,0.12)_100%)]"
+        className="hero-veil absolute inset-0 -z-10"
       />
 
       <div className="flex min-h-[19rem] flex-col justify-between gap-6 p-5 sm:min-h-[21rem] sm:p-7 lg:min-h-[23rem] lg:p-9">

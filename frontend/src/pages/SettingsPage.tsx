@@ -5,7 +5,7 @@ import { usePlayer } from '@/components/music/PlayerProvider'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { useLogout, useMe } from '@/hooks/useAuth'
-import { usePrefs } from '@/lib/prefs'
+import { applyTheme, usePrefs, type ThemeMode } from '@/lib/prefs'
 import { cn } from '@/lib/utils'
 
 function Toggle({
@@ -38,7 +38,7 @@ function Toggle({
       >
         <span
           className={cn(
-            'absolute top-0.5 size-5 rounded-full bg-white shadow transition-all',
+            'absolute top-0.5 size-5 rounded-full bg-paper shadow transition-all',
             checked ? 'left-[1.375rem]' : 'left-0.5',
           )}
         />
@@ -57,6 +57,16 @@ export function SettingsPage() {
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', prefs.reduceMotion)
   }, [prefs.reduceMotion])
+
+  // The theme applies at once and follows the system when set to "system".
+  useEffect(() => {
+    applyTheme(prefs.theme)
+    if (prefs.theme !== 'system') return
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => applyTheme('system')
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [prefs.theme])
 
   useEffect(() => {
     if (Math.abs(player.volume - prefs.volume) > 0.01) player.setVolume(prefs.volume)
@@ -102,6 +112,35 @@ export function SettingsPage() {
             <p className="text-sm font-semibold text-ice">Appearance</p>
           </div>
           <div className="mt-2 divide-y divide-line">
+            <div className="py-3">
+              <p className="text-xs font-medium text-ice">Theme</p>
+              <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-lavender-dim">
+                Paper is the light theme. Midnight is the dark one. The choice covers every screen.
+              </p>
+              <div
+                role="radiogroup"
+                aria-label="Theme"
+                className="mt-2 grid grid-cols-3 gap-1 rounded-control bg-carbon/[0.06] p-1"
+              >
+                {(['light', 'dark', 'system'] as ThemeMode[]).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={prefs.theme === mode}
+                    onClick={() => update('theme', mode)}
+                    className={cn(
+                      'rounded-[0.35rem] px-2 py-1.5 text-[0.6875rem] capitalize transition',
+                      prefs.theme === mode
+                        ? 'bg-carbon font-medium text-paper'
+                        : 'text-lavender hover:text-ice',
+                    )}
+                  >
+                    {mode === 'light' ? 'Paper' : mode === 'dark' ? 'Midnight' : 'System'}
+                  </button>
+                ))}
+              </div>
+            </div>
             <Toggle
               checked={prefs.reduceMotion}
               onChange={(value) => update('reduceMotion', value)}
@@ -161,7 +200,7 @@ export function SettingsPage() {
                 update('volume', value)
                 player.setVolume(value)
               }}
-              className="h-1 flex-1 cursor-pointer accent-[#1b1a13]"
+              className="h-1 flex-1 cursor-pointer accent-[var(--color-ice)]"
             />
             <span className="w-9 text-right text-[0.6875rem] tabular-nums text-lavender">
               {Math.round(prefs.volume * 100)}%

@@ -16,7 +16,7 @@ export function MusicCard() {
         <img
           src={albumArt}
           alt={`Album art for ${player.track.title}`}
-          className="size-12 shrink-0 rounded-[0.7rem] object-cover sepia-[0.2] saturate-[0.7] ring-1 ring-line"
+          className="size-12 shrink-0 rounded-[0.7rem] object-cover photo-muted ring-1 ring-line"
         />
 
         <div className="min-w-0 flex-1">
@@ -84,7 +84,7 @@ export function MusicCard() {
             max={1000}
             value={Math.round(progress * 1000)}
             onChange={(event) => player.seek(Number(event.target.value) / 1000)}
-            className="h-1 w-full min-w-0 cursor-pointer accent-[#1b1a13]"
+            className="h-1 w-full min-w-0 cursor-pointer accent-[var(--color-ice)]"
           />
           <span className="text-[0.625rem] tabular-nums text-lavender-dim">
             {formatTime(player.track.lengthSeconds)}

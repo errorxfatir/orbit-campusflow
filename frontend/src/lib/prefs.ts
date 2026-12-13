@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 
+export type ThemeMode = 'light' | 'dark' | 'system'
+
 export type Prefs = {
+  theme: ThemeMode
   reduceMotion: boolean
   emailNotices: boolean
   examReminders: boolean
@@ -11,6 +14,7 @@ export type Prefs = {
 const KEY = 'orbit.prefs.v1'
 
 export const defaultPrefs: Prefs = {
+  theme: 'system',
   reduceMotion: false,
   emailNotices: true,
   examReminders: true,
@@ -55,4 +59,20 @@ export function usePrefs() {
 export function applyMotionPref() {
   const root = document.documentElement
   root.classList.toggle('reduce-motion', readPrefs().reduceMotion)
+}
+
+/** Resolve "system" against the operating system setting. */
+export function resolvedTheme(mode: ThemeMode): 'light' | 'dark' {
+  if (mode === 'system') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  }
+  return mode
+}
+
+/** Paint the chosen theme and keep the browser chrome in step. */
+export function applyTheme(mode: ThemeMode) {
+  const resolved = resolvedTheme(mode)
+  document.documentElement.dataset.theme = resolved
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#14130F' : '#EFEAE0')
 }

@@ -60,13 +60,13 @@ export function AcademicOverview({ className }: { className?: string }) {
         <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:gap-1.5">
           <div className="relative grid size-[7.5rem] place-items-center">
             <svg viewBox="0 0 128 128" className="size-full -rotate-90" aria-hidden="true">
-              <circle cx="64" cy="64" r={radius} fill="none" stroke="rgb(22 21 15 / 0.1)" strokeWidth="7" />
+              <circle cx="64" cy="64" r={radius} fill="none" stroke="var(--color-line)" strokeWidth="7" />
               <circle
                 cx="64"
                 cy="64"
                 r={radius}
                 fill="none"
-                stroke="#1b1a13"
+                stroke="var(--color-ice)"
                 strokeWidth="7"
                 strokeLinecap="round"
                 strokeDasharray={`${circumference * ratio} ${circumference}`}
@@ -111,12 +111,12 @@ export function AcademicOverview({ className }: { className?: string }) {
                     <stop offset="100%" stopColor="#94401f" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="rgb(22 21 15 / 0.09)" vertical={false} />
+                <CartesianGrid stroke="var(--color-line)" vertical={false} />
                 <XAxis
                   dataKey="short"
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fill: '#7c7394', fontSize: 10 }}
+                  tick={{ fill: 'var(--color-lavender-dim)', fontSize: 10 }}
                   dy={4}
                 />
                 <YAxis
@@ -124,20 +124,20 @@ export function AcademicOverview({ className }: { className?: string }) {
                   ticks={[3, 3.25, 3.5]}
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fill: '#7c7394', fontSize: 9 }}
+                  tick={{ fill: 'var(--color-lavender-dim)', fontSize: 9 }}
                   width={28}
                   tickFormatter={(value: number) => value.toFixed(1)}
                 />
-                <Tooltip content={<GpaTooltip />} cursor={{ stroke: 'rgb(22 21 15 / 0.25)' }} />
-                <ReferenceLine y={averageGpa} stroke="rgb(22 21 15 / 0.35)" strokeDasharray="4 4" />
+                <Tooltip content={<GpaTooltip />} cursor={{ stroke: 'var(--color-line-strong)' }} />
+                <ReferenceLine y={averageGpa} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
                 <Area
                   type="monotone"
                   dataKey="gpa"
-                  stroke="#1b1a13"
+                  stroke="var(--color-ice)"
                   strokeWidth={1.8}
                   fill="url(#gpa-fill)"
-                  dot={{ r: 2.5, fill: '#efeae0', stroke: '#1b1a13', strokeWidth: 1.6 }}
-                  activeDot={{ r: 4, fill: '#94401f', stroke: '#efeae0', strokeWidth: 1.5 }}
+                  dot={{ r: 2.5, fill: 'var(--color-void)', stroke: 'var(--color-ice)', strokeWidth: 1.6 }}
+                  activeDot={{ r: 4, fill: 'var(--color-neon)', stroke: 'var(--color-void)', strokeWidth: 1.5 }}
                 />
               </AreaChart>
             </ResponsiveContainer>

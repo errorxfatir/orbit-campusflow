@@ -3,9 +3,9 @@
 **CITE 2026 · University Chaos: Smart Registration & Fee Portal**
 Tagline: _Academia of your Own_
 
-A university portal with a cinematic dark-futurist interface. Students use it for
-fees, course registration, date sheets, online exams and results. Admins use it to
-run registration windows, challans, exams and results.
+A university portal with an editorial paper interface and a midnight dark mode.
+Students use it for fees, course registration, date sheets, online exams and
+results. Admins use it to run registration windows, challans, exams and results.
 
 The official brief is in [`CITE_2026_Web_Competition.pdf`](CITE_2026_Web_Competition.pdf).
 Every rubric line is mapped to a phase and a test in
@@ -31,6 +31,20 @@ Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
 
 Backend: Node.js, Express 5, TypeScript, PostgreSQL, Prisma 6, Zod, bcrypt, JWT
 in an HTTP-only cookie, express-rate-limit.
+
+## Themes
+
+Two themes share one design system:
+
+- **Paper** — warm off-white surfaces, ink text, one rust accent.
+- **Midnight** — the same layout on warm near-black surfaces.
+
+Change it in **Settings → Appearance**, or leave it on **System** to follow the
+operating system. The choice is saved in `localStorage` and applied by a small
+script in `index.html` before the first paint, so the wrong theme never flashes.
+Both themes cover the landing page, the student pages and the admin console.
+Design tokens live in `frontend/src/index.css`; `:root[data-theme='dark']`
+overrides the same variables, so no page keeps a hard-coded colour.
 
 ## Requirements
 
@@ -152,7 +166,33 @@ semesters in order. The page shows the grading scale so the numbers are checkabl
 
 ## Screenshots
 
-`screenshots/` holds 16 captures at 1440 px:
+### Paper (light theme)
+
+![Landing page with the orbit of pages](screenshots/22-landing-orbit.png)
+
+_Landing page: the portal pages orbit a sphere you can drag._
+
+![Student dashboard, paper theme](screenshots/24-dashboard-paper.png)
+
+_Student dashboard: fees, schedule, GPA trend and quick actions._
+
+![Admin overview, paper theme](screenshots/26-admin-overview-paper.png)
+
+_Admin overview: live counts from the database._
+
+### Midnight (dark theme)
+
+![Landing page, midnight theme](screenshots/29-landing-dark.png)
+
+![Student dashboard, midnight theme](screenshots/30-dashboard-dark.png)
+
+![Admin overview, midnight theme](screenshots/32-admin-overview-dark.png)
+
+![Settings with the theme switch](screenshots/33-settings-dark.png)
+
+_Settings → Appearance: Paper, Midnight or System._
+
+### Other captures
 
 | File | Screen |
 | ---- | ------ |
@@ -172,6 +212,12 @@ semesters in order. The page shows the grading scale so the numbers are checkabl
 | `14-admin-exams.png` | Exams and date sheet |
 | `15-admin-results.png` | Results management |
 | `16-verify-challan.png` | Public Verify Challan |
+| `21-search-palette.png` | Command palette search |
+| `23-landing-mobile.png` | Landing page on a phone (paper) |
+| `25-dashboard-paper-mobile.png` | Dashboard on a phone (paper) |
+| `27-admin-courses-paper.png` | Course management (paper) |
+| `28-fees-paper.png` | Fee and challan (paper) |
+| `31-dashboard-dark-mobile.png` | Dashboard on a phone (midnight) |
 
 ## Grading scale (shown on the Results page)
 

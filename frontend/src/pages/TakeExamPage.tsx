@@ -214,7 +214,7 @@ export function TakeExamPage() {
                     name={question.id}
                     checked={selected}
                     onChange={() => setAnswers((current) => ({ ...current, [question.id]: choice }))}
-                    className="size-4 accent-[#94401f]"
+                    className="size-4 accent-[var(--color-neon)]"
                   />
                   <span className="flex-1">{option}</span>
                 </label>

@@ -19,7 +19,7 @@ export function MusicBar() {
           <img
             src={albumArt}
             alt={`Album art for ${player.track.title}`}
-            className="size-11 rounded-[0.6rem] object-cover sepia-[0.2] saturate-[0.7] ring-1 ring-line"
+            className="size-11 rounded-[0.6rem] object-cover photo-muted ring-1 ring-line"
           />
           <div className="min-w-0">
             <p className="truncate text-[0.8125rem] font-semibold text-ice">{player.track.title}</p>
@@ -62,7 +62,7 @@ export function MusicBar() {
             max={1000}
             value={Math.round(progress * 1000)}
             onChange={(event) => player.seek(Number(event.target.value) / 1000)}
-            className="h-1 w-full cursor-pointer accent-[#1b1a13]"
+            className="h-1 w-full cursor-pointer accent-[var(--color-ice)]"
           />
           <span className="w-9 shrink-0 text-[0.625rem] tabular-nums text-lavender-dim">
             {formatTime(player.track.lengthSeconds)}
@@ -81,7 +81,7 @@ export function MusicBar() {
             max={100}
             value={Math.round(player.volume * 100)}
             onChange={(event) => player.setVolume(Number(event.target.value) / 100)}
-            className="h-1 w-20 cursor-pointer accent-[#1b1a13]"
+            className="h-1 w-20 cursor-pointer accent-[var(--color-ice)]"
           />
         </div>
 

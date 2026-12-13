@@ -4,9 +4,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.tsx'
 import { ToastProvider } from '@/components/ui/Toast'
-import { applyMotionPref } from '@/lib/prefs'
+import { applyMotionPref, applyTheme, readPrefs } from '@/lib/prefs'
 import './index.css'
 
+applyTheme(readPrefs().theme)
 applyMotionPref()
 
 const queryClient = new QueryClient({

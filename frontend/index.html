@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,6 +16,21 @@
       rel="stylesheet"
     />
     <title>Orbit — CampusFlow</title>
+    <script>
+      // Paint the saved theme before React loads, so there is no white flash.
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('orbit.prefs.v1') || '{}')
+          var mode = saved.theme || 'system'
+          var dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

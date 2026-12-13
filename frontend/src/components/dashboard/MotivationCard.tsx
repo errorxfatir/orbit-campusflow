@@ -13,11 +13,11 @@ export function MotivationCard({ className }: { className?: string }) {
         src={sunsetQuote}
         alt=""
         loading="lazy"
-        className="absolute inset-0 -z-10 size-full object-cover object-[72%_center] grayscale-[0.45] sepia-[0.3] saturate-[0.7]"
+        className="photo-muted absolute inset-0 -z-10 size-full object-cover object-[72%_center]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#efeae0_0%,rgba(239,234,224,0.94)_45%,rgba(239,234,224,0.15)_100%)]"
+        className="quote-veil absolute inset-0 -z-10"
       />
 
       <blockquote className="max-w-md">
