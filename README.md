@@ -39,9 +39,12 @@ Two themes share one design system:
 - **Paper** — warm off-white surfaces, ink text, one rust accent.
 - **Midnight** — the same layout on warm near-black surfaces.
 
-Change it in **Settings → Appearance**, or leave it on **System** to follow the
-operating system. The choice is saved in `localStorage` and applied by a small
+Change it in **Settings → Appearance**, with the **sun / moon button in the
+header**, or leave it on **System** to follow the operating system. Every toggle
+stays in step with the others. The choice is saved in `localStorage` and applied by a small
 script in `index.html` before the first paint, so the wrong theme never flashes.
+A switch fades surfaces, borders and text over about 360 ms; the change is skipped
+when reduced motion is on.
 Both themes cover the landing page, the student pages and the admin console.
 Design tokens live in `frontend/src/index.css`; `:root[data-theme='dark']`
 overrides the same variables, so no page keeps a hard-coded colour.

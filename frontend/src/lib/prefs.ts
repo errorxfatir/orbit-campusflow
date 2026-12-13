@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
 export type Prefs = {
-  theme: ThemeMode
   reduceMotion: boolean
   emailNotices: boolean
   examReminders: boolean
@@ -12,9 +11,11 @@ export type Prefs = {
 }
 
 const KEY = 'orbit.prefs.v1'
+const THEME_KEY = 'orbit.theme'
+/** Fired on this tab when the theme changes, so every toggle stays in step. */
+export const THEME_EVENT = 'orbit:theme'
 
 export const defaultPrefs: Prefs = {
-  theme: 'system',
   reduceMotion: false,
   emailNotices: true,
   examReminders: true,
@@ -38,6 +39,16 @@ export function writePrefs(next: Prefs) {
   } catch {
     // Private mode or a full quota: keep the app usable, just do not persist.
   }
+}
+
+export function readTheme(): ThemeMode {
+  try {
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
+  } catch {
+    // Storage can be blocked; the default is fine.
+  }
+  return 'system'
 }
 
 /** Preferences with localStorage persistence. */
@@ -69,10 +80,68 @@ export function resolvedTheme(mode: ThemeMode): 'light' | 'dark' {
   return mode
 }
 
-/** Paint the chosen theme and keep the browser chrome in step. */
-export function applyTheme(mode: ThemeMode) {
+/**
+ * Paint the chosen theme and keep the browser chrome in step.
+ * `animate` cross-fades the colours; pass it only for a user action, never for
+ * the first paint.
+ */
+export function applyTheme(mode: ThemeMode, { animate = false }: { animate?: boolean } = {}) {
+  const root = document.documentElement
   const resolved = resolvedTheme(mode)
-  document.documentElement.dataset.theme = resolved
+  const changed = root.dataset.theme !== resolved
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduceMotion = root.classList.contains('reduce-motion')
+
+  if (changed && animate && !calm && !reduceMotion) {
+    root.classList.add('theme-switching')
+    window.setTimeout(() => root.classList.remove('theme-switching'), 420)
+  }
+
+  root.dataset.theme = resolved
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', resolved === 'dark' ? '#14130F' : '#EFEAE0')
+}
+
+/** Save a theme choice, paint it and tell every mounted toggle. */
+export function setTheme(mode: ThemeMode) {
+  try {
+    localStorage.setItem(THEME_KEY, mode)
+  } catch {
+    // Not saved, but the page still changes for this visit.
+  }
+  applyTheme(mode, { animate: true })
+  window.dispatchEvent(new Event(THEME_EVENT))
+}
+
+/** Current theme choice plus the resolved colour scheme. */
+export function useThemeMode() {
+  const [mode, setModeState] = useState<ThemeMode>(readTheme)
+  const [resolved, setResolved] = useState<'light' | 'dark'>(() => resolvedTheme(readTheme()))
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readTheme()
+      setModeState(next)
+      setResolved(resolvedTheme(next))
+    }
+
+    // A system change only matters while the choice is "system".
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onSystemChange = () => {
+      if (readTheme() !== 'system') return
+      applyTheme('system', { animate: true })
+      setResolved(resolvedTheme('system'))
+    }
+
+    window.addEventListener(THEME_EVENT, sync)
+    window.addEventListener('storage', sync)
+    media.addEventListener('change', onSystemChange)
+    return () => {
+      window.removeEventListener(THEME_EVENT, sync)
+      window.removeEventListener('storage', sync)
+      media.removeEventListener('change', onSystemChange)
+    }
+  }, [])
+
+  return { mode, resolved, setMode: useCallback((next: ThemeMode) => setTheme(next), []) }
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { OrbitMark } from '@/components/brand/OrbitMark'
 import { NotificationBell } from '@/components/layout/NotificationBell'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useMe } from '@/hooks/useAuth'
 import { initialsOf } from '@/lib/format'
 
@@ -17,6 +18,7 @@ export function MobileHeader() {
         </Link>
 
         <div className="flex items-center gap-0.5">
+          <ThemeToggle className="ring-0" />
           <NotificationBell className="size-9" />
           <Link
             to="/profile"

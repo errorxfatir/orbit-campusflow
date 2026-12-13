@@ -5,7 +5,7 @@ import { usePlayer } from '@/components/music/PlayerProvider'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { useLogout, useMe } from '@/hooks/useAuth'
-import { applyTheme, usePrefs, type ThemeMode } from '@/lib/prefs'
+import { usePrefs, useThemeMode, type ThemeMode } from '@/lib/prefs'
 import { cn } from '@/lib/utils'
 
 function Toggle({
@@ -52,21 +52,12 @@ export function SettingsPage() {
   const { data: user } = useMe()
   const logout = useLogout()
   const { prefs, update } = usePrefs()
+  const { mode: themeMode, setMode } = useThemeMode()
   const player = usePlayer()
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', prefs.reduceMotion)
   }, [prefs.reduceMotion])
-
-  // The theme applies at once and follows the system when set to "system".
-  useEffect(() => {
-    applyTheme(prefs.theme)
-    if (prefs.theme !== 'system') return
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => applyTheme('system')
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [prefs.theme])
 
   useEffect(() => {
     if (Math.abs(player.volume - prefs.volume) > 0.01) player.setVolume(prefs.volume)
@@ -127,11 +118,11 @@ export function SettingsPage() {
                     key={mode}
                     type="button"
                     role="radio"
-                    aria-checked={prefs.theme === mode}
-                    onClick={() => update('theme', mode)}
+                    aria-checked={themeMode === mode}
+                    onClick={() => setMode(mode)}
                     className={cn(
                       'rounded-[0.35rem] px-2 py-1.5 text-[0.6875rem] capitalize transition',
-                      prefs.theme === mode
+                      themeMode === mode
                         ? 'bg-carbon font-medium text-paper'
                         : 'text-lavender hover:text-ice',
                     )}

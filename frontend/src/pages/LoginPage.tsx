@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { ArrowRight, ArrowUpRight, Loader2 } from 'lucide-react'
 import { ORBIT_PAGES, OrbitSystem } from '@/components/landing/OrbitSystem'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { errorMessage } from '@/lib/api'
 import { homeFor, useLogin, useMe } from '@/hooks/useAuth'
 
@@ -71,7 +72,8 @@ export function LoginPage() {
             <span className="lp-serif text-[1.65rem] leading-none">Orbit</span>
             <span className="lp-mono text-[0.5rem] text-[var(--lp-ink-mute)]">CampusFlow</span>
           </Link>
-          <nav className="flex items-center gap-5 sm:gap-7">
+          <nav className="flex items-center gap-4 sm:gap-6">
+            <ThemeToggle tone="paper" />
             <Link
               to="/verify-challan"
               className="lp-mono text-[0.5625rem] text-[var(--lp-ink-soft)] underline-offset-4 hover:text-[var(--lp-ink)] hover:underline"

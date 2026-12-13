@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Search } from 'lucide-react'
 import { ProfileMenu } from '@/components/layout/ProfileMenu'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 function openSearch() {
   window.dispatchEvent(new Event('orbit:open-search'))
@@ -42,7 +43,8 @@ export function Topbar() {
           </kbd>
         </div>
 
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1.5">
+          <ThemeToggle />
           <ProfileMenu />
         </div>
       </div>

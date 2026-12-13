@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 import { OrbitMark } from '@/components/brand/OrbitMark'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useLogout, useMe } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
 
@@ -63,6 +64,12 @@ export function AdminShell() {
         </nav>
 
         <div className="border-t border-line p-3">
+          <div className="mb-1 flex items-center justify-between rounded-control pl-3 pr-1">
+            <span className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-lavender-dim">
+              Theme
+            </span>
+            <ThemeToggle />
+          </div>
           <div className="flex items-center gap-2.5 rounded-control px-2 py-2">
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-carbon text-[0.625rem] font-medium text-paper">
               {user?.name
@@ -95,13 +102,16 @@ export function AdminShell() {
               <OrbitMark className="size-7" />
               <span className="font-display text-sm tracking-[0.18em] text-ice">ADMIN</span>
             </div>
-            <button
-              type="button"
-              onClick={() => logout.mutate()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[0.6875rem] text-lavender"
-            >
-              <LogOut className="size-3.5" /> Sign out
-            </button>
+            <div className="flex items-center gap-1.5">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => logout.mutate()}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[0.6875rem] text-lavender"
+              >
+                <LogOut className="size-3.5" /> Sign out
+              </button>
+            </div>
           </div>
 
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pb-2 lg:hidden">

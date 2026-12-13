@@ -640,3 +640,22 @@
 :root[data-theme='dark'] .lp-input:focus {
   border-bottom-color: var(--lp-ink);
 }
+
+/* ---------------------------------------------------------------------------
+   Theme switch.
+   The class is added for ~400 ms around a theme change, so surfaces fade from
+   paper to midnight instead of snapping. Hover and motion transitions resume
+   when it is removed.
+--------------------------------------------------------------------------- */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
