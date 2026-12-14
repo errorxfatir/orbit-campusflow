@@ -181,12 +181,25 @@ wrong current password (400).
 
 ## Dashboard
 
+- **Today's schedule** is the student's own timetable, not a demo list. It shows
+  the classes of the courses the student is registered in for today, with the
+  start time, end time, room and the hour the day ends. On a day with no class
+  the card shows the next day that has one, so it is never empty.
 - Every card opens a real page. **Quick actions** goes to results, the attendance
   card on My courses, the transcript, and the resources library.
 - **Today's schedule → View all** opens the weekly timetable. **Academic
   overview → Details** opens the results page.
 - **Announcements** shows the three newest real notices, with an unread dot.
   **View all** opens the Notices page.
+
+![Today's schedule from the student's own timetable](screenshots/55-dashboard-timetable.png)
+
+_Today's schedule: three Monday classes from the weekly timetable, with the day
+end and the contact hours._
+
+![Today's schedule on a day with no class](screenshots/57-dashboard-next-class-day.png)
+
+_On a free day the card names the next day that has a class and lists it._
 
 ![Dashboard with the side menu open](screenshots/51-dashboard-sidebar.png)
 
@@ -377,6 +390,10 @@ _**Settings → Music → Key sounds**: one note for each page number, on or off
 
 _Settings → Appearance: Paper, Midnight or System._
 
+![Today's schedule, midnight theme](screenshots/56-dashboard-timetable-dark.png)
+
+_Today's schedule in midnight: the same classes, in the same order._
+
 ![Orbit navigator, midnight theme](screenshots/37-orbit-nav-midnight.png)
 
 _The navigator in midnight: the same rings, the same rust marker._
@@ -423,6 +440,9 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `52-sidebar-rail.png` | Side menu folded to a rail |
 | `53-no-orbit-menu.png` | Dashboard with the orbit navigator turned off |
 | `54-admin-sidebar.png` | Admin console with the side menu |
+| `55-dashboard-timetable.png` | Today's schedule card from the real timetable |
+| `56-dashboard-timetable-dark.png` | Today's schedule card, midnight theme |
+| `57-dashboard-next-class-day.png` | Today's schedule on a free day |
 
 ## Grading scale (shown on the Results page)
 
@@ -451,7 +471,7 @@ frontend/src/
                          My Courses, Fees, Date Sheet, Exams, Take Exam,
                          Results, Notices, Profile, Settings, admin pages
 docs/CITE-2026-rubric.md Rubric, API and edge-case checklist
-screenshots/             16 captures used in the submission
+screenshots/             captures used in this README
 ```
 
 ## Known limitations and improvements
@@ -463,6 +483,21 @@ screenshots/             16 captures used in the submission
 - Exam dates are date-only values shown in UTC so a browser time zone cannot
   shift them; times are entered as 24-hour strings.
 - Music playback is visual only; no audio is streamed.
+- The timetable repeats every week. There is no holiday, exam-week or one-off
+  cancellation, and a class cannot be moved to one date only. Admins add classes
+  one course at a time; there is no drag-and-drop grid.
+- Attendance is marked by hand for one date and one course. A student cannot
+  ask for leave or ask for a correction from the portal.
 - The frontend bundle includes Recharts up front, so first load is heavier than
   needed. Code splitting is the next performance step.
 - The database process must be running before the API; `npm run db:start` is step 1.
+- There is no public deployment yet. A Node host, a PostgreSQL database and the
+  `DATABASE_URL` secret are needed before the portal has a permanent address.
+- Notices go to every student, one semester or one department. There is no
+  message to one student only.
+- Key sounds have one on/off switch in Settings. There is no volume control, and
+  the browser must allow audio for the page.
+- The side menu is a desktop tool. On a phone it is hidden and the orbit and the
+  page keys serve the same pages.
+- The demo data comes from the seed script. A fresh database needs
+  `npm run db:seed` before the demo accounts and their records exist.

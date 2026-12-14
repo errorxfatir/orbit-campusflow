@@ -6,17 +6,6 @@
  * Names, courses and marks are fictional.
  */
 
-export type ScheduleItem = {
-  id: string
-  time: string
-  /** Short label shown in the timeline, e.g. "CSC103 — PF". */
-  display: string
-  course: string
-  title: string
-  kind: 'Lecture' | 'Lab'
-  room: string
-}
-
 export type Priority = 'high' | 'medium' | 'low'
 
 export type Todo = {
@@ -77,36 +66,6 @@ export const heroStats = [
     value: '2',
     helper: 'due today',
     tone: 'cyan' as const,
-  },
-]
-
-export const schedule: ScheduleItem[] = [
-  {
-    id: 's1',
-    time: '10:00 AM',
-    display: 'CSC103 — PF',
-    course: 'CSC103',
-    title: 'Programming Fundamentals',
-    kind: 'Lecture',
-    room: 'Room A-201',
-  },
-  {
-    id: 's2',
-    time: '12:00 PM',
-    display: 'HUM104 — English',
-    course: 'HUM104',
-    title: 'English Composition',
-    kind: 'Lecture',
-    room: 'Room B-104',
-  },
-  {
-    id: 's3',
-    time: '03:00 PM',
-    display: 'Lab Session',
-    course: 'Lab Session',
-    title: 'CSC103 Practical',
-    kind: 'Lab',
-    room: 'Lab 3',
   },
 ]
 
