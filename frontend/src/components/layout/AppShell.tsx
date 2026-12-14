@@ -2,7 +2,6 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { SearchDialog } from '@/components/search/SearchDialog'
 import { MobileHeader } from '@/components/layout/MobileHeader'
-import { NotificationProvider } from '@/components/layout/NotificationBell'
 import { Topbar } from '@/components/layout/Topbar'
 import { OrbitNav } from '@/components/nav/OrbitNav'
 import { ShortcutKeys } from '@/components/nav/ShortcutKeys'
@@ -32,8 +31,7 @@ export function AppShell() {
 
   return (
     <PlayerProvider>
-      <NotificationProvider>
-        <div className="relative min-h-dvh bg-void">
+      <div className="relative min-h-dvh bg-void">
           <MobileHeader onOpenNav={() => setNavOpen(true)} />
           <Topbar onOpenNav={() => setNavOpen(true)} />
 
@@ -54,8 +52,7 @@ export function AppShell() {
             home={{ label: 'Home', to: '/' }}
             caption="Student portal"
           />
-        </div>
-      </NotificationProvider>
+      </div>
     </PlayerProvider>
   )
 }

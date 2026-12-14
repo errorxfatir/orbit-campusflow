@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import {
+  Bell,
   BookOpen,
   CalendarClock,
   CalendarDays,
@@ -10,7 +11,6 @@ import {
   LayoutDashboard,
   Library,
   Receipt,
-  Settings,
   Users,
 } from 'lucide-react'
 
@@ -44,8 +44,13 @@ export const primaryNav: NavItem[] = [
   { label: 'Exams', to: '/exams', icon: FileText },
   { label: 'Results', to: '/results', icon: GraduationCap },
   { label: 'Resources', to: '/resources', icon: Library },
-  { label: 'Settings', to: '/settings', icon: Settings },
+  { label: 'Notices', to: '/notices', icon: Bell },
 ]
+
+/**
+ * Settings is not a number key: it stays on the profile menu and the header,
+ * so the orbit keeps exactly eight pages for the keys 1 to 8.
+ */
 
 /** Admin console. Overview is the centre of the orbit. */
 export const adminNav: NavItem[] = [
@@ -57,6 +62,7 @@ export const adminNav: NavItem[] = [
   { label: 'Window', to: '/admin/window', icon: CalendarClock },
   { label: 'Exams & date sheet', to: '/admin/exams', icon: FileText, orbitLabel: 'Exams' },
   { label: 'Results', to: '/admin/results', icon: GraduationCap },
+  { label: 'Notices', to: '/admin/notices', icon: Bell },
 ]
 
 /**

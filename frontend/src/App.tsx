@@ -9,6 +9,7 @@ import { ResultsPage } from '@/pages/ResultsPage'
 import { TakeExamPage } from '@/pages/TakeExamPage'
 import { FeesPage } from '@/pages/FeesPage'
 import { MyCoursesPage } from '@/pages/MyCoursesPage'
+import { NoticesPage } from '@/pages/NoticesPage'
 import { RegistrationPage } from '@/pages/RegistrationPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { ProfilePage } from '@/pages/ProfilePage'
@@ -18,6 +19,7 @@ import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
 import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
 import { AdminCoursesPage } from '@/pages/admin/AdminCoursesPage'
 import { AdminExamsPage } from '@/pages/admin/AdminExamsPage'
+import { AdminNoticesPage } from '@/pages/admin/AdminNoticesPage'
 import { AdminRegistrationsPage } from '@/pages/admin/AdminRegistrationsPage'
 import { AdminResultsPage } from '@/pages/admin/AdminResultsPage'
 import { AdminStudentsPage } from '@/pages/admin/AdminStudentsPage'
@@ -45,6 +47,7 @@ export default function App() {
         <Route path="exams" element={<ExamsPage />} />
         <Route path="results" element={<ResultsPage />} />
         <Route path="resources" element={<ResourcesPage />} />
+        <Route path="notices" element={<NoticesPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="academics" element={<Navigate to="/registration" replace />} />
@@ -76,6 +79,7 @@ export default function App() {
         <Route path="window" element={<AdminWindowPage />} />
         <Route path="exams" element={<AdminExamsPage />} />
         <Route path="results" element={<AdminResultsPage />} />
+        <Route path="notices" element={<AdminNoticesPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

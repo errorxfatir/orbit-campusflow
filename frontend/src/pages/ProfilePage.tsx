@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { BadgeCheck, Loader2, Mail, Save, UserRound } from 'lucide-react'
+import { BadgeCheck, KeyRound, Loader2, Mail, Save, UserRound } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -37,6 +37,38 @@ export function ProfilePage() {
   })
 
   const changed = Boolean(user) && (name.trim() !== user?.name || department.trim() !== user?.department)
+
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [repeatPassword, setRepeatPassword] = useState('')
+
+  const changePassword = useMutation({
+    mutationFn: () =>
+      api.post<{ message: string }>('/auth/password', {
+        currentPassword,
+        newPassword,
+      }),
+    onSuccess: (response) => {
+      toast.show(response.message, 'success')
+      setCurrentPassword('')
+      setNewPassword('')
+      setRepeatPassword('')
+    },
+    onError: (cause) => toast.show(errorMessage(cause), 'error'),
+  })
+
+  const passwordIssue =
+    newPassword.length > 0 && newPassword.length < 8
+      ? 'Use at least 8 characters.'
+      : repeatPassword.length > 0 && newPassword !== repeatPassword
+        ? 'The two new passwords do not match.'
+        : undefined
+
+  const canChangePassword =
+    currentPassword.length > 0 &&
+    newPassword.length >= 8 &&
+    newPassword === repeatPassword &&
+    !changePassword.isPending
 
   return (
     <div className="pt-4">
@@ -119,6 +151,65 @@ export function ProfilePage() {
           </ul>
         </Card>
       </div>
+
+      <Card className="mt-3 p-5">
+        <div className="flex items-center gap-2">
+          <KeyRound className="size-4 text-lavender-dim" />
+          <p className="text-sm font-semibold text-ice">Password</p>
+        </div>
+        <p className="mt-1 text-xs text-lavender">
+          Change the password you use to sign in. Use at least 8 characters.
+        </p>
+
+        <form
+          className="mt-3 grid gap-3 sm:grid-cols-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (canChangePassword) changePassword.mutate()
+          }}
+        >
+          <Field
+            id="password-current"
+            label="Current password"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            required
+          />
+          <Field
+            id="password-new"
+            label="New password"
+            type="password"
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            hint="8 characters or more"
+            required
+          />
+          <Field
+            id="password-repeat"
+            label="Repeat new password"
+            type="password"
+            autoComplete="new-password"
+            value={repeatPassword}
+            onChange={(event) => setRepeatPassword(event.target.value)}
+            error={passwordIssue}
+            required
+          />
+
+          <div className="sm:col-span-3 flex items-center justify-end">
+            <Button type="submit" size="sm" disabled={!canChangePassword}>
+              {changePassword.isPending ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <KeyRound className="size-3.5" />
+              )}
+              Change password
+            </Button>
+          </div>
+        </form>
+      </Card>
     </div>
   )
 }

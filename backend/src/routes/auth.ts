@@ -86,6 +86,35 @@ router.patch('/me', requireAuth, async (req, res) => {
   res.json({ user: publicUser(user) })
 })
 
+const passwordSchema = z.object({
+  currentPassword: z.string().min(1, 'Enter your current password.').max(128),
+  newPassword: z.string().min(8, 'Use at least 8 characters for the new password.').max(128),
+})
+
+/** The student can change their own password. The email and roll number stay fixed. */
+router.post('/password', requireAuth, async (req, res) => {
+  const { currentPassword, newPassword } = parse(passwordSchema, req.body)
+
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id } })
+  if (!user) {
+    clearSessionCookie(res)
+    throw new AppError(401, 'UNAUTHENTICATED', 'This account no longer exists.')
+  }
+
+  const matches = await bcrypt.compare(currentPassword, user.passwordHash)
+  if (!matches) throw new AppError(400, 'WRONG_PASSWORD', 'Your current password is not correct.')
+  if (currentPassword === newPassword) {
+    throw new AppError(400, 'SAME_PASSWORD', 'The new password must differ from the current one.')
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await bcrypt.hash(newPassword, 12) },
+  })
+
+  res.json({ ok: true, message: 'Password changed.' })
+})
+
 router.post('/logout', (_req, res) => {
   clearSessionCookie(res)
   res.json({ ok: true })

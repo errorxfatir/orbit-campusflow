@@ -364,17 +364,43 @@ async function main() {
     },
   })
 
-  for (const student of seenStudents) {
+  // One notice from the office, so the admin list and the student inbox are not empty.
+  const officeTitle = 'Orientation week starts Monday'
+  let announcement = await prisma.announcement.findFirst({ where: { title: officeTitle } })
+  if (!announcement) {
+    announcement = await prisma.announcement.create({
+      data: {
+        title: officeTitle,
+        body: 'Orientation for the new semester starts on Monday at 09:00 in the main auditorium. Attendance is marked.',
+        audience: 'all',
+        authorName: 'Dr. Nadia Rehman',
+      },
+    })
     await prisma.notification.createMany({
-      data: [
-        {
-          userId: student.id,
-          title: 'Welcome to Orbit',
-          body: 'Your semester 5 fee challan is ready in the Fees section.',
-          type: 'fee',
-        },
-      ],
-      skipDuplicates: true,
+      data: seenStudents.map((student) => ({
+        userId: student.id,
+        title: officeTitle,
+        body: announcement!.body,
+        type: 'announcement',
+        announcementId: announcement!.id,
+      })),
+    })
+  }
+
+  for (const student of seenStudents) {
+    // Seeding twice must not double the inbox.
+    const hasWelcome = await prisma.notification.count({
+      where: { userId: student.id, title: 'Welcome to Orbit' },
+    })
+    if (hasWelcome > 0) continue
+
+    await prisma.notification.create({
+      data: {
+        userId: student.id,
+        title: 'Welcome to Orbit',
+        body: 'Your semester 5 fee challan is ready in the Fees section.',
+        type: 'fee',
+      },
     })
   }
 

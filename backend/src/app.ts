@@ -5,7 +5,9 @@ import { env } from './config/env.js'
 import { errorHandler, notFoundHandler } from './lib/errors.js'
 import adminRouter from './routes/admin.js'
 import adminAcademicRouter from './routes/admin-academic.js'
+import adminNoticesRouter from './routes/admin-notices.js'
 import authRouter from './routes/auth.js'
+import noticesRouter from './routes/notices.js'
 import examsRouter from './routes/exams.js'
 import coursesRouter from './routes/courses.js'
 import feesRouter from './routes/fees.js'
@@ -37,8 +39,10 @@ export function createApp() {
   app.use('/api/registrations', registrationsRouter)
   app.use('/api/exams', examsRouter)
   app.use('/api/results', resultsRouter)
+  app.use('/api/notices', noticesRouter)
   app.use('/api/admin', adminRouter)
   app.use('/api/admin', adminAcademicRouter)
+  app.use('/api/admin', adminNoticesRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

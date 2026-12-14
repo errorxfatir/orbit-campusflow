@@ -55,13 +55,17 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
 - The landing page shows the same orbit with features only: the pages cannot be
   opened before sign-in, so its sphere opens the form instead.
 
-Admin uses the same navigator with its own pages (Overview, Students, Courses,
-Challans, Reports, Window, Exams, Results).
+Admin uses the same navigator with eight pages: Students, Courses, Challans,
+Reports, Window, Exams, Results and Notices, with Overview at the centre.
+
+The student orbit holds Registration, Courses, Fees, Date sheet, Exams, Results,
+Resources and Notices. Settings is not a number key: it stays on the profile
+menu and on the phone menu, so the keys stay 1 to 8.
 
 ## Page numbers and key sounds
 
 Every page carries a number: `00` for the centre page, then `01` to `08` around
-it. Admin stops at `07`.
+it, on both sides.
 
 - Open the orbit and pick a label, or press its number on any page. `0` opens the
   centre page.
@@ -69,8 +73,7 @@ it. Admin stops at `07`.
   the keys can be learned at a glance. Click outside it or press Esc to close.
 - Each key plays one short note. The nine notes belong to one pentatonic scale, so
   any run of keys makes a melody and no two notes clash. Key `0` is the lowest
-  note, key `8` the highest. A key with no page after it (admin `8`, or `9`) still
-  plays its note.
+  note, key `8` the highest. Key `9` has no page, but it still plays its note.
 - Holding a key down does not repeat the note.
 - **Settings → Music → Key sounds** turns the notes off, and saves the choice on
   the device.
@@ -80,6 +83,44 @@ it. Admin stops at `07`.
 Code: `frontend/src/components/nav/ShortcutKeys.tsx` (keys on a page),
 `OrbitNav.tsx` (keys inside the orbit), `ShortcutSheet.tsx` (the number list) and
 `frontend/src/lib/keySound.ts` (the notes).
+
+## Notices
+
+One inbox connects the office and the students.
+
+- **Student, Notices page (08)**: every message for that student, newest first.
+  Filters for All and Unread, a New mark on unread ones, and **Mark read** on one
+  notice or on all of them. Read state is per student and saved in the database.
+- **The bell** in the header shows the live unread count. It lists the five
+  newest notices and links to the full page. The bell and the page share one
+  query, so the count never differs between them.
+- **Admin, Notices page (08)**: write a title and a message, pick **Every
+  student**, one **semester** or one **department**, and send. The page shows the
+  recipients, the audience and how long ago each notice went out.
+- Sending one notice makes one copy per student, so each student keeps their own
+  read state. Removing an announcement removes every copy of it, read or not.
+- The API creates notices by itself too: a waitlist place, a revised exam date
+  and a published result each add one.
+
+![Student notices page with the unread badge in the header](screenshots/41-notices.png)
+
+_Student Notices: the bell in the header carries the unread count._
+
+![Admin notices page with the composer and sent list](screenshots/42-admin-notices.png)
+
+_Admin Notices: one message for a group, with the number of students who got it._
+
+## Accounts
+
+- **Student, My profile**: change your name and department, and change your
+  own password (current password, new password of 8 or more characters).
+  The roll number and semester stay fixed by the registrar.
+- **Admin, Students**: search the directory, flag or clear a fee defaulter, and
+  add a new student (name, roll number, email, department, semester). A new
+  account starts on the password `Orbit@123`, and the student can change it.
+
+The API rejects a second account with the same email or roll number (409), and a
+wrong current password (400).
 
 ## Themes
 
@@ -296,6 +337,9 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `38-page-shortcuts.png` | Page shortcut list in the header (student) |
 | `39-page-shortcuts-admin.png` | Page shortcut list in the header (admin) |
 | `40-key-sounds.png` | Key sounds switch in Settings → Music |
+| `41-notices.png` | Student Notices page (paper) |
+| `42-admin-notices.png` | Admin Notices composer (paper) |
+| `43-admin-orbit.png` | Admin orbit with all eight pages |
 
 ## Grading scale (shown on the Results page)
 
@@ -314,14 +358,14 @@ backend/
   scripts/load-test.ts   The 50-student concurrency proof
   src/lib/academics.ts   Time, clash detection, grading, GPA/CGPA
   src/routes/            auth, fees, courses, registrations, exams, results,
-                         admin, admin-academic
+                         notices, admin, admin-academic, admin-notices
   test/api.test.ts       14 API tests (auth, fees, roles, challans)
   test/academics.test.ts 8 tests (date sheet, exam entry, grading, GPA, clash)
 frontend/src/
   components/            UI primitives, dashboard cards, layout, admin, music
   pages/                 Login, Verify Challan, Dashboard, Registration,
                          My Courses, Fees, Date Sheet, Exams, Take Exam,
-                         Results, admin pages
+                         Results, Notices, Profile, Settings, admin pages
 docs/CITE-2026-rubric.md Rubric, API and edge-case checklist
 screenshots/             16 captures used in the submission
 ```

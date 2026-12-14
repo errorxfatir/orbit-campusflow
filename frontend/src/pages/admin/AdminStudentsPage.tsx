@@ -1,9 +1,20 @@
 import { useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight, Search, ShieldAlert, ShieldCheck, Users } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  UserPlus,
+  Users,
+} from 'lucide-react'
 import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { Field } from '@/components/ui/Field'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useToast } from '@/components/ui/Toast'
 import { api, errorMessage } from '@/lib/api'
@@ -30,6 +41,14 @@ export function AdminStudentsPage() {
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
+  const [adding, setAdding] = useState(false)
+  const [draft, setDraft] = useState({
+    name: '',
+    rollNumber: '',
+    email: '',
+    semester: '1',
+    department: 'Computer Science',
+  })
   const queryClient = useQueryClient()
   const toast = useToast()
 
@@ -55,6 +74,31 @@ export function AdminStudentsPage() {
     onError: (cause) => toast.show(errorMessage(cause), 'error'),
   })
 
+  const create = useMutation({
+    mutationFn: () =>
+      api.post<{ message: string }>('/admin/students', {
+        name: draft.name.trim(),
+        rollNumber: draft.rollNumber.trim(),
+        email: draft.email.trim(),
+        semester: Number(draft.semester),
+        department: draft.department.trim(),
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'students'] })
+      toast.show(response.message, 'success')
+      setDraft({ name: '', rollNumber: '', email: '', semester: '1', department: 'Computer Science' })
+      setAdding(false)
+    },
+    onError: (cause) => toast.show(errorMessage(cause), 'error'),
+  })
+
+  const canCreate =
+    draft.name.trim().length >= 2 &&
+    draft.rollNumber.trim().length >= 4 &&
+    draft.email.includes('@') &&
+    draft.department.trim().length >= 2 &&
+    !create.isPending
+
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -64,6 +108,11 @@ export function AdminStudentsPage() {
             Directory with fee status, registrations and the defaulter flag.
           </p>
         </div>
+        <div className="flex w-full flex-wrap items-end justify-end gap-2 sm:w-auto">
+        <Button size="sm" variant="soft" onClick={() => setAdding((value) => !value)}>
+          <UserPlus className="size-3.5" />
+          {adding ? 'Close' : 'Add student'}
+        </Button>
         <form
           className="relative w-full sm:w-72"
           onSubmit={(event) => {
@@ -81,7 +130,80 @@ export function AdminStudentsPage() {
             className="h-9 w-full rounded-control border border-line bg-void/60 pl-9 pr-3 text-xs text-ice outline-none placeholder:text-lavender-dim focus:border-neon/60"
           />
         </form>
+        </div>
       </div>
+
+      {adding ? (
+        <Card className="mt-4 p-4 sm:p-5">
+          <h2 className="text-sm font-semibold text-ice">New student</h2>
+          <p className="mt-1 text-[0.6875rem] text-lavender-dim">
+            The account starts on the password Orbit@123. The student can change it on the profile
+            page.
+          </p>
+          <form
+            className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (canCreate) create.mutate()
+            }}
+          >
+            <Field
+              id="new-student-name"
+              label="Full name"
+              value={draft.name}
+              onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+              required
+            />
+            <Field
+              id="new-student-roll"
+              label="Roll number"
+              value={draft.rollNumber}
+              onChange={(event) => setDraft({ ...draft, rollNumber: event.target.value })}
+              placeholder="CIIT/SP24/BSCS-0143"
+              required
+            />
+            <Field
+              id="new-student-email"
+              label="Email"
+              type="email"
+              value={draft.email}
+              onChange={(event) => setDraft({ ...draft, email: event.target.value })}
+              placeholder="student@orbit.edu"
+              required
+            />
+            <Field
+              id="new-student-department"
+              label="Department"
+              value={draft.department}
+              onChange={(event) => setDraft({ ...draft, department: event.target.value })}
+              required
+            />
+            <div>
+              <label htmlFor="new-student-semester" className="mb-1.5 block text-xs font-medium text-lavender">
+                Semester
+              </label>
+              <select
+                id="new-student-semester"
+                value={draft.semester}
+                onChange={(event) => setDraft({ ...draft, semester: event.target.value })}
+                className="h-11 w-full rounded-control border border-line bg-void/60 px-3.5 text-sm text-ice outline-none transition focus:border-neon/60 focus:ring-2 focus:ring-neon/20"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((value) => (
+                  <option key={value} value={value}>
+                    Semester {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex items-end">
+              <Button type="submit" size="md" disabled={!canCreate} className="w-full">
+                {create.isPending ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
+                Add student
+              </Button>
+            </div>
+          </form>
+        </Card>
+      ) : null}
 
       <Card className="mt-4 overflow-hidden">
         {isPending ? (

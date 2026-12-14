@@ -188,15 +188,35 @@ model ExamAttempt {
 }
 
 model Notification {
-  id        String    @id @default(cuid())
-  userId    String
-  title     String
-  body      String
-  type      String    @default("info")
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
+  id             String    @id @default(cuid())
+  userId         String
+  title          String
+  body           String
+  type           String    @default("info")
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+  announcementId String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement Announcement? @relation(fields: [announcementId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  @@index([announcementId])
+}
+
+// One message the admin sends to a group of students. Each student gets a
+// Notification copy, so the bell and the read state work like any other notice.
+model Announcement {
+  id         String   @id @default(cuid())
+  title      String
+  body       String
+  audience   String   @default("all") // all | semester | department
+  semester   Int?
+  department String?
+  authorName String
+  createdAt  DateTime @default(now())
+
+  notifications Notification[]
+
+  @@index([createdAt])
 }

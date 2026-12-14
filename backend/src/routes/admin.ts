@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import bcrypt from 'bcrypt'
 import type { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { requireAuth, requireRole } from '../lib/auth.js'
@@ -262,6 +263,59 @@ router.get('/students', async (req, res) => {
     })),
     meta: { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) },
   })
+})
+
+const newStudentSchema = z.object({
+  name: z.string().trim().min(2, 'Enter the full name.').max(80),
+  rollNumber: z.string().trim().min(4, 'Enter the roll number.').max(40),
+  email: z.string().trim().email('Enter a valid email.').max(120),
+  semester: z.coerce.number().int().min(1).max(8),
+  department: z.string().trim().min(2, 'Enter the department.').max(80),
+  password: z.string().min(8, 'Use at least 8 characters.').max(128).optional(),
+})
+
+/** Add one student. Without a password the account starts on the demo password. */
+router.post('/students', async (req, res) => {
+  const body = parse(newStudentSchema, req.body)
+  const email = body.email.toLowerCase()
+
+  const clash = await prisma.user.findFirst({
+    where: { OR: [{ email }, { rollNumber: body.rollNumber }] },
+    select: { email: true, rollNumber: true },
+  })
+  if (clash) {
+    throw new AppError(
+      409,
+      'STUDENT_EXISTS',
+      clash.email === email
+        ? 'That email is already used by another account.'
+        : 'That roll number is already used by another account.',
+    )
+  }
+
+  const password = body.password ?? 'Orbit@123'
+  const student = await prisma.user.create({
+    data: {
+      name: body.name,
+      rollNumber: body.rollNumber,
+      email,
+      semester: body.semester,
+      department: body.department,
+      role: 'student',
+      passwordHash: await bcrypt.hash(password, 12),
+    },
+    select: {
+      id: true,
+      name: true,
+      rollNumber: true,
+      email: true,
+      semester: true,
+      department: true,
+      isFeeDefaulter: true,
+    },
+  })
+
+  res.status(201).json({ student, message: `Student added. Starting password: ${password}` })
 })
 
 /** Flag or clear a fee defaulter. */
