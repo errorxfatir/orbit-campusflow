@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import type { OrbitPage } from '@/config/navigation'
+import type { ShortcutRow } from '@/config/navigation'
 
 type ShortcutSheetProps = {
-  pages: OrbitPage[]
-  home: { label: string; to: string }
+  shortcuts: ShortcutRow[]
   className?: string
 }
 
@@ -13,7 +12,7 @@ type ShortcutSheetProps = {
  * The page numbers, written out. A small button in the header opens the list,
  * so anyone can see which key opens which page without opening the orbit.
  */
-export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
+export function ShortcutSheet({ shortcuts, className }: ShortcutSheetProps) {
   const [open, setOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
@@ -38,8 +37,9 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
     }
   }, [open])
 
-  const rows = [{ no: '00', label: home.label, to: home.to }, ...pages]
-  const topNumber = pages.length
+  const rows = shortcuts
+  const numbers = shortcuts.filter((row) => /^[0-9]$/.test(row.key)).length - 1
+  const letters = shortcuts.filter((row) => !/^[0-9]$/.test(row.key)).map((row) => row.key.toUpperCase())
 
   return (
     <div ref={sheetRef} className={cn('relative shrink-0', className)}>
@@ -47,8 +47,8 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label={`Page shortcuts: press 1 to ${topNumber} to open a page`}
-        title="Which page does each number open?"
+        aria-label={`Page shortcuts: press 1 to ${numbers}${letters.length ? `, or ${letters.join(', ')}` : ''}, to open a page`}
+        title="Which key opens which page?"
         className={cn(
           'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-[0.625rem] uppercase tracking-[0.1em] transition outline-none',
           open
@@ -56,9 +56,8 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
             : 'border-line text-lavender-dim hover:border-line-strong hover:text-ice focus-visible:ring-2 focus-visible:ring-neon',
         )}
       >
-        <span className={cn('tabular-nums', open ? 'text-paper' : 'text-ice')}>
-          1–{topNumber}
-        </span>
+        <span className={cn('tabular-nums', open ? 'text-paper' : 'text-ice')}>1–{numbers}</span>
+        {letters.length ? <span>{letters.join(' ')}</span> : null}
         <span>to open a page</span>
       </button>
 
@@ -69,7 +68,7 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
               Page shortcuts
             </p>
             <p className="mt-0.5 text-[0.6875rem] text-lavender">
-              Press a number on any page to open it.
+              Press a key on any page to open its page.
             </p>
           </div>
           <ul className="max-h-[65vh] overflow-y-auto py-1">
@@ -87,11 +86,11 @@ export function ShortcutSheet({ pages, home, className }: ShortcutSheetProps) {
                   >
                     <span
                       className={cn(
-                        'w-5 font-mono text-[0.5625rem] tabular-nums',
+                        'grid w-5 place-items-center font-mono text-[0.5625rem] uppercase tabular-nums',
                         current ? 'text-neon' : 'text-lavender-dim',
                       )}
                     >
-                      {row.no}
+                      {row.key}
                     </span>
                     {row.label}
                   </Link>

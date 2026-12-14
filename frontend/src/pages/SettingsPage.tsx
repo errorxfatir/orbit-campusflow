@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, Loader2, LogOut, Music2, Sparkles, UserRound } from 'lucide-react'
+import { Bell, LayoutPanelLeft, Loader2, LogOut, Music2, Orbit, Sparkles, UserRound } from 'lucide-react'
 import { usePlayer } from '@/components/music/PlayerProvider'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -169,6 +169,34 @@ export function SettingsPage() {
           </div>
           <p className="mt-2 text-[0.625rem] text-lavender-dim">
             These switches are saved on this device. Campus email delivery is not connected yet.
+          </p>
+        </Card>
+
+        <Card className="p-5">
+          <div className="flex items-center gap-2">
+            <LayoutPanelLeft className="size-4 text-magenta" />
+            <p className="text-sm font-semibold text-ice">Navigation</p>
+          </div>
+          <p className="mt-1 text-[0.6875rem] text-lavender-dim">
+            Choose how you move between pages. Every page also has its own key.
+          </p>
+          <div className="mt-2 divide-y divide-line">
+            <Toggle
+              checked={prefs.sidebarOpen}
+              onChange={(value) => update('sidebarOpen', value)}
+              label="Side menu"
+              description="The list on the left of a desktop screen. Turn it off to keep only the icon rail."
+            />
+            <Toggle
+              checked={prefs.orbitNav}
+              onChange={(value) => update('orbitNav', value)}
+              label="Orbit navigator"
+              description="The Orbit button and the full-screen ring of pages in the header. Turn it off when you use the side menu."
+            />
+          </div>
+          <p className="mt-2 flex items-center gap-1.5 text-[0.625rem] text-lavender-dim">
+            <Orbit className="size-3" />
+            On a phone the Orbit button stays, because the side menu is hidden there.
           </p>
         </Card>
 

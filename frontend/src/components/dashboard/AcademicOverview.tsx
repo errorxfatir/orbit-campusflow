@@ -46,7 +46,7 @@ export function AcademicOverview({ className }: { className?: string }) {
         hint="Your grades across semesters"
         action={
           <Link
-            to="/grades"
+            to="/results"
             className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-lavender transition hover:text-ice"
           >
             Details

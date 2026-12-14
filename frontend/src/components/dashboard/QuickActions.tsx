@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpToLine, BookMarked, CalendarCheck2, ChartNoAxesColumn, Zap } from 'lucide-react'
+import { BookMarked, CalendarCheck2, ChartNoAxesColumn, Printer, Zap } from 'lucide-react'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 
+/** Every action opens a real page. */
 const actions = [
-  { label: 'View grades', to: '/grades', icon: ChartNoAxesColumn },
-  { label: 'Submit assignment', to: '/assignments', icon: ArrowUpToLine },
-  { label: 'Check attendance', to: '/attendance', icon: CalendarCheck2 },
+  { label: 'View grades', to: '/results', icon: ChartNoAxesColumn },
+  { label: 'Check attendance', to: '/my-courses#attendance', icon: CalendarCheck2 },
+  { label: 'Print transcript', to: '/transcript', icon: Printer },
   { label: 'Browse library', to: '/resources', icon: BookMarked },
 ]
 

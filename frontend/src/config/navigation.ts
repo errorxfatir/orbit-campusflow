@@ -10,7 +10,11 @@ import {
   Home,
   LayoutDashboard,
   Library,
+  LifeBuoy,
+  Printer,
   Receipt,
+  Settings,
+  UserRound,
   Users,
 } from 'lucide-react'
 
@@ -80,6 +84,46 @@ export function toOrbitPages(items: NavItem[]): OrbitPage[] {
   }))
 }
 
+/** Pages that sit in the sidebar under the eight orbit pages, with letter keys. */
+export const studentSecondaryNav: NavItem[] = [
+  { label: 'Transcript', to: '/transcript', icon: Printer },
+  { label: 'Help and contact', to: '/help', icon: LifeBuoy, orbitLabel: 'Help' },
+  { label: 'My profile', to: '/profile', icon: UserRound, orbitLabel: 'Profile' },
+  { label: 'Settings', to: '/settings', icon: Settings },
+]
+
+/** T, H, P and S match the page names, so the letter is easy to remember. */
+export const secondaryKeys = ['T', 'H', 'P', 'S']
+
 export const studentOrbitPages = toOrbitPages(primaryNav.filter((item) => item.to !== '/'))
 
 export const adminOrbitPages = toOrbitPages(adminNav.filter((item) => item.to !== '/admin'))
+
+export type ShortcutRow = { key: string; label: string; to: string }
+
+function rowsFor(pages: NavItem[], home: string, extra: { item: NavItem; key: string }[]): ShortcutRow[] {
+  return [
+    { key: '0', label: pages[0]?.label ?? 'Home', to: home },
+    ...pages.slice(1).map((item, index) => ({ key: String(index + 1), label: item.label, to: item.to })),
+    ...extra.map(({ item, key }) => ({ key: key.toLowerCase(), label: item.orbitLabel ?? item.label, to: item.to })),
+  ]
+}
+
+/** Every page a student can open with one key. 0 is home, 1–8 the orbit, T H P S the rest. */
+export const studentShortcuts = rowsFor(
+  primaryNav,
+  '/',
+  studentSecondaryNav.map((item, index) => ({ item, key: secondaryKeys[index] })),
+)
+
+export const adminShortcuts = rowsFor(adminNav, '/admin', [])
+
+/** Sidebar groups: the main pages, then the account pages. */
+export const studentSidebarGroups: { title: string; items: NavItem[] }[] = [
+  { title: 'Campus', items: primaryNav },
+  { title: 'Account', items: studentSecondaryNav },
+]
+
+export const adminSidebarGroups: { title: string; items: NavItem[] }[] = [
+  { title: 'Console', items: adminNav },
+]

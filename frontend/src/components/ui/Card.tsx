@@ -4,13 +4,16 @@ import { cn } from '@/lib/utils'
 type CardProps = {
   children: ReactNode
   className?: string
+  /** An anchor target, so a link can jump to this card. */
+  id?: string
   /** Adds the shared hover lift used by dashboard cards. */
   interactive?: boolean
 }
 
-export function Card({ children, className, interactive = false }: CardProps) {
+export function Card({ children, className, id, interactive = false }: CardProps) {
   return (
     <section
+      id={id}
       className={cn(
         'glass shadow-card relative rounded-card',
         interactive &&

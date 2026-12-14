@@ -169,7 +169,7 @@ export function MyCoursesPage() {
         </p>
       ) : null}
 
-      <Card className="mt-4 p-4 sm:p-5">
+      <Card id="timetable" className="mt-4 scroll-mt-24 p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ice">
@@ -233,7 +233,7 @@ export function MyCoursesPage() {
         ) : null}
       </Card>
 
-      <Card className="mt-3 p-4 sm:p-5">
+      <Card id="attendance" className="mt-3 scroll-mt-24 p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-ice">Attendance</h2>

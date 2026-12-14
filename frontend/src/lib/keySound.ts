@@ -6,6 +6,9 @@ import { readPrefs } from '@/lib/prefs'
  */
 const NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99]
 
+/** The four pages under the number keys get their own note, one octave up. */
+const LETTERS: Record<string, number> = { t: 880.0, h: 987.77, p: 1046.5, s: 1174.66 }
+
 let context: AudioContext | null = null
 let unsupported = false
 
@@ -25,8 +28,11 @@ function audioContext(): AudioContext | null {
 /** Play the note that belongs to a number key. Silent when the switch is off. */
 export function playKeyTone(key: string) {
   if (!readPrefs().navSound) return
-  const index = Number(key)
-  if (!Number.isInteger(index) || index < 0 || index >= NOTES.length) return
+
+  let frequency: number | undefined
+  if (/^[0-9]$/.test(key)) frequency = NOTES[Number(key)]
+  else frequency = LETTERS[key.toLowerCase()]
+  if (!frequency) return
 
   const ctx = audioContext()
   if (!ctx) return
@@ -38,9 +44,9 @@ export function playKeyTone(key: string) {
   const warmGain = ctx.createGain()
 
   osc.type = 'triangle'
-  osc.frequency.value = NOTES[index]
+  osc.frequency.value = frequency
   warm.type = 'sine'
-  warm.frequency.value = NOTES[index] * 2
+  warm.frequency.value = frequency * 2
 
   gain.gain.setValueAtTime(0, now)
   gain.gain.linearRampToValueAtTime(0.16, now + 0.012)

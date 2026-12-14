@@ -2,18 +2,21 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { SearchDialog } from '@/components/search/SearchDialog'
 import { MobileHeader } from '@/components/layout/MobileHeader'
+import { Sidebar } from '@/components/layout/Sidebar'
 import { Topbar } from '@/components/layout/Topbar'
 import { OrbitNav } from '@/components/nav/OrbitNav'
 import { ShortcutKeys } from '@/components/nav/ShortcutKeys'
-import { studentOrbitPages } from '@/config/navigation'
+import { studentOrbitPages, studentShortcuts, studentSidebarGroups } from '@/config/navigation'
 import { MusicBar } from '@/components/music/MusicBar'
 import { PlayerProvider } from '@/components/music/PlayerProvider'
+import { usePrefs } from '@/lib/prefs'
 
 export function AppShell() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLDivElement>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
+  const { prefs, update } = usePrefs()
 
   useEffect(() => {
     function onOpen() {
@@ -31,7 +34,17 @@ export function AppShell() {
 
   return (
     <PlayerProvider>
-      <div className="relative min-h-dvh bg-void">
+      <div className="flex min-h-dvh bg-void">
+        <Sidebar
+          groups={studentSidebarGroups}
+          shortcuts={studentShortcuts}
+          open={prefs.sidebarOpen}
+          onToggle={() => update('sidebarOpen', !prefs.sidebarOpen)}
+          home="/"
+          caption="Student portal"
+        />
+
+        <div className="relative min-w-0 flex-1">
           <MobileHeader onOpenNav={() => setNavOpen(true)} />
           <Topbar onOpenNav={() => setNavOpen(true)} />
 
@@ -43,15 +56,18 @@ export function AppShell() {
 
           <MusicBar />
           <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
-          <ShortcutKeys pages={studentOrbitPages} home="/" />
+          <ShortcutKeys shortcuts={studentShortcuts} />
 
-          <OrbitNav
-            open={navOpen}
-            onClose={() => setNavOpen(false)}
-            pages={studentOrbitPages}
-            home={{ label: 'Home', to: '/' }}
-            caption="Student portal"
-          />
+          {prefs.orbitNav ? (
+            <OrbitNav
+              open={navOpen}
+              onClose={() => setNavOpen(false)}
+              pages={studentOrbitPages}
+              home={{ label: 'Home', to: '/' }}
+              caption="Student portal"
+            />
+          ) : null}
+        </div>
       </div>
     </PlayerProvider>
   )

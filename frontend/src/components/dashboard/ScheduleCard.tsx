@@ -14,7 +14,7 @@ export function ScheduleCard({ className }: { className?: string }) {
         hint="3 sessions · Fri, Dec 12"
         action={
           <Link
-            to="/schedule"
+            to="/my-courses#timetable"
             className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-lavender transition hover:text-ice"
           >
             View all

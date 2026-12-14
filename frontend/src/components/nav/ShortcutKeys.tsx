@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { OrbitPage } from '@/config/navigation'
+import type { ShortcutRow } from '@/config/navigation'
 import { playKeyTone } from '@/lib/keySound'
 
 /**
- * Page numbers work anywhere on a desktop page: press 1 to open page 01, 0 for
- * the home page. Typing in a field, a modifier key or an open dialog takes
- * priority, so the keys never fire by accident.
+ * One key per page, anywhere on a page: 0 is home, 1 to 8 the orbit pages, and
+ * T, H, P, S the pages under the sidebar. Typing in a field, a modifier key or
+ * an open dialog takes priority, so a key never fires by accident.
  */
-export function ShortcutKeys({ pages, home }: { pages: OrbitPage[]; home: string }) {
+export function ShortcutKeys({ shortcuts }: { shortcuts: ShortcutRow[] }) {
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -26,25 +26,21 @@ export function ShortcutKeys({ pages, home }: { pages: OrbitPage[]; home: string
         return
       }
       if (document.querySelector('[role="dialog"]')) return
-      if (event.key !== '0' && !/^[1-9]$/.test(event.key)) return
 
-      playKeyTone(event.key)
+      const key = event.key.toLowerCase()
+      if (!/^[0-9]$/.test(key) && !/^[thps]$/.test(key)) return
 
-      if (event.key === '0') {
-        event.preventDefault()
-        navigate(home)
-        return
-      }
+      playKeyTone(key)
 
-      const page = pages.find((item) => item.no === event.key.padStart(2, '0'))
-      if (!page) return
+      const row = shortcuts.find((item) => item.key === key)
+      if (!row) return
       event.preventDefault()
-      navigate(page.to)
+      navigate(row.to)
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [pages, home, navigate])
+  }, [shortcuts, navigate])
 
   return null
 }

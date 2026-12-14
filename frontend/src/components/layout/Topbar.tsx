@@ -5,7 +5,8 @@ import { OrbitMark } from '@/components/brand/OrbitMark'
 import { ProfileMenu } from '@/components/layout/ProfileMenu'
 import { ShortcutSheet } from '@/components/nav/ShortcutSheet'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { studentOrbitPages } from '@/config/navigation'
+import { studentShortcuts } from '@/config/navigation'
+import { usePrefs } from '@/lib/prefs'
 
 function openSearch() {
   window.dispatchEvent(new Event('orbit:open-search'))
@@ -13,6 +14,8 @@ function openSearch() {
 
 /** Desktop toolbar: the orbit navigator, global search, alerts and profile. */
 export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
+  const { prefs } = usePrefs()
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -33,16 +36,20 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
           <span className="font-display text-xl tracking-[0.16em] text-ice">ORBIT</span>
         </Link>
 
-        <button
-          type="button"
-          onClick={onOpenNav}
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-carbon px-4 text-[0.8125rem] font-medium text-paper transition hover:bg-neon"
-        >
-          <Orbit className="size-4" />
-          Orbit
-        </button>
+        {prefs.orbitNav ? (
+          <>
+            <button
+              type="button"
+              onClick={onOpenNav}
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-carbon px-4 text-[0.8125rem] font-medium text-paper transition hover:bg-neon"
+            >
+              <Orbit className="size-4" />
+              Orbit
+            </button>
 
-        <ShortcutSheet pages={studentOrbitPages} home={{ label: 'Home', to: '/' }} />
+            <ShortcutSheet shortcuts={studentShortcuts} />
+          </>
+        ) : null}
 
         <div className="relative ml-2 min-w-0 max-w-[32rem] flex-1">
           <label htmlFor="global-search" className="sr-only">

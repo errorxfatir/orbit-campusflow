@@ -32,12 +32,21 @@ Query, Recharts, React Hook Form + Zod, Framer Motion, Lucide icons.
 Backend: Node.js, Express 5, TypeScript, PostgreSQL, Prisma 6, Zod, bcrypt, JWT
 in an HTTP-only cookie, express-rate-limit.
 
-## Navigation: the orbit
+## Navigation: side menu and orbit
 
-There is no side menu and no bottom bar. The navigation **is** the orbit.
+Two navigations show the same pages. Use one or both.
+
+**The side menu** is a column on the left of a desktop screen. It lists the eight
+campus pages and the four account pages, each with its key. The button in its top
+corner folds it to a rail of icons, and the choice is saved on the device.
+**Settings → Navigation → Side menu** does the same from the settings page.
+
+**The orbit** is a full-screen navigator in the header.
 
 - Every header (student, admin, landing) has an **Orbit** button. It opens a
-  full-screen navigator over the page.
+  full-screen navigator over the page. **Settings → Navigation → Orbit navigator**
+  hides the button and the ring of pages when you use the side menu instead. On a
+  phone the button always stays, because the side menu is hidden there.
 - The sphere in the centre is the home page. The other pages sit on rings around
   it and turn slowly; drag the sphere to turn the rings by hand.
 - Pages are eight, so they split into two rings of four. The open page is marked
@@ -49,7 +58,8 @@ There is no side menu and no bottom bar. The navigation **is** the orbit.
   it, and the close button shows a rust ring. Esc, the close button or the browser
   Back button closes it, and focus returns to the **Orbit** button.
 - The labels are numbered, and those numbers are keyboard shortcuts. They work
-  on any page, with a note for each key. See **Page numbers and key sounds**.
+  on any page, with a note for each key. The four account pages have letter keys.
+  See **Page keys and key sounds**.
 - The student dashboard also keeps a small inline orbit card, so the main pages
   are one tap away without opening the navigator.
 - The landing page shows the same orbit with features only: the pages cannot be
@@ -59,21 +69,24 @@ Admin uses the same navigator with eight pages: Students, Courses, Challans,
 Reports, Window, Exams, Results and Notices, with Overview at the centre.
 
 The student orbit holds Registration, Courses, Fees, Date sheet, Exams, Results,
-Resources and Notices. Settings is not a number key: it stays on the profile
-menu and on the phone menu, so the keys stay 1 to 8.
+Resources and Notices. The side menu adds Transcript, Help and contact, My
+profile and Settings under them.
 
-## Page numbers and key sounds
+## Page keys and key sounds
 
-Every page carries a number: `00` for the centre page, then `01` to `08` around
-it, on both sides.
+Every page carries a key. `0` is the centre page, `1` to `8` are the orbit pages,
+and the four account pages take `T` (transcript), `H` (help), `P` (profile) and
+`S` (settings).
 
 - Open the orbit and pick a label, or press its number on any page. `0` opens the
   centre page.
-- The **1–8 to open a page** button beside Orbit lists every number and page, so
-  the keys can be learned at a glance. Click outside it or press Esc to close.
-- Each key plays one short note. The nine notes belong to one pentatonic scale, so
-  any run of keys makes a melody and no two notes clash. Key `0` is the lowest
-  note, key `8` the highest. Key `9` has no page, but it still plays its note.
+- The **1–8 T H P S to open a page** button beside Orbit lists every key and page,
+  so the keys can be learned at a glance. Click outside it or press Esc to close.
+  The side menu shows the same key next to each page.
+- Each key plays one short note. The notes belong to one pentatonic scale, so any
+  run of keys makes a melody and no two notes clash. Key `0` is the lowest note,
+  key `8` the highest. `T H P S` sit one octave above the numbers. Key `9` has no
+  page, but it still plays its note.
 - Holding a key down does not repeat the note.
 - **Settings → Music → Key sounds** turns the notes off, and saves the choice on
   the device.
@@ -165,6 +178,23 @@ _Help and contact: the question and the reply in one thread._
 
 The API rejects a second account with the same email or roll number (409), and a
 wrong current password (400).
+
+## Dashboard
+
+- Every card opens a real page. **Quick actions** goes to results, the attendance
+  card on My courses, the transcript, and the resources library.
+- **Today's schedule → View all** opens the weekly timetable. **Academic
+  overview → Details** opens the results page.
+- **Announcements** shows the three newest real notices, with an unread dot.
+  **View all** opens the Notices page.
+
+![Dashboard with the side menu open](screenshots/51-dashboard-sidebar.png)
+
+_The side menu with its keys, next to the same pages in the orbit._
+
+![Dashboard with the side menu folded to a rail](screenshots/52-sidebar-rail.png)
+
+_Folded: only the icons stay, and the choice is kept after a reload._
 
 ## Themes
 
@@ -389,6 +419,10 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `48-help.png` | Help and contact page |
 | `49-admin-timetable.png` | Admin timetable and attendance panel |
 | `50-admin-overview.png` | Admin overview with help messages |
+| `51-dashboard-sidebar.png` | Dashboard with the side menu open |
+| `52-sidebar-rail.png` | Side menu folded to a rail |
+| `53-no-orbit-menu.png` | Dashboard with the orbit navigator turned off |
+| `54-admin-sidebar.png` | Admin console with the side menu |
 
 ## Grading scale (shown on the Results page)
 

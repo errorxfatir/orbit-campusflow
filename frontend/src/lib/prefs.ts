@@ -10,6 +10,10 @@ export type Prefs = {
   volume: number
   /** A short note for each page number key. */
   navSound: boolean
+  /** The desktop side menu is open, not reduced to a rail. */
+  sidebarOpen: boolean
+  /** The Orbit button and its full-screen navigator are shown in the header. */
+  orbitNav: boolean
 }
 
 const KEY = 'orbit.prefs.v1'
@@ -24,7 +28,12 @@ export const defaultPrefs: Prefs = {
   compactLists: false,
   volume: 0.65,
   navSound: true,
+  sidebarOpen: true,
+  orbitNav: true,
 }
+
+/** Fired on this tab when a preference changes, so every switch stays in step. */
+export const PREFS_EVENT = 'orbit:prefs'
 
 export function readPrefs(): Prefs {
   try {
@@ -42,6 +51,7 @@ export function writePrefs(next: Prefs) {
   } catch {
     // Private mode or a full quota: keep the app usable, just do not persist.
   }
+  window.dispatchEvent(new Event(PREFS_EVENT))
 }
 
 export function readTheme(): ThemeMode {
@@ -61,6 +71,22 @@ export function usePrefs() {
   useEffect(() => {
     writePrefs(prefs)
   }, [prefs])
+
+  // Another toggle, the sidebar or another tab may change the same file.
+  useEffect(() => {
+    function sync() {
+      setPrefs((current) => {
+        const next = readPrefs()
+        return JSON.stringify(next) === JSON.stringify(current) ? current : next
+      })
+    }
+    window.addEventListener(PREFS_EVENT, sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener(PREFS_EVENT, sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
 
   function update<K extends keyof Prefs>(key: K, value: Prefs[K]) {
     setPrefs((current) => ({ ...current, [key]: value }))
