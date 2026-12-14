@@ -8,6 +8,7 @@ import { ExamsPage } from '@/pages/ExamsPage'
 import { ResultsPage } from '@/pages/ResultsPage'
 import { TakeExamPage } from '@/pages/TakeExamPage'
 import { FeesPage } from '@/pages/FeesPage'
+import { HelpPage } from '@/pages/HelpPage'
 import { MyCoursesPage } from '@/pages/MyCoursesPage'
 import { NoticesPage } from '@/pages/NoticesPage'
 import { RegistrationPage } from '@/pages/RegistrationPage'
@@ -15,6 +16,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { ProfilePage } from '@/pages/ProfilePage'
 import { ResourcesPage } from '@/pages/ResourcesPage'
 import { SettingsPage } from '@/pages/SettingsPage'
+import { TranscriptPage } from '@/pages/TranscriptPage'
 import { VerifyChallanPage } from '@/pages/VerifyChallanPage'
 import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
 import { AdminCoursesPage } from '@/pages/admin/AdminCoursesPage'
@@ -48,11 +50,21 @@ export default function App() {
         <Route path="results" element={<ResultsPage />} />
         <Route path="resources" element={<ResourcesPage />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="help" element={<HelpPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="academics" element={<Navigate to="/registration" replace />} />
         <Route path="search" element={<Navigate to="/" replace />} />
       </Route>
+
+      <Route
+        path="/transcript"
+        element={
+          <ProtectedRoute roles={['student', 'teacher']}>
+            <TranscriptPage />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/exams/:examId/take"

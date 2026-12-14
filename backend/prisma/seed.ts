@@ -404,6 +404,120 @@ async function main() {
     })
   }
 
+  // Weekly timetable, two classes per three-credit course. No room is used twice
+  // in the same slot, so the admin room check never fires on the seed data.
+  const sessionPlan: Record<string, { day: number; start: string; end: string; room: string; teacher: string }[]> = {
+    CSC301: [
+      { day: 1, start: '09:00', end: '10:30', room: 'A-101', teacher: 'Dr. Nadia Rehman' },
+      { day: 3, start: '09:00', end: '10:30', room: 'A-101', teacher: 'Dr. Nadia Rehman' },
+    ],
+    CSC302: [
+      { day: 1, start: '11:00', end: '12:30', room: 'A-102', teacher: 'Dr. Imran Shah' },
+      { day: 3, start: '11:00', end: '12:30', room: 'A-102', teacher: 'Dr. Imran Shah' },
+    ],
+    CSC303: [
+      { day: 2, start: '09:00', end: '10:30', room: 'Lab 1', teacher: 'Ms. Areeba Malik' },
+      { day: 4, start: '09:00', end: '10:30', room: 'Lab 1', teacher: 'Ms. Areeba Malik' },
+    ],
+    CSC304: [
+      { day: 2, start: '11:00', end: '12:30', room: 'A-103', teacher: 'Dr. Salman Yousaf' },
+      { day: 4, start: '11:00', end: '12:30', room: 'A-103', teacher: 'Dr. Salman Yousaf' },
+    ],
+    CSC305: [
+      { day: 1, start: '14:00', end: '15:30', room: 'A-104', teacher: 'Dr. Hina Qureshi' },
+      { day: 5, start: '09:00', end: '10:30', room: 'A-104', teacher: 'Dr. Hina Qureshi' },
+    ],
+    CSC306: [
+      { day: 2, start: '14:00', end: '15:30', room: 'A-105', teacher: 'Dr. Kamran Aziz' },
+      { day: 5, start: '11:00', end: '12:30', room: 'A-105', teacher: 'Dr. Kamran Aziz' },
+    ],
+    HUM301: [{ day: 3, start: '14:00', end: '15:00', room: 'A-106', teacher: 'Ms. Sadia Riaz' }],
+    MTH301: [
+      { day: 4, start: '14:00', end: '15:30', room: 'A-107', teacher: 'Dr. Faisal Nadeem' },
+      { day: 5, start: '14:00', end: '15:30', room: 'A-107', teacher: 'Dr. Faisal Nadeem' },
+    ],
+  }
+
+  const seededCourses = await prisma.course.findMany({ select: { id: true, code: true } })
+  for (const course of seededCourses) {
+    for (const session of sessionPlan[course.code] ?? []) {
+      await prisma.classSession.upsert({
+        where: {
+          courseId_dayOfWeek_startTime: {
+            courseId: course.id,
+            dayOfWeek: session.day,
+            startTime: session.start,
+          },
+        },
+        update: { endTime: session.end, room: session.room, teacher: session.teacher },
+        create: {
+          courseId: course.id,
+          dayOfWeek: session.day,
+          startTime: session.start,
+          endTime: session.end,
+          room: session.room,
+          teacher: session.teacher,
+        },
+      })
+    }
+  }
+
+  // Four past classes per registration, so every attendance figure is real.
+  const classDays = [1, 8, 15, 22, 29].map((back) => {
+    const date = new Date()
+    date.setUTCHours(0, 0, 0, 0)
+    date.setUTCDate(date.getUTCDate() - back)
+    return date
+  })
+  // Five fixed week shapes. Every student and course uses a different one, so the
+  // percentages differ and one course of the demo account falls under 75%.
+  const markPatterns = [
+    ['present', 'present', 'present', 'present', 'present'],
+    ['present', 'present', 'present', 'late', 'present'],
+    ['present', 'absent', 'present', 'present', 'late'],
+    ['present', 'present', 'absent', 'absent', 'present'],
+    ['present', 'late', 'present', 'present', 'present'],
+  ] as const
+
+  const attendanceRows: {
+    studentId: string
+    courseId: string
+    date: Date
+    status: 'present' | 'absent' | 'late'
+  }[] = []
+  const allRegistrations = await prisma.registration.findMany({
+    where: { status: 'registered' },
+    select: { studentId: true, courseId: true },
+  })
+  allRegistrations.forEach((row, studentIndex) => {
+    const pattern = markPatterns[studentIndex % markPatterns.length]
+    classDays.forEach((date, dayIndex) => {
+      attendanceRows.push({
+        studentId: row.studentId,
+        courseId: row.courseId,
+        date,
+        status: pattern[dayIndex % pattern.length],
+      })
+    })
+  })
+  if (attendanceRows.length > 0) {
+    // Seeded attendance is demo data: rebuild it, so a reseed matches this plan.
+    await prisma.attendance.deleteMany({})
+    await prisma.attendance.createMany({ data: attendanceRows, skipDuplicates: true })
+  }
+
+  // One open question, so the admin overview has a message to answer.
+  const hasHelp = await prisma.helpMessage.count()
+  if (hasHelp === 0 && seenStudents.length > 1) {
+    await prisma.helpMessage.create({
+      data: {
+        studentId: seenStudents[1].id,
+        subject: 'Challan shows the old amount',
+        body: 'My fee challan shows PKR 68,500 but the notice says the amount changed. Can you check it before the due date?',
+      },
+    })
+  }
+
   console.log('Seed complete.')
   console.log(`  Students: ${seenStudents.length} (2 unpaid, 1 defaulter)`)
   console.log(`  Admin: ${admin.email}`)

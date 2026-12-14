@@ -39,6 +39,12 @@ enum AttemptStatus {
   auto_submitted
 }
 
+enum AttendanceStatus {
+  present
+  absent
+  late
+}
+
 model User {
   id            String   @id @default(cuid())
   name          String
@@ -56,6 +62,8 @@ model User {
   attempts       ExamAttempt[]
   results        Result[]
   notifications  Notification[]
+  attendance     Attendance[]
+  helpMessages   HelpMessage[]
 
   @@index([role])
   @@index([semester])
@@ -74,9 +82,59 @@ model Course {
 
   registrations Registration[]
   exams         Exam[]
+  sessions      ClassSession[]
+  attendance    Attendance[]
 
   @@index([semester, department])
   @@index([code])
+}
+
+// One weekly class: day 1 is Monday, 5 is Friday.
+model ClassSession {
+  id        String @id @default(cuid())
+  courseId  String
+  dayOfWeek Int
+  startTime String
+  endTime   String
+  room      String
+  teacher   String
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, dayOfWeek, startTime])
+  @@index([courseId])
+}
+
+model Attendance {
+  id        String           @id @default(cuid())
+  studentId String
+  courseId  String
+  date      DateTime
+  status    AttendanceStatus
+  createdAt DateTime         @default(now())
+
+  student User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId, date])
+  @@index([courseId, date])
+  @@index([studentId])
+}
+
+// A question from a student to the campus office, with the office reply.
+model HelpMessage {
+  id        String    @id @default(cuid())
+  studentId String
+  subject   String
+  body      String
+  reply     String?
+  status    String    @default("open") // open | answered
+  createdAt DateTime  @default(now())
+  repliedAt DateTime?
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
 }
 
 model Registration {

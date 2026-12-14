@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   ChevronDown,
   GraduationCap,
+  LifeBuoy,
   Loader2,
   LogOut,
   Receipt,
@@ -18,6 +19,7 @@ const menuItems = [
   { label: 'My profile', to: '/profile', icon: UserRound },
   { label: 'Fee and challan', to: '/fees', icon: Receipt },
   { label: 'My results', to: '/results', icon: GraduationCap },
+  { label: 'Help and contact', to: '/help', icon: LifeBuoy },
   { label: 'Settings', to: '/settings', icon: Settings },
 ]
 

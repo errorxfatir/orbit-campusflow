@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { GraduationCap, Loader2 } from 'lucide-react'
+import { GraduationCap, Loader2, Printer } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { api, errorMessage } from '@/lib/api'
@@ -14,10 +15,20 @@ export function ResultsPage() {
 
   return (
     <div className="pt-4">
-      <h1 className="font-display text-xl text-ice">My results</h1>
-      <p className="text-xs text-lavender">
-        Published exams only. Each course counts once, weighted by its credit hours.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="font-display text-xl text-ice">My results</h1>
+          <p className="text-xs text-lavender">
+            Published exams only. Each course counts once, weighted by its credit hours.
+          </p>
+        </div>
+        <Link
+          to="/transcript"
+          className="inline-flex h-8 items-center gap-1.5 rounded-[0.6rem] border border-line px-3 text-xs font-medium text-lavender transition hover:text-ice"
+        >
+          <Printer className="size-3.5" /> Printable transcript
+        </Link>
+      </div>
 
       {isPending ? (
         <div className="mt-4 space-y-3">

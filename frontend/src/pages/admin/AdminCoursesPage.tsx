@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BookOpen, Loader2, Pencil, Plus, Search } from 'lucide-react'
+import { CourseTimetablePanel } from '@/components/admin/CourseTimetablePanel'
 import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -202,6 +203,14 @@ export function AdminCoursesPage() {
           </div>
         )}
       </Card>
+
+      <CourseTimetablePanel
+        courses={(data?.data ?? []).map((course) => ({
+          id: course.id,
+          code: course.code,
+          title: course.title,
+        }))}
+      />
 
       <Modal
         open={creating}

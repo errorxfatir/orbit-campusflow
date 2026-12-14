@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, ArrowRight, CalendarClock, Receipt, Users, Wallet } from 'lucide-react'
+import { AdminHelpCard } from '@/components/admin/AdminHelpCard'
 import { Alert } from '@/components/ui/Alert'
 import { Card } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -117,6 +118,8 @@ export function AdminOverviewPage() {
           )}
         </Card>
       </div>
+
+      <AdminHelpCard />
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <Link

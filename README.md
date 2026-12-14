@@ -110,6 +110,50 @@ _Student Notices: the bell in the header carries the unread count._
 
 _Admin Notices: one message for a group, with the number of students who got it._
 
+## Timetable, attendance and transcript
+
+- **My courses** now shows a **weekly timetable** built from the classes of the
+  courses the student is registered in: Monday to Friday, each class with the
+  code, time and room. A course with no class yet is named under the grid.
+- The same page shows **attendance** per course: present, late and absent counts,
+  a percentage bar, and a **short** mark when a course is under 75%. Late counts
+  as present, as most campuses do.
+- **Results → Printable transcript** opens a one-page record: student details,
+  CGPA, credits, attendance and every published course with marks and grade. The
+  print button uses the browser print dialog, so it also saves as a PDF.
+- **Admin, Courses** has a **Timetable and attendance** panel under the table.
+  The admin picks a course, adds or removes its weekly classes, then picks a date
+  and marks each student present, late or absent. Saving the same day again
+  replaces the marks for that day.
+- The server stops a class that puts two courses in one room at the same time
+  (409), and a class whose end time is before its start time (400).
+
+![My courses with the timetable and attendance](screenshots/46-my-courses.png)
+
+_My courses: the weekly timetable and the attendance bar for each course._
+
+![Admin timetable and attendance panel](screenshots/49-admin-timetable.png)
+
+_Admin, Courses: classes on the left, the class list for one day on the right._
+
+![Printable academic transcript](screenshots/47-transcript.png)
+
+_The transcript page prints as it looks on screen._
+
+## Help desk
+
+- **Help and contact** (profile menu → Help and contact) sends a question to the
+  campus office. The student sees every question and the answer on the same page.
+- The office answers from **Admin, Overview → Help messages**: the message, the
+  student and their semester sit together, with a reply box. Each reply also
+  creates a notice, so the bell tells the student.
+- A student can send 8 questions in 10 minutes; more is refused with a clear
+  message.
+
+![Help page with a question and the office reply](screenshots/48-help.png)
+
+_Help and contact: the question and the reply in one thread._
+
 ## Accounts
 
 - **Student, My profile**: change your name and department, and change your
@@ -340,6 +384,11 @@ _The navigator in midnight: the same rings, the same rust marker._
 | `41-notices.png` | Student Notices page (paper) |
 | `42-admin-notices.png` | Admin Notices composer (paper) |
 | `43-admin-orbit.png` | Admin orbit with all eight pages |
+| `46-my-courses.png` | My courses with timetable and attendance |
+| `47-transcript.png` | Printable academic transcript |
+| `48-help.png` | Help and contact page |
+| `49-admin-timetable.png` | Admin timetable and attendance panel |
+| `50-admin-overview.png` | Admin overview with help messages |
 
 ## Grading scale (shown on the Results page)
 
@@ -350,7 +399,7 @@ B- 2.75 (65–69), C+ 2.50 (60–64), C 2.25 (55–59), D 2.00 (50–54), F 0.00
 
 ```
 backend/
-  prisma/schema.prisma   All eight tables, indexes and constraints
+  prisma/schema.prisma   Every table, index and constraint
   prisma/seed.ts         10 students, 2 unpaid, 1 defaulter, admin, 8 courses,
                          a published date sheet with 6 exams, 1 online quiz
                          with 12 questions, demo registrations and one result
@@ -358,7 +407,8 @@ backend/
   scripts/load-test.ts   The 50-student concurrency proof
   src/lib/academics.ts   Time, clash detection, grading, GPA/CGPA
   src/routes/            auth, fees, courses, registrations, exams, results,
-                         notices, admin, admin-academic, admin-notices
+                         notices, help, academics, admin, admin-academic,
+                         admin-notices
   test/api.test.ts       14 API tests (auth, fees, roles, challans)
   test/academics.test.ts 8 tests (date sheet, exam entry, grading, GPA, clash)
 frontend/src/

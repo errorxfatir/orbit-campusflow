@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowRight, BookOpen, Clock, Loader2, LogOut, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, Clock, Loader2, LogOut, Users } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -11,6 +11,9 @@ import { useToast } from '@/components/ui/Toast'
 import { api, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import type { DropResponse, MyRegistrationsResponse, RegistrationRow } from '@/types/registration'
+import type { AttendanceResponse, TimetableResponse } from '@/types/portal'
+
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 
 export function MyCoursesPage() {
   const queryClient = useQueryClient()
@@ -36,6 +39,18 @@ export function MyCoursesPage() {
       toast.show(errorMessage(cause), 'error')
       setDropping(null)
     },
+  })
+
+  const timetable = useQuery({
+    queryKey: ['academics', 'timetable'],
+    queryFn: () => api.get<TimetableResponse>('/academics/timetable'),
+    staleTime: 30_000,
+  })
+
+  const attendance = useQuery({
+    queryKey: ['academics', 'attendance'],
+    queryFn: () => api.get<AttendanceResponse>('/academics/attendance'),
+    staleTime: 30_000,
   })
 
   const registrations = data?.data ?? []
@@ -153,6 +168,122 @@ export function MyCoursesPage() {
           <Loader2 className="size-3 animate-spin" /> Dropping course…
         </p>
       ) : null}
+
+      <Card className="mt-4 p-4 sm:p-5">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ice">
+              <CalendarDays className="size-3.5 text-lavender-dim" /> Weekly timetable
+            </h2>
+            <p className="mt-0.5 text-[0.625rem] text-lavender-dim">
+              Classes of the courses you are registered in this semester.
+            </p>
+          </div>
+          {timetable.data?.semester ? (
+            <Badge tone="neutral">Semester {timetable.data.semester}</Badge>
+          ) : null}
+        </div>
+
+        {timetable.isPending ? (
+          <Skeleton className="mt-3 h-16 w-full" />
+        ) : timetable.isError ? (
+          <p className="mt-3 text-xs text-[#8c2a1e]">{errorMessage(timetable.error)}</p>
+        ) : timetable.data && timetable.data.sessions.length === 0 ? (
+          <p className="mt-3 text-xs text-lavender-dim">
+            No class is scheduled for your courses yet.
+          </p>
+        ) : (
+          <div className="mt-3 grid gap-2 sm:grid-cols-5">
+            {DAYS.map((label, index) => {
+              const day = index + 1
+              const sessions = timetable.data?.sessions.filter((row) => row.dayOfWeek === day) ?? []
+              return (
+                <div key={label} className="rounded-control border border-line p-2">
+                  <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-lavender-dim">
+                    {label}
+                  </p>
+                  {sessions.length === 0 ? (
+                    <p className="mt-1.5 text-[0.625rem] text-lavender-dim">Free</p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1.5">
+                      {sessions.map((session) => (
+                        <li
+                          key={session.id}
+                          className="rounded-[0.4rem] bg-carbon/[0.05] px-1.5 py-1 text-[0.625rem] leading-tight"
+                        >
+                          <p className="font-semibold text-ice">{session.course.code}</p>
+                          <p className="text-lavender-dim">
+                            {session.startTime}–{session.endTime}
+                          </p>
+                          <p className="text-lavender-dim">{session.room}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        {timetable.data && timetable.data.missingTimetable.length > 0 ? (
+          <p className="mt-2 text-[0.625rem] text-lavender-dim">
+            No class time yet for {timetable.data.missingTimetable.join(', ')}.
+          </p>
+        ) : null}
+      </Card>
+
+      <Card className="mt-3 p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-ice">Attendance</h2>
+            <p className="mt-0.5 text-[0.625rem] text-lavender-dim">
+              Late counts as present. A course under 75% is marked as short.
+            </p>
+          </div>
+          {attendance.data && attendance.data.overall.held > 0 ? (
+            <p className="font-display text-lg text-ice">
+              {attendance.data.overall.percent}%
+              <span className="ml-1 text-[0.625rem] font-normal text-lavender-dim">
+                overall · {attendance.data.overall.attended}/{attendance.data.overall.held} classes
+              </span>
+            </p>
+          ) : null}
+        </div>
+
+        {attendance.isPending ? (
+          <Skeleton className="mt-3 h-16 w-full" />
+        ) : attendance.isError ? (
+          <p className="mt-3 text-xs text-[#8c2a1e]">{errorMessage(attendance.error)}</p>
+        ) : attendance.data && attendance.data.courses.length === 0 ? (
+          <p className="mt-3 text-xs text-lavender-dim">
+            No class has been marked for you yet. Attendance appears here after the teacher takes it.
+          </p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {attendance.data?.courses.map((course) => (
+              <li key={course.id}>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="flex items-center gap-1.5">
+                    <span className="font-semibold text-ice">{course.code}</span>
+                    <span className="truncate text-lavender-dim">{course.title}</span>
+                    {course.short ? <Badge tone="pink">short</Badge> : null}
+                  </span>
+                  <span className="shrink-0 tabular-nums text-lavender">
+                    {course.percent}% · {course.present + course.late}/{course.held}
+                  </span>
+                </div>
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-carbon/10">
+                  <div
+                    className={`h-full rounded-full ${course.short ? 'bg-pink' : 'bg-carbon'}`}
+                    style={{ width: `${Math.min(100, course.percent)}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
 
       <ConfirmDialog
         open={Boolean(dropping)}
